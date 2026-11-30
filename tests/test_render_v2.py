@@ -114,3 +114,94 @@ def test_entry_text():
     assert render.entry_text(make_game(pick="BOS", confidence=U)) == "🤷 leaning BOS"
     assert render.entry_text(make_game(confidence=U)) == "🤷 no idea"
     assert render.entry_text(make_game()) == "not picked"
+
+
+# --- results recap ------------------------------------------------------------
+
+from datetime import datetime, timezone  # noqa: E402
+from zoneinfo import ZoneInfo  # noqa: E402
+
+from core import grading  # noqa: E402
+from core.models import Record, Status  # noqa: E402
+from core.stats import MarginStats, Summary  # noqa: E402
+from tests.conftest import final  # noqa: E402
+
+SYD = ZoneInfo("Australia/Sydney")
+MON = datetime(2026, 11, 30, 0, 30, tzinfo=timezone.utc)  # Mon 30 Nov in Sydney
+
+
+def played(home, away, hs, as_, pick=None, margin=None, note=None, confidence=C, league=League.NBA):
+    g = make_game(MON, league=league, home=home, away=away, pick=pick, pick_margin=margin, pick_note=note,
+                  confidence=confidence if (pick or confidence == U) else None)
+    return grading.apply(final(g, hs, as_))
+
+
+def season(**kw):
+    base = dict(
+        league=None, period="season", confidence="confident",
+        winners=Record(41, 29), unsure_leans=Record(7, 9), unsure_skipped=12, unsure_rate=0.18,
+        margins={League.NBA: MarginStats(50, 8.4, 2.3, {}), League.NFL: MarginStats(10, 7.1, -1, {})},
+    )
+    base.update(kw)
+    return Summary(**base)
+
+
+def test_results_message_matches_brief():
+    games = [
+        played("BOS", "LAL", 112, 104, pick="BOS", margin=6),
+        played("PHX", "DEN", 115, 120, pick="DEN", margin=4),
+        played("NY", "MIA", 101, 98, pick="MIA", margin=3, note="heat defence too good"),
+        played("BUF", "KC", 20, 27, pick="KC", margin=3, league=League.NFL),
+        played("SAC", "NO", 110, 107, pick="SAC", confidence=U),
+        played("GS", "LAL", 100, 90, confidence=U),
+        played("CHA", "WSH", 100, 90),
+    ]
+    [payload] = render.results_messages(games, season(), SYD)
+    assert payload["content"] == "\n".join([
+        "📊 results · mon 30 nov: 3/4 (75%)",
+        "✅ BOS 112-104 LAL · had BOS by 6 (off by 2)",
+        "✅ DEN 120-115 PHX · had DEN by 4 (off by 1)",
+        "❌ MIA 98-101 NY · had MIA by 3",
+        '   u said: "heat defence too good"',
+        "✅ KC 27-20 BUF · had KC by 3 (off by 4)",
+        "🤷✅ leaned SAC · won by 3",
+        "🤷 skipped 1",
+        "➖ 1 no pick",
+        "",
+        "season: 41-29 (58.6%) · unsure leans 7-9 · avg margin miss nba 8.4 / nfl 7.1",
+    ])
+
+
+def test_results_push_void_and_losses_without_notes():
+    tie = played("BUF", "KC", 20, 20, pick="KC", margin=3, league=League.NFL)
+    void = make_game(MON, pick="LAL", confidence=C, status=Status.VOID)
+    grading.apply(void)
+    loss = played("BOS", "LAL", 110, 100, pick="LAL")
+    lean_loss = played("BOS", "LAL", 110, 100, pick="LAL", margin=2, confidence=U)
+    [payload] = render.results_messages([tie, void, loss, lean_loss], season(margins={}, unsure_leans=Record()), SYD)
+    lines = payload["content"].split("\n")
+    assert lines[0] == "📊 results · mon 30 nov: 0/1 (0%)"
+    assert "🟰 KC 20-20 BUF · had KC by 3 (off by 3)" in lines
+    assert "🚫 LAL @ BOS · void (had LAL)" in lines
+    assert "❌ LAL 100-110 BOS · had LAL" in lines
+    assert "🤷❌ leaned LAL by 2 · lost by 10" in lines
+    assert not any("u said" in x for x in lines)
+    assert lines[-1] == "season: 41-29 (58.6%)"
+
+
+def test_long_note_is_trimmed():
+    g = played("BOS", "LAL", 100, 110, pick="BOS", note="x" * 500)
+    [payload] = render.results_messages([g], season(), SYD)
+    assert '"' + "x" * 200 + '…"' in payload["content"]
+
+
+def test_v1_pick_shows_as_confident():
+    g = played("BOS", "LAL", 112, 104, pick="BOS")
+    g.confidence = None
+    assert render.result_line(g) == ["✅ BOS 112-104 LAL · had BOS"]
+
+
+def test_outcome_text():
+    assert render.outcome(played("BOS", "LAL", 112, 104, pick="LAL")) == "lost by 8"
+    assert render.outcome(played("BOS", "LAL", 112, 104, pick="BOS")) == "won by 8"
+    assert render.outcome(played("BOS", "LAL", 100, 100, pick="BOS")) == "tied"

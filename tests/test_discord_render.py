@@ -90,40 +90,6 @@ def test_reminder():
     assert len(payload["components"]) == 2
 
 
-def test_results_message_matches_brief():
-    mon = datetime(2026, 11, 30, 0, 30, tzinfo=timezone.utc)  # Mon 30 Nov Sydney
-    win1 = final(make_game(mon, pick="BOS"), 112, 104)
-    win2 = final(make_game(mon, home="PHX", away="DEN", pick="DEN"), 115, 120)
-    loss = final(make_game(mon, home="NYK", away="MIA", pick="MIA"), 101, 98)
-    nfl = final(make_game(mon, league=League.NFL, home="BUF", away="KC", pick="KC"), 20, 27)
-    nopick = final(make_game(mon, home="CHA", away="WSH"), 100, 90)
-    for g, r in ((win1, Result.WIN), (win2, Result.WIN), (loss, Result.LOSS), (nfl, Result.WIN), (nopick, Result.NO_PICK)):
-        g.result = r
-
-    [payload] = render.results_messages([win1, win2, loss, nfl, nopick], stats(), SYD)
-    lines = payload["content"].split("\n")
-    assert lines[0] == "📊 Results · Mon 30 Nov: 3/4 (75%)"
-    assert "✅ BOS 112 - 104 LAL (had BOS)" in lines
-    assert "✅ DEN 120 - 115 PHX (had DEN)" in lines
-    assert "❌ MIA 98 - 101 NYK (had MIA)" in lines
-    assert "✅ KC 27 - 20 BUF (had KC)" in lines
-    assert "➖ 1 no pick" in lines
-    assert payload["content"].endswith(
-        "\n\nOverall: 41-29 (58.6%)\nNBA 35-22 · NFL 6-7\nLast 7 days: 12-6 · Streak: W3"
-    )
-
-
-def test_results_push_and_void_lines():
-    tie = final(make_game(NOW, league=League.NFL, pick="BOS"), 20, 20)
-    tie.result = Result.PUSH
-    void = make_game(NOW, pick="LAL", status=Status.VOID, result=Result.VOID)
-    [payload] = render.results_messages([tie, void], stats(streak=None), SYD)
-    assert payload["content"].startswith("📊 Results · Mon 30 Nov: 0/0\n")
-    assert "🟰 BOS 20 - 20 LAL (had BOS) · push" in payload["content"]
-    assert "🚫 LAL @ BOS · void (had LAL)" in payload["content"]
-    assert "Streak" not in payload["content"]
-
-
 def test_split_content():
     text = "\n".join(["x" * 900] * 5)
     parts = render.split_content(text)

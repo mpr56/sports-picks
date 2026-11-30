@@ -65,8 +65,9 @@ def run_once(
     if run == EVENING:
         # 3. Results recap for everything graded since the last recap.
         unreported = store.unreported_graded(now - RESULTS_LOOKBACK, now)
-        if any(g.pick for g in unreported):
-            messenger.send_results(unreported, stats.compute(store.all_graded(), now, list(cfg.leagues)))
+        if any(g.has_entry for g in unreported):
+            season = stats.summarize(store.all_graded(), now, period="season", leagues=list(cfg.leagues))
+            messenger.send_results(unreported, season)
             summary.results_sent = len(unreported)
         if unreported and persist:
             store.mark_reported(unreported)

@@ -109,7 +109,7 @@ def test_full_day_cycle():
     assert results[nba[1].event_id] == Result.LOSS
     assert results[nfl[0].event_id] == Result.WIN
     assert sum(r == Result.NO_PICK for r in results.values()) == 5
-    assert (stats.overall.wins, stats.overall.losses) == (2, 1)
+    assert (stats.winners.wins, stats.winners.losses) == (2, 1)
     assert stats.streak in ("W1", "W2", "L1")
 
     # The recap is only sent once.

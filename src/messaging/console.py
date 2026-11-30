@@ -9,7 +9,8 @@ from itertools import count
 from typing import Callable
 from zoneinfo import ZoneInfo
 
-from core.models import Game, League, SentMessage, Stats, utc_now
+from core.models import Game, League, SentMessage, utc_now
+from core.stats import Summary
 from core.slate import by_league
 from messaging.discord import render
 
@@ -53,8 +54,8 @@ class ConsoleMessenger:
         for payload, _ in render.reminder_messages(games, self.tz, self.clock()):
             self._emit("reminder", payload)
 
-    def send_results(self, graded: list[Game], stats: Stats) -> None:
-        for payload in render.results_messages(graded, stats, self.tz):
+    def send_results(self, graded: list[Game], summary: Summary) -> None:
+        for payload in render.results_messages(graded, summary, self.tz):
             self._emit("results", payload)
 
     def update_slate_message(self, message_id: str, games: list[Game], timeout: float | None = None) -> None:

@@ -10,7 +10,9 @@ from datetime import date, datetime
 from typing import Any
 from zoneinfo import ZoneInfo
 
+from core import grading
 from core.models import Confidence, Game, League, Record, Result, Stats, Status
+from core.stats import Summary
 from core.slate import chunk
 
 MAX_ROWS = 5
@@ -227,41 +229,78 @@ def reminder_messages(games: list[Game], tz: ZoneInfo, now: datetime) -> list[tu
     return out
 
 
-def result_line(g: Game) -> str:
+NOTE_PREVIEW = 200
+
+
+def quote(note: str) -> str:
+    note = " ".join(note.split())
+    return f'"{note[:NOTE_PREVIEW]}…"' if len(note) > NOTE_PREVIEW else f'"{note}"'
+
+
+def outcome(g: Game) -> str:
+    """'won by 8' / 'lost by 2' / 'tied', from the picked (or leaned) team's side."""
+    m = grading.margin_for(g, g.pick) if g.pick else None
+    if m is None:
+        return ""
+    if m == 0:
+        return "tied"
+    return f"won by {abs(m)}" if m > 0 else f"lost by {abs(m)}"
+
+
+def had(g: Game) -> str:
+    return f"{g.pick} by {fmt_num(g.pick_margin)}" if g.pick_margin is not None else f"{g.pick}"
+
+
+def result_line(g: Game) -> list[str]:
+    """One graded game in the results recap (plus the note on misses)."""
+    unsure = g.effective_confidence == Confidence.UNSURE
     emoji = RESULT_EMOJI.get(g.result, "•")
     if g.result == Result.VOID:
-        return f"{emoji} {matchup(g)} · void (had {g.pick})"
-    mine = g.pick or g.home
-    theirs = g.opponent(mine)
-    line = f"{emoji} {mine} {g.score_for(mine)} - {g.score_for(theirs)} {theirs} (had {g.pick})"
-    return line + " · push" if g.result == Result.PUSH else line
+        return [f"🚫 {matchup(g)} · void" + (f" (had {g.pick})" if g.pick else "")]
+    if unsure:
+        return [f"🤷{emoji} leaned {had(g)} · {outcome(g)}"]
+    mine, theirs = g.pick, g.opponent(g.pick)
+    line = f"{emoji} {mine} {g.score_for(mine)}-{g.score_for(theirs)} {theirs} · had {had(g)}"
+    if g.result != Result.LOSS and g.abs_margin_error is not None:
+        line += f" (off by {fmt_num(g.abs_margin_error)})"
+    lines = [line]
+    if g.result == Result.LOSS and g.pick_note:
+        lines.append(f"   u said: {quote(g.pick_note)}")
+    return lines
 
 
-def stats_footer(stats: Stats) -> str:
-    leagues = " · ".join(f"{lg} {r.wins}-{r.losses}" for lg, r in stats.by_league.items())
-    lines = [f"Overall: {fmt_record(stats.overall)}"]
-    if leagues:
-        lines.append(leagues)
-    last7 = f"Last 7 days: {stats.last_7_days.wins}-{stats.last_7_days.losses}"
-    lines.append(f"{last7} · Streak: {stats.streak}" if stats.streak else last7)
-    return "\n".join(lines)
+def season_footer(s: Summary) -> str:
+    parts = [f"season: {fmt_record(s.winners)}"]
+    if s.unsure_leans.decided:
+        parts.append(f"unsure leans {s.unsure_leans.wins}-{s.unsure_leans.losses}")
+    if s.margins:
+        misses = " / ".join(f"{str(lg).lower()} {m.mae:.1f}" for lg, m in s.margins.items())
+        parts.append(f"avg margin miss {misses}")
+    return " · ".join(parts)
 
 
-def results_messages(graded: list[Game], stats: Stats, tz: ZoneInfo) -> list[Payload]:
+def results_messages(graded: list[Game], summary: Summary, tz: ZoneInfo) -> list[Payload]:
     graded = sorted(graded, key=lambda g: g.sk)
-    shown = [g for g in graded if g.pick is not None]
+    confident = [g for g in graded if g.pick and g.effective_confidence == Confidence.CONFIDENT]
     day = Record(
-        wins=sum(g.result == Result.WIN for g in shown),
-        losses=sum(g.result == Result.LOSS for g in shown),
+        wins=sum(g.result == Result.WIN for g in confident),
+        losses=sum(g.result == Result.LOSS for g in confident),
     )
-    header = f"📊 Results · {fmt_dates(graded, tz)}: {day.wins}/{day.decided}"
+    header = f"📊 results · {fmt_dates(graded, tz).lower()}: {day.wins}/{day.decided}"
     if day.hit_rate is not None:
         header += f" ({day.hit_rate * 100:.0f}%)"
-    lines = [header, *(result_line(g) for g in shown)]
-    no_picks = sum(g.pick is None for g in graded)
+    lines = [header]
+    # Confident picks first, then unsure leans, each in start-time order.
+    shown = [g for g in graded if g.pick is not None and g.result != Result.UNSURE_SKIP]
+    for g in sorted(shown, key=lambda g: g.effective_confidence == Confidence.UNSURE):
+        lines.extend(result_line(g))
+    skipped = sum(g.result == Result.UNSURE_SKIP for g in graded)
+    if skipped:
+        lines.append(f"🤷 skipped {skipped}")
+    no_picks = sum(not g.has_entry for g in graded)
     if no_picks:
         lines.append(f"➖ {no_picks} no pick{'s' if no_picks != 1 else ''}")
-    text = "\n".join(lines) + "\n\n" + stats_footer(stats)
+    text = "\n".join(lines) + "\n\n" + season_footer(summary)
     return [{"content": part} for part in split_content(text)]
 
 
