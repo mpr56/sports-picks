@@ -1,0 +1,49 @@
+"""Register the /stats and /today slash commands with Discord.
+
+Reads DISCORD_BOT_TOKEN and DISCORD_APP_ID from env vars, falling back to SSM
+(SSM_PREFIX, default /picks-bot). Safe to re-run: it overwrites the global
+command list.
+
+    python scripts/register_commands.py
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from core.config import Config, load_secrets  # noqa: E402
+from messaging.discord.client import DiscordClient  # noqa: E402
+
+GUILD_INSTALL = 0
+CONTEXT_GUILD, CONTEXT_BOT_DM = 0, 1
+
+COMMANDS = [
+    {
+        "name": "stats",
+        "type": 1,
+        "description": "Your record: overall, by league, last 7 days, streak",
+        "integration_types": [GUILD_INSTALL],
+        "contexts": [CONTEXT_GUILD, CONTEXT_BOT_DM],
+    },
+    {
+        "name": "today",
+        "type": 1,
+        "description": "The current slate with your picks so far",
+        "integration_types": [GUILD_INSTALL],
+        "contexts": [CONTEXT_GUILD, CONTEXT_BOT_DM],
+    },
+]
+
+
+def main() -> None:
+    secrets = load_secrets(Config.from_env())
+    result = DiscordClient(secrets.bot_token).overwrite_global_commands(secrets.app_id, COMMANDS)
+    for cmd in result:
+        print(f"registered /{cmd['name']} ({cmd['id']})")
+
+
+if __name__ == "__main__":
+    main()

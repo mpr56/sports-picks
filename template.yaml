@@ -1,0 +1,209 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Daily Picks Bot - NBA/NFL winner picks over Discord DMs. Sized for the AWS always-free tier.
+
+Parameters:
+  EveningHour:
+    Type: Number
+    Default: 18
+    MinValue: 0
+    MaxValue: 23
+  EveningMinute:
+    Type: Number
+    Default: 0
+    MinValue: 0
+    MaxValue: 59
+  MorningHour:
+    Type: Number
+    Default: 4
+    MinValue: 0
+    MaxValue: 23
+  MorningMinute:
+    Type: Number
+    Default: 0
+    MinValue: 0
+    MaxValue: 59
+  Timezone:
+    Type: String
+    Default: Australia/Sydney
+  Leagues:
+    Type: String
+    Default: NBA,NFL
+  SsmPrefix:
+    Type: String
+    Default: /picks-bot
+    Description: SSM path holding DISCORD_BOT_TOKEN, DISCORD_PUBLIC_KEY, DISCORD_APP_ID, DISCORD_USER_ID
+  DryRun:
+    Type: String
+    Default: "false"
+    AllowedValues: ["true", "false"]
+  TableReadCapacity:
+    Type: Number
+    Default: 1
+    Description: Always-free covers 25 RCU/WCU in total (table + index).
+  TableWriteCapacity:
+    Type: Number
+    Default: 1
+  BudgetEmail:
+    Type: String
+    Default: ""
+    Description: Email for the $1 AWS Budget alert. Leave empty to skip creating the budget.
+
+Conditions:
+  HasBudgetEmail: !Not [!Equals [!Ref BudgetEmail, ""]]
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Architectures: [x86_64]
+    MemorySize: 512
+    CodeUri: src/
+    Environment:
+      Variables:
+        TABLE_NAME: !Ref PicksTable
+        TIMEZONE: !Ref Timezone
+        LEAGUES: !Ref Leagues
+        SSM_PREFIX: !Ref SsmPrefix
+        DRY_RUN: !Ref DryRun
+        EVENING_TIME: !Sub "${EveningHour}:${EveningMinute}"
+        MORNING_TIME: !Sub "${MorningHour}:${MorningMinute}"
+
+Resources:
+  PicksTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: picks-bot
+      BillingMode: PROVISIONED
+      ProvisionedThroughput:
+        ReadCapacityUnits: !Ref TableReadCapacity
+        WriteCapacityUnits: !Ref TableWriteCapacity
+      AttributeDefinitions:
+        - { AttributeName: PK, AttributeType: S }
+        - { AttributeName: SK, AttributeType: S }
+        - { AttributeName: gid, AttributeType: S }
+      KeySchema:
+        - { AttributeName: PK, KeyType: HASH }
+        - { AttributeName: SK, KeyType: RANGE }
+      GlobalSecondaryIndexes:
+        # league#event_id -> game. Lets button clicks find a game and keeps
+        # picks attached when ESPN changes a start time (which changes the SK).
+        - IndexName: by_gid
+          KeySchema:
+            - { AttributeName: gid, KeyType: HASH }
+          Projection:
+            ProjectionType: ALL
+          ProvisionedThroughput:
+            ReadCapacityUnits: !Ref TableReadCapacity
+            WriteCapacityUnits: !Ref TableWriteCapacity
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: false
+
+  ScheduledFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers.scheduled.handler
+      Timeout: 60
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref PicksTable
+        - Statement:
+            - Effect: Allow
+              Action: ssm:GetParameters
+              Resource: !Sub "arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${SsmPrefix}/*"
+      Events:
+        Evening:
+          Type: ScheduleV2
+          Properties:
+            ScheduleExpression: !Sub "cron(${EveningMinute} ${EveningHour} * * ? *)"
+            ScheduleExpressionTimezone: !Ref Timezone
+            Input: '{"run": "evening"}'
+            RetryPolicy:
+              MaximumRetryAttempts: 1
+        Morning:
+          Type: ScheduleV2
+          Properties:
+            ScheduleExpression: !Sub "cron(${MorningMinute} ${MorningHour} * * ? *)"
+            ScheduleExpressionTimezone: !Ref Timezone
+            Input: '{"run": "morning"}'
+            RetryPolicy:
+              MaximumRetryAttempts: 1
+
+  ScheduledLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${ScheduledFunction}"
+      RetentionInDays: 30
+
+  InteractionsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers.interactions.handler
+      Timeout: 10
+      MemorySize: 1024  # more CPU for cold starts; Discord's reply deadline is 3s
+      FunctionUrlConfig:
+        AuthType: NONE  # Security comes from Discord's Ed25519 request signatures.
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref PicksTable
+        - Statement:
+            - Effect: Allow
+              Action: ssm:GetParameters
+              Resource: !Sub "arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${SsmPrefix}/*"
+
+  # Public function URLs need lambda:InvokeFunction as well as
+  # lambda:InvokeFunctionUrl, scoped to URL invocations. Recent SAM versions
+  # generate this too; it's kept explicit so older SAM CLIs still deploy a
+  # working endpoint. A duplicate statement is harmless.
+  InteractionsUrlInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref InteractionsFunction
+      Action: lambda:InvokeFunction
+      Principal: "*"
+      InvokedViaFunctionUrl: true
+
+  InteractionsLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${InteractionsFunction}"
+      RetentionInDays: 30
+
+  CostBudget:
+    Type: AWS::Budgets::Budget
+    Condition: HasBudgetEmail
+    Properties:
+      Budget:
+        BudgetName: picks-bot-1usd
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit:
+          Amount: 1
+          Unit: USD
+      NotificationsWithSubscribers:
+        - Notification:
+            NotificationType: ACTUAL
+            ComparisonOperator: GREATER_THAN
+            Threshold: 100
+            ThresholdType: PERCENTAGE
+          Subscribers:
+            - SubscriptionType: EMAIL
+              Address: !Ref BudgetEmail
+        - Notification:
+            NotificationType: FORECASTED
+            ComparisonOperator: GREATER_THAN
+            Threshold: 100
+            ThresholdType: PERCENTAGE
+          Subscribers:
+            - SubscriptionType: EMAIL
+              Address: !Ref BudgetEmail
+
+Outputs:
+  InteractionsEndpointUrl:
+    Description: Paste into Discord Developer Portal -> General Information -> Interactions Endpoint URL
+    Value: !GetAtt InteractionsFunctionUrl.FunctionUrl
+  ScheduledFunctionName:
+    Value: !Ref ScheduledFunction
+  TableName:
+    Value: !Ref PicksTable

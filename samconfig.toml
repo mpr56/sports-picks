@@ -1,0 +1,17 @@
+version = 0.1
+
+[default.global.parameters]
+stack_name = "picks-bot"
+region = "ap-southeast-2"
+
+[default.build.parameters]
+cached = true
+
+[default.deploy.parameters]
+region = "ap-southeast-2"
+capabilities = "CAPABILITY_IAM"
+resolve_s3 = true
+confirm_changeset = true
+s3_prefix = "picks-bot"
+parameter_overrides = "EveningHour=\"18\" EveningMinute=\"0\" MorningHour=\"4\" MorningMinute=\"0\" Timezone=\"Australia/Sydney\" Leagues=\"NBA,NFL\" SsmPrefix=\"/picks-bot\" DryRun=\"false\" TableReadCapacity=\"1\" TableWriteCapacity=\"1\" BudgetEmail=\"manav.preet.contact@gmail.com\""
+image_repositories = []
