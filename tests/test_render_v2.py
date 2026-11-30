@@ -285,3 +285,10 @@ def test_history_text_fits_discord_limit():
     assert "trimmed to fit" in text
     assert render.history_text([]) == "🗒 no graded picks yet"
     assert render.history_text([], "misses") == "🗒 no misses yet"
+
+
+def test_summary_text_shows_range_hit_when_there_are_range_picks():
+    s = season(margins={League.NBA: MarginStats(8, 4.0, 1.0, {3: 0.5, 5: 0.6, 10: 0.9}, range_n=6, range_hit=0.5)})
+    text = render.summary_text(s, [League.NBA, League.NFL])
+    assert "nba: avg off by 4.0 · within 3: 50% · within 5: 60% · within 10: 90% · range hit 50% (6)" in text
+    assert "range hit" not in render.summary_text(season(margins={League.NBA: MarginStats(8, 4.0, 1.0, {})}), [League.NBA])

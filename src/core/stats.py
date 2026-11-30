@@ -5,7 +5,9 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 
+from core.grading import margin_for
 from core.models import Confidence, Game, League, Record, Result
+from core.parse import range_by_label
 
 
 def record(games: list[Game]) -> Record:
@@ -52,6 +54,8 @@ class MarginStats:
     mae: float
     bias: float
     within: dict[int, float]  # threshold -> share of picks (0-1)
+    range_n: int = 0  # picks made from a dropdown range (exact margins excluded)
+    range_hit: float | None = None  # share of those where the real margin landed in the range
 
 
 @dataclass
@@ -121,16 +125,27 @@ def _mean(xs: list[float]) -> float:
     return sum(xs) / len(xs)
 
 
+def range_hit(g: Game) -> bool | None:
+    """Did the real margin land in the range I picked? None if it wasn't a range pick."""
+    r = range_by_label(g.pick_margin_text, g.league)
+    if r is None or not g.pick or g.result not in (Result.WIN, Result.LOSS, Result.PUSH):
+        return None
+    return r.contains(margin_for(g, g.pick))
+
+
 def margin_stats(games: list[Game], league: League) -> MarginStats | None:
     errs = [g.margin_error for g in games if g.league == league and g.margin_error is not None]
     if not errs:
         return None
     abs_errs = [abs(e) for e in errs]
+    hits = [h for g in games if g.league == league and (h := range_hit(g)) is not None]
     return MarginStats(
         n=len(errs),
         mae=_mean(abs_errs),
         bias=_mean(errs),
         within={x: sum(e <= x for e in abs_errs) / len(errs) for x in WITHIN[league]},
+        range_n=len(hits),
+        range_hit=sum(hits) / len(hits) if hits else None,
     )
 
 

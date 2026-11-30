@@ -153,3 +153,38 @@ def test_void_and_pending_excluded():
 def test_empty():
     s = summarize([], NOW)
     assert s.winners.hit_rate is None and s.streak is None and s.totals == {}
+
+
+def ranged(home_score, away_score, pick, label, mid, league=League.NBA):
+    g = played(home_score, away_score, pick=pick, margin=mid, league=league)
+    g.pick_margin_text = label
+    return g
+
+
+def test_range_hit_rate():
+    from core.stats import range_hit
+
+    games = [
+        ranged(110, 105, "BOS", "4–6", 5),  # won by 5: in 4–6
+        ranged(110, 108, "BOS", "4–6", 5),  # won by 2: outside
+        ranged(100, 110, "BOS", "1–3", 2),  # lost: outside
+        ranged(130, 100, "BOS", "11+", 13),  # won by 30: open-ended range
+        played(110, 104, margin=6),  # exact margin via Note ("6" isn't a label): not counted
+    ]
+    games[-1].pick_margin_text = "6"
+    assert [range_hit(g) for g in games] == [True, False, False, True, None]
+    m = summarize(games, NOW).margins[League.NBA]
+    assert (m.range_n, m.range_hit) == (4, 0.5)
+    assert m.n == 5  # exact margins still count toward the usual margin stats
+
+
+def test_range_hit_nfl_labels():
+    from core.stats import range_hit
+
+    assert range_hit(ranged(24, 17, "BOS", "4–7", 5.5, league=League.NFL)) is True
+    assert range_hit(ranged(24, 17, "BOS", "4–6", 5, league=League.NFL)) is None  # not an NFL range
+
+
+def test_no_range_picks_no_rate():
+    m = summarize([played(110, 104, margin=6)], NOW).margins[League.NBA]
+    assert (m.range_n, m.range_hit) == (0, None)

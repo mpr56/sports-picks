@@ -313,7 +313,10 @@ def summary_text(s: Summary, leagues: list[League]) -> str:
         lines += ["", "margins"]
         for lg, m in s.margins.items():
             within = " · ".join(f"within {x}: {pct(share)}" for x, share in m.within.items())
-            lines.append(f"{str(lg).lower()}: avg off by {m.mae:.1f} · {within}")
+            line = f"{str(lg).lower()}: avg off by {m.mae:.1f} · {within}"
+            if m.range_n:
+                line += f" · range hit {pct(m.range_hit)} ({m.range_n})"
+            lines.append(line)
         if len(s.margins) == 1:
             bias = next(iter(s.margins.values())).bias
             phrase = _bias_phrase(bias, "u underrate ur pick by ~{n} pts", "u overrate ur pick by ~{n} pts")
