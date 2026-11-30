@@ -28,6 +28,12 @@ class Result(StrEnum):
     PUSH = "push"
     VOID = "void"
     NO_PICK = "no_pick"
+    UNSURE_SKIP = "unsure_skip"  # marked unsure with no lean
+
+
+class Confidence(StrEnum):
+    CONFIDENT = "confident"
+    UNSURE = "unsure"
 
 
 def utc_now() -> datetime:
@@ -65,6 +71,35 @@ class Game:
     discord_message_id: str | None = None
     reported: bool = False  # included in a results recap yet
 
+    # v2 pick details. `pick` is the lean team for unsure picks.
+    confidence: Confidence | None = None  # None = never touched (or a v1 pick)
+    pick_margin: float | None = None
+    pick_margin_text: str | None = None
+    pick_total: float | None = None
+    pick_total_text: str | None = None
+    pick_note: str | None = None
+    lean_text: str | None = None
+
+    # v2 grading. Margins are from the home team's side: home - away.
+    actual_home_margin: int | None = None
+    actual_total: int | None = None
+    margin_error: float | None = None  # + = I overrated my team
+    abs_margin_error: float | None = None
+    total_error: float | None = None  # + = I guessed too high
+    abs_total_error: float | None = None
+
+    @property
+    def has_entry(self) -> bool:
+        """Any interaction at all: a confident pick, or unsure with or without a lean."""
+        return self.confidence is not None or self.pick is not None
+
+    @property
+    def effective_confidence(self) -> Confidence | None:
+        """v1 picks have no confidence; treat them as confident."""
+        if self.confidence is not None:
+            return self.confidence
+        return Confidence.CONFIDENT if self.pick else None
+
     @property
     def gid(self) -> str:
         """Stable identity across start-time changes."""
@@ -89,6 +124,44 @@ class Game:
 
     def opponent(self, team: str) -> str:
         return self.home if team == self.away else self.away
+
+
+# Everything a pick submission writes. A new submission replaces all of them.
+PICK_FIELDS = (
+    "pick",
+    "confidence",
+    "pick_margin",
+    "pick_margin_text",
+    "pick_total",
+    "pick_total_text",
+    "pick_note",
+    "lean_text",
+    "picked_at",
+)
+
+ACCURACY_FIELDS = (
+    "actual_home_margin",
+    "actual_total",
+    "margin_error",
+    "abs_margin_error",
+    "total_error",
+    "abs_total_error",
+)
+GRADE_FIELDS = ("result", *ACCURACY_FIELDS)
+
+
+@dataclass
+class PickEntry:
+    """One modal submission."""
+
+    confidence: Confidence
+    team: str | None = None  # picked team, or the lean for unsure picks
+    margin: float | None = None
+    margin_text: str | None = None
+    total: float | None = None
+    total_text: str | None = None
+    note: str | None = None
+    lean_text: str | None = None
 
 
 # Fields that come from the fixtures feed. Upserts only ever touch these,

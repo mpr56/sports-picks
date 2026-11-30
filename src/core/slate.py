@@ -22,9 +22,10 @@ def unsent_slate(games: list[Game], start: datetime, end: datetime) -> list[Game
 
 
 def unpicked_not_started(games: list[Game], now: datetime) -> list[Game]:
-    """Games already sent in a slate that still have no pick and can still be picked."""
+    """Games already sent in a slate with no entry at all (an unsure entry counts
+    as picked) that can still be picked."""
     return sorted(
-        (g for g in games if g.discord_message_id and g.pick is None and not g.is_locked(now)),
+        (g for g in games if g.discord_message_id and not g.has_entry and not g.is_locked(now)),
         key=lambda g: g.sk,
     )
 

@@ -15,8 +15,11 @@ from typing import Any, Iterable
 
 from core.models import (
     FIXTURE_FIELDS,
+    GRADE_FIELDS,
+    Confidence,
     Game,
     League,
+    PickEntry,
     Result,
     SentMessage,
     Status,
@@ -27,6 +30,28 @@ from core.models import (
 PK = "GAME"
 GSI_NAME = "by_gid"
 SK_MAX = "~"  # sorts after any SK suffix
+
+NUMBER_FIELDS = (
+    "home_score",
+    "away_score",
+    "pick_margin",
+    "pick_total",
+    "actual_home_margin",
+    "actual_total",
+    "margin_error",
+    "abs_margin_error",
+    "total_error",
+    "abs_total_error",
+)
+TEXT_FIELDS = (
+    "winner",
+    "pick",
+    "discord_message_id",
+    "pick_margin_text",
+    "pick_total_text",
+    "pick_note",
+    "lean_text",
+)
 
 
 class GameNotFound(Exception):
@@ -50,6 +75,28 @@ def gid_of(league: League | str, event_id: str) -> str:
 # --- item <-> Game ---------------------------------------------------------
 
 
+def _to_dynamo(v: Any) -> Any:
+    """Python value -> something boto3's resource layer accepts (no floats)."""
+    if isinstance(v, datetime):
+        return iso(v)
+    if isinstance(v, bool):
+        return v
+    if isinstance(v, int):
+        return Decimal(v)
+    if isinstance(v, float):
+        return Decimal(str(v))
+    if hasattr(v, "value"):  # enums
+        return str(v)
+    return v
+
+
+def _from_number(v: Any) -> int | float | None:
+    if v is None:
+        return None
+    d = Decimal(str(v))
+    return int(d) if d == d.to_integral_value() else float(d)
+
+
 def to_item(g: Game) -> dict[str, Any]:
     item: dict[str, Any] = {
         "PK": PK,
@@ -66,24 +113,19 @@ def to_item(g: Game) -> dict[str, Any]:
         "result": str(g.result),
         "reported": g.reported,
     }
-    optional = {
-        "home_score": g.home_score,
-        "away_score": g.away_score,
-        "winner": g.winner,
-        "pick": g.pick,
-        "picked_at": iso(g.picked_at) if g.picked_at else None,
-        "discord_message_id": g.discord_message_id,
-    }
-    item.update({k: v for k, v in optional.items() if v is not None})
+    if g.picked_at:
+        item["picked_at"] = iso(g.picked_at)
+    if g.confidence:
+        item["confidence"] = str(g.confidence)
+    for f in (*NUMBER_FIELDS, *TEXT_FIELDS):
+        v = getattr(g, f)
+        if v is not None:
+            item[f] = _to_dynamo(v)
     return item
 
 
-def _int(v: Any) -> int | None:
-    return None if v is None else int(v)
-
-
 def from_item(item: dict[str, Any]) -> Game:
-    return Game(
+    g = Game(
         league=League(item["league"]),
         event_id=str(item["event_id"]),
         start_time=parse_iso(item["start_time"]),
@@ -92,15 +134,16 @@ def from_item(item: dict[str, Any]) -> Game:
         home_name=item["home_name"],
         away_name=item["away_name"],
         status=Status(item["status"]),
-        home_score=_int(item.get("home_score")),
-        away_score=_int(item.get("away_score")),
-        winner=item.get("winner"),
-        pick=item.get("pick"),
         picked_at=parse_iso(item["picked_at"]) if item.get("picked_at") else None,
         result=Result(item.get("result", Result.PENDING)),
-        discord_message_id=item.get("discord_message_id"),
         reported=bool(item.get("reported", False)),
+        confidence=Confidence(item["confidence"]) if item.get("confidence") else None,
     )
+    for f in NUMBER_FIELDS:
+        setattr(g, f, _from_number(item.get(f)))
+    for f in TEXT_FIELDS:
+        setattr(g, f, item.get(f))
+    return g
 
 
 def merge_fixture(existing: Game, fresh: Game) -> Game:
@@ -110,6 +153,27 @@ def merge_fixture(existing: Game, fresh: Game) -> Game:
 
 def fixture_changed(a: Game, b: Game) -> bool:
     return any(getattr(a, f) != getattr(b, f) for f in FIXTURE_FIELDS)
+
+
+def _clean_text(v: str | None) -> str | None:
+    v = (v or "").strip()
+    return v or None
+
+
+def pick_fields(entry: PickEntry, now: datetime) -> dict[str, Any]:
+    """Everything a submission writes. Unset fields are cleared, so a new
+    submission fully replaces the old one."""
+    return {
+        "pick": entry.team,
+        "confidence": entry.confidence,
+        "pick_margin": entry.margin,
+        "pick_margin_text": _clean_text(entry.margin_text),
+        "pick_total": entry.total,
+        "pick_total_text": _clean_text(entry.total_text),
+        "pick_note": _clean_text(entry.note),
+        "lean_text": _clean_text(entry.lean_text),
+        "picked_at": now,
+    }
 
 
 # --- shared behaviour ------------------------------------------------------
@@ -123,7 +187,7 @@ class BaseStore:
     def _move(self, old_sk: str, game: Game) -> None: ...
     def _set(self, game: Game, fields: dict[str, Any]) -> None: ...
     def _all(self) -> list[Game]: ...
-    def _conditional_pick(self, game: Game, team: str, now: datetime) -> Game: ...
+    def _set_if_open(self, game: Game, fields: dict[str, Any], now: datetime) -> Game: ...
 
     # Public API -------------------------------------------------------------
     def games_between(self, start: datetime, end: datetime) -> list[Game]:
@@ -159,23 +223,30 @@ class BaseStore:
                 self._set(g, {"discord_message_id": msg.message_id})
 
     def save_results(self, games: list[Game]) -> None:
+        """Persist result + accuracy fields. Doesn't touch picks or `reported`."""
         for g in games:
-            self._set(g, {"result": g.result, "reported": False})
+            self._set(g, {f: getattr(g, f) for f in GRADE_FIELDS})
 
     def mark_reported(self, games: list[Game]) -> None:
         for g in games:
             g.reported = True
             self._set(g, {"reported": True})
 
-    def save_pick(self, league: League | str, event_id: str, team: str, now: datetime) -> Game:
+    def save_pick(self, league: League | str, event_id: str, entry: PickEntry | str, now: datetime) -> Game:
+        """Save a pick submission, replacing any earlier one. A bare team string
+        is a confident pick with no details (the v1 button behaviour)."""
+        if isinstance(entry, str):
+            entry = PickEntry(confidence=Confidence.CONFIDENT, team=entry)
         game = self.get_game(league, event_id)
         if game is None:
             raise GameNotFound(gid_of(league, event_id))
-        if team not in game.teams():
-            raise InvalidTeam(f"{team} not in {game.gid}")
+        if entry.team is not None and entry.team not in game.teams():
+            raise InvalidTeam(f"{entry.team} not in {game.gid}")
+        if entry.confidence == Confidence.CONFIDENT and entry.team is None:
+            raise InvalidTeam(f"confident pick on {game.gid} needs a team")
         if game.is_locked(now):
             raise PickLocked(game)
-        return self._conditional_pick(game, team, now)
+        return self._set_if_open(game, pick_fields(entry, now), now)
 
     def all_graded(self) -> list[Game]:
         return [g for g in self._all() if g.result != Result.PENDING]
@@ -222,29 +293,15 @@ class MemoryStore(BaseStore):
     def _all(self) -> list[Game]:
         return [self._copy(self.items[sk]) for sk in sorted(self.items)]
 
-    def _conditional_pick(self, game: Game, team: str, now: datetime) -> Game:
+    def _set_if_open(self, game: Game, fields: dict[str, Any], now: datetime) -> Game:
         stored = self.items[game.sk]
         if stored.is_locked(now):
             raise PickLocked(self._copy(stored))
-        stored.pick, stored.picked_at = team, now
+        self._set(game, fields)
         return self._copy(stored)
 
 
 # --- DynamoDB backend ------------------------------------------------------
-
-
-def _to_dynamo(v: Any) -> Any:
-    if isinstance(v, datetime):
-        return iso(v)
-    if isinstance(v, bool):
-        return v
-    if isinstance(v, int):
-        return Decimal(v)
-    if isinstance(v, float):
-        return Decimal(str(v))
-    if hasattr(v, "value"):  # enums
-        return str(v)
-    return v
 
 
 class DynamoStore(BaseStore):
@@ -285,7 +342,8 @@ class DynamoStore(BaseStore):
         self._put(game)
         self.table.delete_item(Key={"PK": PK, "SK": old_sk})
 
-    def _set(self, game: Game, fields: dict[str, Any]) -> None:
+    @staticmethod
+    def _update_kwargs(game: Game, fields: dict[str, Any]) -> dict[str, Any]:
         sets, removes, names, values = [], [], {}, {}
         for i, (k, v) in enumerate(fields.items()):
             names[f"#f{i}"] = k
@@ -299,14 +357,18 @@ class DynamoStore(BaseStore):
             expr += "SET " + ", ".join(sets)
         if removes:
             expr += " REMOVE " + ", ".join(removes)
-        kwargs: dict[str, Any] = {
+        return {
             "Key": {"PK": PK, "SK": game.sk},
             "UpdateExpression": expr.strip(),
             "ExpressionAttributeNames": names,
-            "ConditionExpression": "attribute_exists(PK)",
+            "ExpressionAttributeValues": values,
         }
-        if values:
-            kwargs["ExpressionAttributeValues"] = values
+
+    def _set(self, game: Game, fields: dict[str, Any]) -> None:
+        kwargs = self._update_kwargs(game, fields)
+        kwargs["ConditionExpression"] = "attribute_exists(PK)"
+        if not kwargs["ExpressionAttributeValues"]:
+            del kwargs["ExpressionAttributeValues"]
         self.table.update_item(**kwargs)
 
     def _all(self) -> list[Game]:
@@ -314,18 +376,16 @@ class DynamoStore(BaseStore):
 
         return [from_item(i) for i in self._paginate(KeyConditionExpression=Key("PK").eq(PK))]
 
-    def _conditional_pick(self, game: Game, team: str, now: datetime) -> Game:
+    def _set_if_open(self, game: Game, fields: dict[str, Any], now: datetime) -> Game:
         from botocore.exceptions import ClientError
 
+        kwargs = self._update_kwargs(game, fields)
+        kwargs["ExpressionAttributeNames"].update({"#st": "status", "#start": "start_time"})
+        kwargs["ExpressionAttributeValues"].update({":now_lock": iso(now), ":sched": str(Status.SCHEDULED)})
+        kwargs["ConditionExpression"] = "#st = :sched AND #start > :now_lock"
+        kwargs["ReturnValues"] = "ALL_NEW"
         try:
-            resp = self.table.update_item(
-                Key={"PK": PK, "SK": game.sk},
-                UpdateExpression="SET #p = :team, picked_at = :now",
-                ConditionExpression="#st = :sched AND start_time > :now",
-                ExpressionAttributeNames={"#p": "pick", "#st": "status"},
-                ExpressionAttributeValues={":team": team, ":now": iso(now), ":sched": str(Status.SCHEDULED)},
-                ReturnValues="ALL_NEW",
-            )
+            resp = self.table.update_item(**kwargs)
         except ClientError as exc:
             if exc.response["Error"]["Code"] == "ConditionalCheckFailedException":
                 raise PickLocked(game) from exc

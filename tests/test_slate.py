@@ -66,3 +66,11 @@ def test_today_window_across_dst():
     start, end = today_window(now, time(18, 0), SYD, 24)
     assert start.astimezone(SYD).hour == 18
     assert end - start == timedelta(hours=24)
+
+
+def test_unsure_entry_counts_as_picked_for_reminder():
+    from core.models import Confidence
+
+    unsure_no_lean = make_game(NOW + timedelta(hours=2), discord_message_id="m1", confidence=Confidence.UNSURE)
+    untouched = make_game(NOW + timedelta(hours=2), discord_message_id="m1")
+    assert unpicked_not_started([unsure_no_lean, untouched], NOW) == [untouched]

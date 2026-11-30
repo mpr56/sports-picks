@@ -139,3 +139,57 @@ def test_store_returns_copies(store):
     got = store.get_game(g.league, g.event_id)
     got.pick = "BOS"
     assert store.get_game(g.league, g.event_id).pick is None
+
+
+def test_full_pick_entry_roundtrip_and_replace(store):
+    from core.models import Confidence, PickEntry
+
+    g = make_game(NOW + timedelta(hours=2))
+    store.upsert_games([g])
+    entry = PickEntry(
+        confidence=Confidence.CONFIDENT,
+        team="BOS",
+        margin=6.5,
+        margin_text=" by 6.5 ",
+        total=224,
+        total_text="224",
+        note="tatum back",
+    )
+    saved = store.save_pick(g.league, g.event_id, entry, NOW)
+    got = store.get_game(g.league, g.event_id)
+    for x in (saved, got):
+        assert x.confidence == Confidence.CONFIDENT and x.pick == "BOS"
+        assert x.pick_margin == 6.5 and isinstance(x.pick_margin, float)
+        assert x.pick_total == 224 and isinstance(x.pick_total, int)
+        assert x.pick_margin_text == "by 6.5" and x.pick_note == "tatum back"
+
+    # Switching to unsure with no lean clears every pick field.
+    store.save_pick(g.league, g.event_id, PickEntry(confidence=Confidence.UNSURE, note="  "), NOW)
+    got = store.get_game(g.league, g.event_id)
+    assert got.confidence == Confidence.UNSURE and got.pick is None
+    assert got.pick_margin is None and got.pick_total is None and got.pick_note is None
+    assert got.has_entry
+
+
+def test_confident_pick_needs_team(store):
+    from core.models import Confidence, PickEntry
+
+    g = make_game(NOW + timedelta(hours=2))
+    store.upsert_games([g])
+    with pytest.raises(InvalidTeam):
+        store.save_pick(g.league, g.event_id, PickEntry(confidence=Confidence.CONFIDENT), NOW)
+
+
+def test_save_results_persists_accuracy_without_touching_reported(store):
+    from core import grading
+
+    g = final(make_game(NOW - timedelta(hours=5), pick="BOS", pick_margin=6.5, pick_total=220), 112, 104)
+    store.upsert_games([g])
+    store.mark_reported([g])
+    grading.apply(g)
+    store.save_results([g])
+    got = store.get_game(g.league, g.event_id)
+    assert got.result == Result.WIN
+    assert got.actual_home_margin == 8 and got.actual_total == 216
+    assert got.margin_error == -1.5 and got.total_error == 4
+    assert got.reported is True

@@ -56,7 +56,7 @@ def run_once(
     # 2. Grade anything that has finished.
     to_grade = grading.newly_gradable(store.games_between(start, now))
     for g in to_grade:
-        g.result = grading.grade(g)
+        grading.apply(g)
     store.save_results(to_grade)
     summary.graded = len(to_grade)
 
