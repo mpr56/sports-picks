@@ -1,4 +1,5 @@
-"""Free-text parsing for margins and totals typed into the pick modals."""
+"""Free-text parsing for margins and totals typed into the pick modals, plus
+the fixed margin ranges offered in the v3 dropdown."""
 
 from __future__ import annotations
 
@@ -95,3 +96,52 @@ def parse_total(text: str | None, league: League) -> Parsed:
     if not lo <= n <= hi:
         return Parsed(None, "out_of_range")
     return Parsed(tidy(n))
+
+
+# --- margin ranges (v3 dropdown) ---------------------------------------------
+#
+# Each range is stored as a single number (`mid`) so the v2 margin stats keep
+# working, and its label ("4–6") goes in pick_margin_text. A saved margin text
+# that matches a label is how we tell a range pick from an exact one.
+
+
+@dataclass(frozen=True)
+class MarginRange:
+    index: int  # 1-based position in the dropdown
+    lo: int
+    hi: int | None  # None = open-ended ("11+")
+    mid: float  # what gets stored as pick_margin
+
+    @property
+    def label(self) -> str:
+        return f"{self.lo}–{self.hi}" if self.hi is not None else f"{self.lo}+"
+
+    def contains(self, margin: float | None) -> bool:
+        return margin is not None and margin >= self.lo and (self.hi is None or margin <= self.hi)
+
+
+RANGES: dict[League, tuple[MarginRange, ...]] = {
+    League.NBA: (MarginRange(1, 1, 3, 2), MarginRange(2, 4, 6, 5), MarginRange(3, 7, 10, 8.5), MarginRange(4, 11, None, 13)),
+    # Around the common NFL winning margins: a field goal, a touchdown, two scores.
+    League.NFL: (MarginRange(1, 1, 3, 2), MarginRange(2, 4, 7, 5.5), MarginRange(3, 8, 14, 11), MarginRange(4, 15, None, 18)),
+}
+
+
+def range_by_index(league: League, index: int) -> MarginRange | None:
+    return next((r for r in RANGES[League(league)] if r.index == index), None)
+
+
+def range_for(margin: float | None, league: League) -> MarginRange | None:
+    """The range a margin falls in. Half-points round towards the lower range
+    (3.5 is in 1–3), so every positive margin lands somewhere."""
+    if margin is None or margin <= 0:
+        return None
+    return next(r for r in RANGES[League(league)] if r.hi is None or margin <= r.hi + 0.5)
+
+
+def range_by_label(text: str | None, league: League) -> MarginRange | None:
+    """The range whose label this is ("4–6" or "4-6"), or None for anything else."""
+    if not text:
+        return None
+    norm = text.strip().replace("-", "–")
+    return next((r for r in RANGES[League(league)] if r.label == norm), None)
