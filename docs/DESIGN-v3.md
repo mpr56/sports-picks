@@ -1,6 +1,6 @@
 # Daily Picks Bot: Design Brief 3 (Game Cards)
 
-Builds on v1 (`DESIGN.md`) and v2 (margins, notes, unsure picks). Grading, stats and storage stay as they are. This brief changes **how picks are entered**: each game becomes a card with one dropdown, so a pick takes 2 taps and no typing.
+Status: built (Dec 2026). Builds on v1 (`DESIGN.md`) and v2 (margins, notes, unsure picks). Grading, stats and storage stay as they are. This brief changes **how picks are entered**: each game becomes a card with one dropdown, so a pick takes 2 taps and no typing.
 
 Chosen from the mocks: option **B · Game cards**, with 4 margin ranges and team colour badges.
 

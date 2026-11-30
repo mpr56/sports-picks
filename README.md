@@ -8,9 +8,9 @@ Serverless on AWS always-free (2 Lambdas, DynamoDB provisioned 1/1, EventBridge 
 
 ```
 src/core/        fixtures (ESPN), store (DynamoDB), grading, stats, slate, config, models
-src/messaging/   Messenger protocol, Discord adapter (client/render/interactions), console adapter (dry run)
+src/messaging/   Messenger protocol, Discord adapter (client, cards, render, interactions, badges), console adapter (dry run)
 src/handlers/    Lambda entry points: scheduled.py (04:00/18:00), interactions.py (Discord POSTs)
-scripts/         register_commands.py, dry_run.py
+scripts/         register_commands.py, dry_run.py, make_badges.py, backfill_v2.py, spike_v2_card.py
 tests/           pytest; tests/fixtures/ holds saved ESPN responses
 template.yaml    AWS SAM stack
 ```
@@ -78,15 +78,37 @@ aws lambda invoke --region $R --function-name <ScheduledFunctionName> \
 
 To see what would be sent without sending it, deploy with `DryRun=true`. The rendered messages are logged and no message IDs or recap flags are saved.
 
-## Picking (v2)
+## Picking (v3 cards)
 
-Each game has three buttons: `[ away ] [ home ] [ 🤷 unsure ]`.
+Each league's slate is a card with team badges. Every game has a dropdown and a **Note** button:
 
-- **Team button**: opens a form. *How close?* is required (free text like "by 6", "5-8", "by five", "tight one, like 3"). *Total points* and *Why?* are optional.
-- **🤷 unsure**: opens a form where every field is optional. *Leaning?* accepts an abbreviation, city, nickname or common short name (e.g. `BOS`, `Boston`, `Celtics`, `Cs`). If you leave it blank, the pick is skipped and isn't graded.
-- **Changing your mind**: tap any button before tip-off to reopen its form, prefilled with what you saved. The new submission replaces the old one, including switching between confident and unsure.
-- **Recap**: unsure picks never count toward the main record. Leans are tracked on their own line.
-- **Commands**: `/stats [league] [period]` shows accuracy (margin error, bias, close vs blowout, totals, with vs without a reason). `/history [n] [filter]` shows recent picks with your notes, and `filter:misses` is the one for reviewing bad reasoning.
+```
+🏀 NBA · Tue 1 Dec
+2 of 6 picked
+─────────────────────────────
+WSH @ CHA · 11:00am       [📝 Note]
+[ WSH by 4–6              ▾ ]
+```
+
+- **Dropdown**: pick the winner and a margin range in one go (`DEN by 1–3` … `DEN by 11+`, the same for the other team), or `Not sure, lean X`, or `No idea, skip`. Two taps a game, no typing.
+- **Ranges**: NBA `1–3 / 4–6 / 7–10 / 11+`, NFL `1–3 / 4–7 / 8–14 / 15+`. A range is stored as its middle value (`2 / 5 / 8.5 / 13` and `2 / 5.5 / 11 / 18`), so the margin stats work as before. Both tables are in `src/core/parse.py`.
+- **Note**: optional details: an exact margin (overrides the range, needs a team picked), total points, and why. Clear the exact margin to go back to its range.
+- **Changing your mind**: pick again from the dropdown any time before tip-off. Only the team and margin change; your note and total are kept.
+- **Locking**: the dropdown and Note are disabled once a game starts.
+- **04:00 reminder** and **`/today`** use the same cards. Picking there also updates the original slate card.
+- **Recap and commands**: the 18:00 recap is unchanged. `/stats` adds *range hit*: how often the real margin landed in the range you picked (exact margins via Note aren't counted). `/history` is unchanged.
+
+Slates sent before the upgrade (the v2 three-button rows) keep working.
+
+### Team badges
+
+`scripts/make_badges.py` draws a coloured circle per team (colours in `src/core/teams.py`) and uploads them as application emoji on the bot. The ids are committed in `src/messaging/discord/badges.json`. Teams without a badge show as plain text. Re-run with `--replace` after changing colours, then redeploy. `--preview DIR` writes the PNGs without uploading.
+
+### Upgrading a v2 deployment
+
+```sh
+sam build && sam deploy        # code only; no infra changes, no new commands, no backfill
+```
 
 ### Upgrading a v1 deployment
 
