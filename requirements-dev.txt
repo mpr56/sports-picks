@@ -2,3 +2,4 @@
 boto3
 moto[dynamodb]>=5
 pytest
+Pillow>=10.1

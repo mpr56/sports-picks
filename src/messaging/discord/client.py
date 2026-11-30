@@ -59,5 +59,14 @@ class DiscordClient:
     ) -> dict[str, Any]:
         return self._request("PATCH", f"/channels/{channel_id}/messages/{message_id}", payload, timeout)
 
+    def list_app_emojis(self, app_id: str) -> list[dict[str, Any]]:
+        return self._request("GET", f"/applications/{app_id}/emojis")["items"]
+
+    def create_app_emoji(self, app_id: str, name: str, image_data_uri: str) -> dict[str, Any]:
+        return self._request("POST", f"/applications/{app_id}/emojis", {"name": name, "image": image_data_uri})
+
+    def delete_app_emoji(self, app_id: str, emoji_id: str) -> None:
+        self._request("DELETE", f"/applications/{app_id}/emojis/{emoji_id}")
+
     def overwrite_global_commands(self, app_id: str, commands: list[dict[str, Any]]) -> Any:
         return self._request("PUT", f"/applications/{app_id}/commands", commands)

@@ -85,3 +85,13 @@ def test_maps_cover_every_espn_abbreviation_in_fixtures():
 
 def test_league_tables_have_expected_size():
     assert len(NBA) == 30 and len(NFL) == 32
+
+
+def test_every_team_has_a_badge_colour():
+    import re
+
+    from core.teams import COLORS, TEAMS
+
+    for league, teams in TEAMS.items():
+        assert set(COLORS[league]) == set(teams), league
+        assert all(re.fullmatch(r"#[0-9A-F]{6}", c) for c in COLORS[league].values())

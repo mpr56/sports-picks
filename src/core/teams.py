@@ -82,6 +82,29 @@ NFL: dict[str, list[str]] = {
 
 TEAMS: dict[League, dict[str, list[str]]] = {League.NBA: NBA, League.NFL: NFL}
 
+# Approximate primary colours, for the badge emoji (scripts/make_badges.py).
+# Plain circles with the abbreviation, not logos.
+COLORS: dict[League, dict[str, str]] = {
+    League.NBA: {
+        "ATL": "#C8102E", "BKN": "#2B2B2B", "BOS": "#007A33", "CHA": "#00788C", "CHI": "#CE1141",
+        "CLE": "#860038", "DAL": "#00538C", "DEN": "#0E2240", "DET": "#C8102E", "GS": "#1D428A",
+        "HOU": "#CE1141", "IND": "#002D62", "LAC": "#C8102E", "LAL": "#552583", "MEM": "#5D76A9",
+        "MIA": "#98002E", "MIL": "#00471B", "MIN": "#0C2340", "NO": "#0C2340", "NY": "#F58426",
+        "OKC": "#007AC1", "ORL": "#0077C0", "PHI": "#006BB6", "PHX": "#1D1160", "POR": "#E03A3E",
+        "SA": "#8A8D8F", "SAC": "#5A2D81", "TOR": "#CE1141", "UTAH": "#002B5C", "WSH": "#002B5C",
+    },
+    League.NFL: {
+        "ARI": "#97233F", "ATL": "#A71930", "BAL": "#241773", "BUF": "#00338D", "CAR": "#0085CA",
+        "CHI": "#0B162A", "CIN": "#FB4F14", "CLE": "#311D00", "DAL": "#003594", "DEN": "#FB4F14",
+        "DET": "#0076B6", "GB": "#203731", "HOU": "#03202F", "IND": "#002C5F", "JAX": "#006778",
+        "KC": "#E31837", "LAC": "#0080C6", "LAR": "#003594", "LV": "#2B2B2B", "MIA": "#008E97",
+        "MIN": "#4F2683", "NE": "#002244", "NO": "#D3BC8D", "NYG": "#0B2265", "NYJ": "#125740",
+        "PHI": "#004C54", "PIT": "#FFB612", "SEA": "#002244", "SF": "#AA0000", "TB": "#D50A0A",
+        "TEN": "#4B92DB", "WSH": "#5A1414",
+    },
+}
+
+
 # Abbreviations that are also everyday words. These only match when typed in
 # capitals, so "no idea" isn't read as a lean on New Orleans.
 WORD_ABBRS = {"NO"}
