@@ -6,7 +6,7 @@ import pytest
 from nacl.signing import SigningKey
 
 from core.config import Config, Secrets
-from core.models import League, Result, SentMessage, Status
+from core.models import Confidence, League, Result, SentMessage, Status
 from core.store import MemoryStore
 from handlers import interactions as handler_mod
 from handlers.interactions import route
@@ -74,64 +74,166 @@ def test_other_user_rejected(store):
     assert store.get_game(g.league, g.event_id).pick is None
 
 
-def test_pick_updates_message_components(store):
+def modal_submit(game, kind="pickmodal", team="BOS", values=None, message_id="m1", rows=None, user=OWNER):
+    cid = f"{kind}:{game.league}:{game.event_id}" + (f":{team}" if kind == "pickmodal" else "")
+    fields = [{"type": 1, "components": [{"type": 4, "custom_id": k, "value": v}]} for k, v in (values or {}).items()]
+    return {
+        "type": 5,
+        "user": {"id": user},
+        "channel_id": "dm-1",
+        "data": {"custom_id": cid, "components": fields},
+        "message": {
+            "id": message_id,
+            "channel_id": "dm-1",
+            "components": rows if rows is not None else render.components([game], NOW),
+        },
+    }
+
+
+def unsure_click(game):
+    return {"type": 3, "user": {"id": OWNER}, "data": {"custom_id": f"unsure:{game.league}:{game.event_id}"}}
+
+
+def test_team_button_opens_pick_modal(store):
+    g = make_game(NOW + timedelta(hours=2))
+    store.upsert_games([g])
+    resp = do(click(g, "BOS"), store)
+    assert resp["type"] == 9
+    assert resp["data"]["custom_id"] == f"pickmodal:NBA:{g.event_id}:BOS"
+    assert resp["data"]["title"] == "BOS to beat LAL"
+    assert store.get_game(g.league, g.event_id).pick is None  # nothing saved on click
+
+
+def test_unsure_button_opens_unsure_modal(store):
+    g = make_game(NOW + timedelta(hours=2))
+    store.upsert_games([g])
+    resp = do(unsure_click(g), store)
+    assert resp["type"] == 9 and resp["data"]["custom_id"] == f"unsuremodal:NBA:{g.event_id}"
+
+
+def test_button_on_started_game_is_locked(store):
+    g = make_game(NOW - timedelta(minutes=1))
+    store.upsert_games([g])
+    assert do(unsure_click(g), store)["data"]["content"] == "🔒 locked, game already started"
+
+
+def test_pick_modal_submit_saves_everything_and_updates_message(store):
     a, b = make_game(NOW + timedelta(hours=2)), make_game(NOW + timedelta(hours=3), home="PHX", away="DEN")
     store.upsert_games([a, b])
     rows = render.components([a, b], NOW)
-    resp = do(click(a, "BOS", rows=rows), store)
+    values = {"margin_text": "by 6", "total_text": "224", "note_text": "tatum back, lakers on a b2b"}
+    resp = do(modal_submit(a, values=values, rows=rows), store)
     assert resp["type"] == 7
     first, second = resp["data"]["components"]
-    assert [x["style"] for x in first["components"]] == [render.STYLE_SECONDARY, render.STYLE_SUCCESS]
-    assert all(x["style"] == render.STYLE_PRIMARY for x in second["components"])
-    assert store.get_game(a.league, a.event_id).pick == "BOS"
+    assert [x["label"] for x in first["components"]] == ["LAL", "✅ BOS by 6", "🤷 unsure"]
+    assert [x["label"] for x in second["components"]] == ["DEN", "PHX", "🤷 unsure"]
 
-    # Switch the pick.
-    resp = do(click(a, "LAL", rows=rows), store)
-    first = resp["data"]["components"][0]
-    assert [x["style"] for x in first["components"]] == [render.STYLE_SUCCESS, render.STYLE_SECONDARY]
-    assert store.get_game(a.league, a.event_id).pick == "LAL"
+    got = store.get_game(a.league, a.event_id)
+    assert (got.pick, got.confidence, got.pick_margin, got.pick_total) == ("BOS", Confidence.CONFIDENT, 6, 224)
+    assert got.pick_margin_text == "by 6" and got.pick_note == "tatum back, lakers on a b2b"
 
 
-def test_locked_after_start(store):
-    g = make_game(NOW - timedelta(minutes=1))
+def test_unreadable_margin_saves_team_and_says_so(store):
+    g = make_game(NOW + timedelta(hours=2))
     store.upsert_games([g])
-    resp = do(click(g, "BOS"), store)
-    assert resp == {"type": 4, "data": {"content": "🔒 locked, game already started", "flags": 64}}
+    edits = []
+    resp = do(
+        modal_submit(g, values={"margin_text": "comfortably"}),
+        store,
+        edit_components=lambda ch, mid, rows: edits.append((ch, mid, rows)),
+    )
+    assert resp["type"] == 4 and resp["data"]["flags"] == 64
+    assert resp["data"]["content"] == "saved BOS but couldnt read a margin, tap BOS again to add one"
+    got = store.get_game(g.league, g.event_id)
+    assert got.pick == "BOS" and got.pick_margin is None and got.pick_margin_text == "comfortably"
+    [(ch, mid, rows)] = edits
+    assert (ch, mid) == ("dm-1", "m1")
+    assert rows[0]["components"][1]["label"] == "✅ BOS"
 
 
-def test_locked_when_void(store):
-    g = make_game(NOW + timedelta(hours=1), status=Status.VOID)
+def test_total_out_of_range_dropped_with_note(store):
+    g = make_game(NOW + timedelta(hours=2))
     store.upsert_games([g])
-    assert "locked" in do(click(g, "BOS"), store)["data"]["content"]
+    resp = do(modal_submit(g, values={"margin_text": "6", "total_text": "24"}), store)
+    assert "nba totals are 150-300" in resp["data"]["content"]
+    got = store.get_game(g.league, g.event_id)
+    assert got.pick_margin == 6 and got.pick_total is None and got.pick_total_text == "24"
 
 
-def test_unknown_game(store):
-    g = make_game()
-    assert do(click(g, "BOS"), store)["data"]["content"] == "Couldn't find that game."
+def test_unsure_with_lean(store):
+    g = make_game(NOW + timedelta(hours=2))
+    store.upsert_games([g])
+    values = {"lean_text": "celtics", "margin_text": "by 2", "total_text": "", "note_text": "back to back"}
+    resp = do(modal_submit(g, kind="unsuremodal", values=values), store)
+    assert resp["type"] == 7
+    assert resp["data"]["components"][0]["components"][2]["label"] == "🤷 leaning BOS"
+    got = store.get_game(g.league, g.event_id)
+    assert (got.confidence, got.pick, got.pick_margin, got.lean_text) == (Confidence.UNSURE, "BOS", 2, "celtics")
 
 
-def test_pick_from_reminder_syncs_original_slate(store):
+def test_blank_unsure_is_valid(store):
+    g = make_game(NOW + timedelta(hours=2))
+    store.upsert_games([g])
+    resp = do(modal_submit(g, kind="unsuremodal", values={"lean_text": "", "note_text": ""}), store)
+    assert resp["type"] == 7
+    assert resp["data"]["components"][0]["components"][2]["label"] == "🤷 no idea"
+    got = store.get_game(g.league, g.event_id)
+    assert got.confidence == Confidence.UNSURE and got.pick is None and got.has_entry
+
+
+def test_unclear_lean_saved_as_unsure_with_note(store):
+    g = make_game(NOW + timedelta(hours=2))
+    store.upsert_games([g])
+    resp = do(modal_submit(g, kind="unsuremodal", values={"lean_text": "lakers or celtics"}), store)
+    assert resp["data"]["content"] == "saved as unsure, couldnt tell which team u meant"
+    assert store.get_game(g.league, g.event_id).pick is None
+
+
+def test_switch_unsure_to_confident_replaces_everything(store):
+    g = make_game(NOW + timedelta(hours=2))
+    store.upsert_games([g])
+    do(modal_submit(g, kind="unsuremodal", values={"lean_text": "LAL", "note_text": "coin flip", "total_text": "220"}), store)
+    do(modal_submit(g, team="BOS", values={"margin_text": "5"}), store)
+    got = store.get_game(g.league, g.event_id)
+    assert (got.confidence, got.pick, got.pick_margin) == (Confidence.CONFIDENT, "BOS", 5)
+    assert got.pick_note is None and got.pick_total is None and got.lean_text is None
+
+
+def test_modal_submitted_after_tipoff_is_rejected(store):
+    g = make_game(NOW + timedelta(minutes=1))
+    store.upsert_games([g])
+    later = NOW + timedelta(minutes=2)
+    resp = route(modal_submit(g, values={"margin_text": "6"}), owner_id=OWNER, store=store, cfg=CFG, now=later)
+    assert resp["data"]["content"] == "🔒 locked, game already started"
+    assert store.get_game(g.league, g.event_id).pick is None
+
+
+def test_modal_from_reminder_syncs_original_slate(store):
     a, b = make_game(NOW + timedelta(hours=2)), make_game(NOW + timedelta(hours=3))
     store.upsert_games([a, b])
     store.save_message_ids([SentMessage("slate-1", [a, b])])
     edits = []
-    resp = do(click(a, "BOS", message_id="reminder-9"), store, update_slate=lambda mid, gs: edits.append((mid, gs)))
+    resp = do(
+        modal_submit(a, values={"margin_text": "6"}, message_id="reminder-9"),
+        store,
+        update_slate=lambda mid, gs: edits.append((mid, gs)),
+    )
     assert resp["type"] == 7
     [(mid, games)] = edits
     assert mid == "slate-1"
     assert {g.gid: g.pick for g in games} == {a.gid: "BOS", b.gid: None}
 
 
-def test_pick_from_slate_does_not_double_edit(store):
+def test_modal_from_slate_does_not_double_edit(store):
     a = make_game(NOW + timedelta(hours=2))
     store.upsert_games([a])
     store.save_message_ids([SentMessage("slate-1", [a])])
     edits = []
-    do(click(a, "BOS", message_id="slate-1"), store, update_slate=lambda *x: edits.append(x))
+    do(modal_submit(a, values={"margin_text": "6"}, message_id="slate-1"), store, update_slate=lambda *x: edits.append(x))
     assert edits == []
 
 
-def test_slate_sync_failure_still_saves_pick(store):
+def test_discord_failures_never_lose_the_pick(store):
     a = make_game(NOW + timedelta(hours=2))
     store.upsert_games([a])
     store.save_message_ids([SentMessage("slate-1", [a])])
@@ -139,8 +241,21 @@ def test_slate_sync_failure_still_saves_pick(store):
     def boom(*_):
         raise RuntimeError("discord down")
 
-    assert do(click(a, "BOS", message_id="other"), store, update_slate=boom)["type"] == 7
+    resp = do(modal_submit(a, values={"margin_text": "??"}, message_id="other"), store, update_slate=boom, edit_components=boom)
+    assert resp["type"] == 4
     assert store.get_game(a.league, a.event_id).pick == "BOS"
+
+
+def test_modal_values_handles_label_components():
+    from messaging.discord.interactions import modal_values
+
+    data = {
+        "components": [
+            {"type": 18, "component": {"type": 4, "custom_id": "margin_text", "value": "by 6"}},
+            {"type": 1, "components": [{"type": 4, "custom_id": "note_text", "value": ""}]},
+        ]
+    }
+    assert modal_values(data) == {"margin_text": "by 6", "note_text": ""}
 
 
 def test_stats_command(store):
@@ -195,12 +310,18 @@ def test_handler_ping_with_base64_body_and_mixed_case_headers(lambda_env):
     assert json.loads(resp["body"]) == {"type": 1}
 
 
-def test_handler_button_end_to_end(lambda_env, monkeypatch):
+def test_handler_modal_end_to_end(lambda_env, monkeypatch):
     monkeypatch.setattr(handler_mod, "utc_now", lambda: NOW)
     g = make_game(NOW + timedelta(hours=2), league=League.NFL, home="BUF", away="KC")
     lambda_env.upsert_games([g])
+
     body = json.dumps(click(g, "KC")).encode()
+    resp = handler_mod.handler({"body": body.decode(), "headers": sign(body)})
+    assert json.loads(resp["body"])["type"] == 9
+
+    body = json.dumps(modal_submit(g, team="KC", values={"margin_text": "a td, so 7"})).encode()
     resp = handler_mod.handler({"body": body.decode(), "headers": sign(body)})
     assert resp["statusCode"] == 200
     assert json.loads(resp["body"])["type"] == 7
-    assert lambda_env.get_game(League.NFL, g.event_id).pick == "KC"
+    got = lambda_env.get_game(League.NFL, g.event_id)
+    assert got.pick == "KC" and got.pick_margin == 7

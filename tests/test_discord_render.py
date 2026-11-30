@@ -33,8 +33,9 @@ def test_slate_single_chunk():
     [(payload, part)] = render.slate_messages(League.NBA, [g], SYD, NOW)
     assert payload["content"] == "🏀 NBA · Tue 1 Dec\n\nLAL @ BOS · 11:30am"
     [row] = payload["components"]
-    away, home = row["components"]
-    assert (away["label"], home["label"]) == ("LAL", "BOS")
+    away, home, unsure = row["components"]
+    assert (away["label"], home["label"], unsure["label"]) == ("LAL", "BOS", "🤷 unsure")
+    assert unsure["custom_id"] == f"unsure:NBA:{g.event_id}" and unsure["style"] == render.STYLE_SECONDARY
     assert away["custom_id"] == f"pick:NBA:{g.event_id}:LAL"
     assert away["style"] == home["style"] == render.STYLE_PRIMARY
     assert not away["disabled"]
@@ -56,8 +57,8 @@ def test_custom_id_under_100_chars():
 
 def test_picked_button_green_other_grey():
     g = make_game(TUE_1130, pick="BOS")
-    away, home = render.game_row(g, NOW)["components"]
-    assert home["style"] == render.STYLE_SUCCESS and home["label"] == "BOS ✓"
+    away, home, _ = render.game_row(g, NOW)["components"]
+    assert home["style"] == render.STYLE_SUCCESS and home["label"] == "✅ BOS"
     assert away["style"] == render.STYLE_SECONDARY
     assert not home["disabled"] and not away["disabled"]  # can still switch
 

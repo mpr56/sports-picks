@@ -10,8 +10,8 @@ from nacl.signing import VerifyKey
 
 from messaging.discord.render import FLAG_EPHEMERAL
 
-PING, APPLICATION_COMMAND, MESSAGE_COMPONENT = 1, 2, 3
-PONG, CHANNEL_MESSAGE, UPDATE_MESSAGE = 1, 4, 7
+PING, APPLICATION_COMMAND, MESSAGE_COMPONENT, MODAL_SUBMIT = 1, 2, 3, 5
+PONG, CHANNEL_MESSAGE, UPDATE_MESSAGE, MODAL = 1, 4, 7, 9
 
 
 def verify_signature(public_key_hex: str, signature_hex: str, timestamp: str, body: bytes) -> bool:
@@ -29,17 +29,53 @@ def user_id_of(interaction: dict[str, Any]) -> str | None:
 
 
 @dataclass(frozen=True)
-class PickClick:
+class GameAction:
+    """A button click or modal submit aimed at one game."""
+
+    kind: str  # "pick" | "unsure" (buttons), "pickmodal" | "unsuremodal" (modals)
     league: str
     event_id: str
-    team: str
+    team: str | None = None
 
 
-def parse_pick(custom_id: str) -> PickClick | None:
+_SHAPES = {"pick": 4, "unsure": 3, "pickmodal": 4, "unsuremodal": 3}
+
+
+def parse_action(custom_id: str) -> GameAction | None:
     parts = custom_id.split(":")
-    if len(parts) != 4 or parts[0] != "pick" or not all(parts[1:]):
+    if not parts or _SHAPES.get(parts[0]) != len(parts) or not all(parts[1:]):
         return None
-    return PickClick(league=parts[1], event_id=parts[2], team=parts[3])
+    return GameAction(kind=parts[0], league=parts[1], event_id=parts[2], team=parts[3] if len(parts) == 4 else None)
+
+
+def parse_pick(custom_id: str) -> GameAction | None:
+    """v1 name, kept for the team-button shape only."""
+    action = parse_action(custom_id)
+    return action if action and action.kind == "pick" else None
+
+
+def modal_values(data: dict[str, Any]) -> dict[str, str]:
+    """custom_id -> submitted text. Handles both legacy action-row modals and
+    the newer Label-wrapped components."""
+    out: dict[str, str] = {}
+
+    def walk(node: Any) -> None:
+        if isinstance(node, dict):
+            if node.get("type") == 4 and "custom_id" in node:
+                out[node["custom_id"]] = node.get("value") or ""
+            for key in ("components", "component"):
+                if key in node:
+                    walk(node[key])
+        elif isinstance(node, list):
+            for child in node:
+                walk(child)
+
+    walk(data.get("components", []))
+    return out
+
+
+def command_options(data: dict[str, Any]) -> dict[str, Any]:
+    return {o["name"]: o.get("value") for o in data.get("options", []) or []}
 
 
 def pong() -> dict[str, Any]:
@@ -52,6 +88,10 @@ def ephemeral(text: str) -> dict[str, Any]:
 
 def message(payload: dict[str, Any]) -> dict[str, Any]:
     return {"type": CHANNEL_MESSAGE, "data": payload}
+
+
+def modal(payload: dict[str, Any]) -> dict[str, Any]:
+    return {"type": MODAL, "data": payload}
 
 
 def update_components(rows: list[dict[str, Any]]) -> dict[str, Any]:

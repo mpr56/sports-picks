@@ -10,7 +10,7 @@ from datetime import date, datetime
 from typing import Any
 from zoneinfo import ZoneInfo
 
-from core.models import Game, League, Record, Result, Stats, Status
+from core.models import Confidence, Game, League, Record, Result, Stats, Status
 from core.slate import chunk
 
 MAX_ROWS = 5
@@ -82,25 +82,38 @@ def custom_id(g: Game, team: str) -> str:
     return f"pick:{g.league}:{g.event_id}:{team}"
 
 
+def unsure_id(g: Game) -> str:
+    return f"unsure:{g.league}:{g.event_id}"
+
+
+def fmt_num(n: float | int | None) -> str:
+    if n is None:
+        return ""
+    return str(int(n)) if float(n).is_integer() else f"{n:g}"
+
+
+def _button(style: int, label: str, cid: str, disabled: bool) -> Payload:
+    return {"type": 2, "style": style, "label": label[:80], "custom_id": cid, "disabled": disabled}
+
+
 def game_row(g: Game, now: datetime) -> Payload:
+    """[ away ] [ home ] [ 🤷 unsure ], reflecting whatever is saved."""
     locked = g.is_locked(now)
+    conf = g.effective_confidence
     buttons = []
     for team in g.teams():
-        if g.pick == team:
-            style, label = STYLE_SUCCESS, f"{team} ✓"
-        elif g.pick is None and not locked:
-            style, label = STYLE_PRIMARY, team
+        if conf == Confidence.CONFIDENT and g.pick == team:
+            label = f"✅ {team} by {fmt_num(g.pick_margin)}" if g.pick_margin is not None else f"✅ {team}"
+            buttons.append(_button(STYLE_SUCCESS, label, custom_id(g, team), locked))
+        elif conf == Confidence.CONFIDENT or locked:
+            buttons.append(_button(STYLE_SECONDARY, team, custom_id(g, team), locked))
         else:
-            style, label = STYLE_SECONDARY, team
-        buttons.append(
-            {
-                "type": 2,
-                "style": style,
-                "label": label,
-                "custom_id": custom_id(g, team),
-                "disabled": locked,
-            }
-        )
+            buttons.append(_button(STYLE_PRIMARY, team, custom_id(g, team), locked))
+    if conf == Confidence.UNSURE:
+        unsure_label = f"🤷 leaning {g.pick}" if g.pick else "🤷 no idea"
+    else:
+        unsure_label = "🤷 unsure"
+    buttons.append(_button(STYLE_SECONDARY, unsure_label, unsure_id(g), locked))
     return {"type": 1, "components": buttons}
 
 
@@ -116,11 +129,72 @@ def game_ids_in_components(rows: list[Payload]) -> list[tuple[str, str]]:
     for row in rows or []:
         for comp in row.get("components", []):
             parts = str(comp.get("custom_id", "")).split(":")
-            if len(parts) == 4 and parts[0] == "pick":
+            if (parts[0] == "pick" and len(parts) == 4) or (parts[0] == "unsure" and len(parts) == 3):
                 key = (parts[1], parts[2])
                 if key not in seen:
                     seen.append(key)
     return seen
+
+
+# --- modals ----------------------------------------------------------------
+
+TEXT_SHORT, TEXT_PARAGRAPH = 1, 2
+
+
+def text_input(
+    cid: str, label: str, style: int, required: bool, placeholder: str, value: str | None, max_length: int
+) -> Payload:
+    field: Payload = {
+        "type": 4,
+        "custom_id": cid,
+        "label": label,
+        "style": style,
+        "required": required,
+        "placeholder": placeholder[:100],
+        "max_length": max_length,
+    }
+    if value:
+        field["value"] = value[:max_length]
+    return {"type": 1, "components": [field]}
+
+
+def pick_modal(g: Game, team: str) -> Payload:
+    """Confident pick on `team`. Prefilled from whatever is saved."""
+    return {
+        "custom_id": f"pickmodal:{g.league}:{g.event_id}:{team}",
+        "title": f"{team} to beat {g.opponent(team)}"[:45],
+        "components": [
+            text_input("margin_text", "How close?", TEXT_SHORT, True,
+                       'e.g. "by 6" or "tight one, like 3"', g.pick_margin_text, 100),
+            text_input("total_text", "Total points", TEXT_SHORT, False, "e.g. 224", g.pick_total_text, 50),
+            text_input("note_text", "Why?", TEXT_PARAGRAPH, False, "why u like it", g.pick_note, 1000),
+        ],
+    }
+
+
+def unsure_modal(g: Game) -> Payload:
+    lean = g.lean_text or g.pick
+    return {
+        "custom_id": f"unsuremodal:{g.league}:{g.event_id}",
+        "title": f"{matchup(g)} · not sure"[:45],
+        "components": [
+            text_input("lean_text", "Leaning?", TEXT_SHORT, False,
+                       f"{g.away} or {g.home}, or leave blank", lean, 50),
+            text_input("margin_text", "How close?", TEXT_SHORT, False, 'e.g. "by 2"', g.pick_margin_text, 100),
+            text_input("total_text", "Total points", TEXT_SHORT, False, "e.g. 224", g.pick_total_text, 50),
+            text_input("note_text", "What's making it hard?", TEXT_PARAGRAPH, False,
+                       "injuries, back to back, etc", g.pick_note, 1000),
+        ],
+    }
+
+
+def entry_text(g: Game) -> str:
+    conf = g.effective_confidence
+    if conf == Confidence.CONFIDENT:
+        return f"picked {g.pick}" + (f" by {fmt_num(g.pick_margin)}" if g.pick_margin is not None else "")
+    if conf == Confidence.UNSURE:
+        return f"🤷 leaning {g.pick}" if g.pick else "🤷 no idea"
+    return "not picked"
 
 
 # --- messages --------------------------------------------------------------
@@ -214,8 +288,7 @@ def today_line(g: Game, tz: ZoneInfo, now: datetime) -> str:
         state = "🔴 live" + (f" {g.away_score}-{g.home_score}" if g.home_score is not None else "")
     else:
         state = ""
-    pick = f"picked {g.pick}" if g.pick else "not picked"
-    return " · ".join(x for x in (base, state, pick) if x)
+    return " · ".join(x for x in (base, state, entry_text(g)) if x)
 
 
 def today_message(games: list[Game], tz: ZoneInfo, now: datetime, title_date: date) -> Payload:
@@ -223,7 +296,7 @@ def today_message(games: list[Game], tz: ZoneInfo, now: datetime, title_date: da
         return {"content": f"📅 Slate · {fmt_date(title_date)}\nNo games."}
     open_games = [g for g in games if not g.is_locked(now)]
     # Unpicked first if there are more open games than button rows.
-    with_buttons = sorted(sorted(open_games, key=lambda g: (g.pick is not None, g.sk))[:MAX_ROWS], key=lambda g: g.sk)
+    with_buttons = sorted(sorted(open_games, key=lambda g: (g.has_entry, g.sk))[:MAX_ROWS], key=lambda g: g.sk)
     lines = [f"📅 Slate · {fmt_dates(games, tz)}", *(today_line(g, tz, now) for g in games)]
     if len(open_games) > MAX_ROWS:
         lines.append(f"_Buttons shown for {MAX_ROWS} of {len(open_games)} open games._")
