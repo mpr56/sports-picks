@@ -78,6 +78,27 @@ aws lambda invoke --region $R --function-name <ScheduledFunctionName> \
 
 To see what would be sent without sending it, deploy with `DryRun=true`. The rendered messages are logged and no message IDs or recap flags are saved.
 
+## Picking (v2)
+
+Each game has three buttons: `[ away ] [ home ] [ 🤷 unsure ]`.
+
+- **Team button**: opens a form. *How close?* is required (free text like "by 6", "5-8", "by five", "tight one, like 3"). *Total points* and *Why?* are optional.
+- **🤷 unsure**: opens a form where every field is optional. *Leaning?* accepts an abbreviation, city, nickname or common short name (e.g. `BOS`, `Boston`, `Celtics`, `Cs`). If you leave it blank, the pick is skipped and isn't graded.
+- **Changing your mind**: tap any button before tip-off to reopen its form, prefilled with what you saved. The new submission replaces the old one, including switching between confident and unsure.
+- **Recap**: unsure picks never count toward the main record. Leans are tracked on their own line.
+- **Commands**: `/stats [league] [period]` shows accuracy (margin error, bias, close vs blowout, totals, with vs without a reason). `/history [n] [filter]` shows recent picks with your notes, and `filter:misses` is the one for reviewing bad reasoning.
+
+### Upgrading a v1 deployment
+
+```sh
+sam build && sam deploy                                   # code only; no infra changes
+AWS_REGION=ap-southeast-2 .venv/bin/python scripts/register_commands.py   # adds /history + options
+AWS_REGION=ap-southeast-2 .venv/bin/python scripts/backfill_v2.py         # dry run: shows what changes
+AWS_REGION=ap-southeast-2 .venv/bin/python scripts/backfill_v2.py --apply
+```
+
+v1 picks (no margin or confidence) count as confident picks, and the margin stats skip them.
+
 ## Behaviour notes
 
 - **Schedule**: `EveningHour/Minute` (default 18:00) and `MorningHour/Minute` (default 04:00) are stack parameters. They're evaluated in `Australia/Sydney` by EventBridge Scheduler, which handles DST.
