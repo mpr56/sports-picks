@@ -24,8 +24,10 @@ from core.store import gid_of
 from messaging.discord import badges
 from messaging.discord.render import (
     LEAGUE_EMOJI,
+    RESULT_EMOJI,
     TEXT_PARAGRAPH,
     TEXT_SHORT,
+    entry_text,
     fmt_date,
     fmt_dates,
     fmt_num,
@@ -356,8 +358,6 @@ def reminder_messages(games: list[Game], tz: ZoneInfo, now: datetime) -> list[tu
 
 def today_line(g: Game, tz: ZoneInfo, now: datetime) -> str:
     """A game listed as text in /today (started, or past the dropdown budget)."""
-    from messaging.discord.render import RESULT_EMOJI, entry_text
-
     state = status_text(g, now)
     if g.status == Status.FINAL and g.result in RESULT_EMOJI:
         state += f" {RESULT_EMOJI[g.result]}"

@@ -1,7 +1,8 @@
 """Builds Discord message payloads. Pure functions, no I/O.
 
-Message text is static (the game list). Button state lives in the components,
-so a pick only ever needs a components-only edit.
+Text messages (results, /stats, /history) plus the v2 button rows and modals,
+which stay so slates sent before the v3 upgrade keep working. Slates,
+reminders and /today are v3 cards: see cards.py.
 """
 
 from __future__ import annotations
@@ -11,9 +12,8 @@ from typing import Any
 from zoneinfo import ZoneInfo
 
 from core import grading
-from core.models import Confidence, Game, League, Record, Result, Status
+from core.models import Confidence, Game, League, Record, Result
 from core.stats import CLOSE_MARGIN, Summary
-from core.slate import chunk
 
 MAX_ROWS = 5
 MAX_CONTENT = 2000
@@ -202,33 +202,6 @@ def entry_text(g: Game) -> str:
 # --- messages --------------------------------------------------------------
 
 
-def slate_messages(league: League, games: list[Game], tz: ZoneInfo, now: datetime) -> list[tuple[Payload, list[Game]]]:
-    chunks = chunk(games, MAX_ROWS)
-    out = []
-    for i, part in enumerate(chunks, 1):
-        header = f"{LEAGUE_EMOJI.get(league, '')} {league} · {fmt_dates(part, tz)}".strip()
-        if len(chunks) > 1:
-            header += f"\n{i}/{len(chunks)}"
-        body = "\n".join(game_line(g, tz) for g in part)
-        out.append(({"content": f"{header}\n\n{body}", "components": components(part, now)}, part))
-    return out
-
-
-def reminder_messages(games: list[Game], tz: ZoneInfo, now: datetime) -> list[tuple[Payload, list[Game]]]:
-    n = len(games)
-    out = []
-    chunks = chunk(games, MAX_ROWS)
-    for i, part in enumerate(chunks):
-        lines = [f"{LEAGUE_EMOJI.get(g.league, '')} {game_line(g, tz)}".strip() for g in part]
-        if i == 0:
-            header = f"⏰ {n} game{'s' if n != 1 else ''} still unpicked"
-            content = header + "\n" + "\n".join(lines)
-        else:
-            content = "\n".join(lines)
-        out.append(({"content": content, "components": components(part, now)}, part))
-    return out
-
-
 NOTE_PREVIEW = 200
 
 
@@ -302,34 +275,6 @@ def results_messages(graded: list[Game], summary: Summary, tz: ZoneInfo) -> list
         lines.append(f"➖ {no_picks} no pick{'s' if no_picks != 1 else ''}")
     text = "\n".join(lines) + "\n\n" + season_footer(summary)
     return [{"content": part} for part in split_content(text)]
-
-
-def today_line(g: Game, tz: ZoneInfo, now: datetime) -> str:
-    base = f"{LEAGUE_EMOJI.get(g.league, '')} {game_line(g, tz)}".strip()
-    if g.status == Status.VOID:
-        state = "🚫 void"
-    elif g.status == Status.FINAL:
-        state = f"final {g.away_score}-{g.home_score}"
-        if g.result in RESULT_EMOJI:
-            state += f" {RESULT_EMOJI[g.result]}"
-    elif g.status == Status.LIVE or g.start_time <= now:
-        state = "🔴 live" + (f" {g.away_score}-{g.home_score}" if g.home_score is not None else "")
-    else:
-        state = ""
-    return " · ".join(x for x in (base, state, entry_text(g)) if x)
-
-
-def today_message(games: list[Game], tz: ZoneInfo, now: datetime, title_date: date) -> Payload:
-    if not games:
-        return {"content": f"📅 Slate · {fmt_date(title_date)}\nNo games."}
-    open_games = [g for g in games if not g.is_locked(now)]
-    # Unpicked first if there are more open games than button rows.
-    with_buttons = sorted(sorted(open_games, key=lambda g: (g.has_entry, g.sk))[:MAX_ROWS], key=lambda g: g.sk)
-    lines = [f"📅 Slate · {fmt_dates(games, tz)}", *(today_line(g, tz, now) for g in games)]
-    if len(open_games) > MAX_ROWS:
-        lines.append(f"_Buttons shown for {MAX_ROWS} of {len(open_games)} open games._")
-    content = split_content("\n".join(lines))[0]
-    return {"content": content, "components": components(with_buttons, now)}
 
 
 # --- /stats and /history -------------------------------------------------------

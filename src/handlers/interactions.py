@@ -337,7 +337,7 @@ def handle_command(interaction: dict[str, Any], store: BaseStore, cfg: Config, n
     if name == "today":
         start, end = today_window(now, cfg.evening_time, cfg.tz, cfg.slate_hours)
         games = store.games_between(start, end)
-        return ix.message(render.today_message(games, cfg.tz, now, start.date()))
+        return ix.message(cards.today_message(games, cfg.tz, now, start.date()))
     return ix.ephemeral(f"Unknown command: {name}")
 
 

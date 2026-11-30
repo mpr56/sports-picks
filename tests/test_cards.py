@@ -3,7 +3,7 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from core.models import Confidence, League, Status
+from core.models import Confidence, League, Result, Status
 from messaging.discord import badges, cards
 from tests.conftest import NOW, final, make_game
 
@@ -219,3 +219,14 @@ def test_parse_layout_ignores_discord_extras():
     (card,) = cards.parse_layout(echoed)
     assert card.league == League.NFL and card.items == [cards.GameItem("NFL", "401")]
     assert cards.is_card_message(echoed) and not cards.is_card_message([{"type": 1, "components": []}])
+
+
+def test_today_text_lines_show_scores_and_results():
+    done = final(make_game(NOW - timedelta(hours=3), pick="BOS"), 100, 90)
+    done.result = Result.WIN
+    live = make_game(NOW - timedelta(minutes=30), status=Status.LIVE, home_score=50, away_score=48)
+    upcoming = make_game(NOW + timedelta(hours=1))
+    text = cards.to_text(cards.today_message([done, live, upcoming], TZ, NOW, NOW.date()))
+    assert "final 90-100 ✅ · picked BOS" in text
+    assert "🔴 live 48-50 · not picked" in text
+    assert "Pick winner + margin" in text

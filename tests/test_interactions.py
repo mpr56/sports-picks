@@ -273,10 +273,12 @@ def test_today_command(store):
     later = make_game(NOW + timedelta(hours=30))  # tomorrow's slate, not today's
     store.upsert_games([g, later])
     resp = do({"type": 2, "member": {"user": {"id": OWNER}}, "data": {"name": "today"}}, store)
-    content = resp["data"]["content"]
-    assert "picked BOS" in content
-    assert content.count("LAL @ BOS") == 1
-    assert len(resp["data"]["components"]) == 1
+    from messaging.discord import cards
+
+    text = cards.to_text(resp["data"])
+    assert resp["data"]["flags"] == cards.IS_COMPONENTS_V2
+    assert "✅ BOS" in text  # a pick with no margin shows in the dropdown placeholder
+    assert text.count("@") == 1  # tomorrow's game isn't in today's slate
 
 
 # --- Lambda handler ----------------------------------------------------------

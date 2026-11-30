@@ -55,7 +55,7 @@ class ConsoleMessenger:
         return sent
 
     def send_reminder(self, games: list[Game]) -> None:
-        for payload, _ in render.reminder_messages(games, self.tz, self.clock()):
+        for payload, _ in cards.reminder_messages(games, self.tz, self.clock()):
             self._emit("reminder", payload)
 
     def send_results(self, graded: list[Game], summary: Summary) -> None:

@@ -3,9 +3,9 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from core.models import League, Result, Status
+from core.models import League, Status
 from messaging.discord import render
-from tests.conftest import NOW, final, make_game
+from tests.conftest import NOW, make_game
 
 SYD = ZoneInfo("Australia/Sydney")
 TUE_1130 = datetime(2026, 12, 1, 0, 30, tzinfo=timezone.utc)  # Tue 1 Dec 11:30am AEDT
@@ -17,26 +17,6 @@ def test_fmt_time():
     assert render.fmt_time(datetime(2026, 12, 1, 13, 0, tzinfo=timezone.utc), SYD) == "12:00am"
 
 
-def test_slate_single_chunk():
-    g = make_game(TUE_1130)
-    [(payload, part)] = render.slate_messages(League.NBA, [g], SYD, NOW)
-    assert payload["content"] == "🏀 NBA · Tue 1 Dec\n\nLAL @ BOS · 11:30am"
-    [row] = payload["components"]
-    away, home, unsure = row["components"]
-    assert (away["label"], home["label"], unsure["label"]) == ("LAL", "BOS", "🤷 unsure")
-    assert unsure["custom_id"] == f"unsure:NBA:{g.event_id}" and unsure["style"] == render.STYLE_SECONDARY
-    assert away["custom_id"] == f"pick:NBA:{g.event_id}:LAL"
-    assert away["style"] == home["style"] == render.STYLE_PRIMARY
-    assert not away["disabled"]
-    assert part == [g]
-
-
-def test_slate_chunks_into_fives_with_counter():
-    games = [make_game(TUE_1130 + timedelta(minutes=i)) for i in range(11)]
-    msgs = render.slate_messages(League.NFL, games, SYD, NOW)
-    assert [len(p["components"]) for p, _ in msgs] == [5, 5, 1]
-    assert msgs[0][0]["content"].startswith("🏈 NFL · Tue 1 Dec\n1/3\n\n")
-    assert "\n3/3\n" in msgs[2][0]["content"]
 
 
 def test_custom_id_under_100_chars():
@@ -71,28 +51,9 @@ def test_game_ids_roundtrip():
     assert render.game_ids_in_components(rows) == [("NFL", g.event_id) for g in games]
 
 
-def test_reminder():
-    a = make_game(TUE_1130 + timedelta(hours=1, minutes=30), home="PHX", away="DEN")
-    b = make_game(datetime(2026, 11, 30, 18, 0, tzinfo=timezone.utc), league=League.NFL, home="BUF", away="KC")
-    [(payload, _)] = render.reminder_messages([a, b], SYD, NOW)
-    assert payload["content"] == "⏰ 2 games still unpicked\n🏀 DEN @ PHX · 1:00pm\n🏈 KC @ BUF · 5:00am"
-    assert len(payload["components"]) == 2
-
 
 def test_split_content():
     text = "\n".join(["x" * 900] * 5)
     parts = render.split_content(text)
     assert all(len(p) <= 2000 for p in parts)
     assert "\n".join(parts) == text
-
-
-def test_today_message_buttons_only_for_open_games():
-    done = final(make_game(NOW - timedelta(hours=3), pick="BOS"), 100, 90)
-    done.result = Result.WIN
-    live = make_game(NOW - timedelta(minutes=30), status=Status.LIVE, home_score=50, away_score=48)
-    upcoming = [make_game(NOW + timedelta(hours=h)) for h in range(1, 8)]
-    payload = render.today_message([done, live, *upcoming], SYD, NOW, NOW.date())
-    assert "final 90-100 ✅ · picked BOS" in payload["content"]
-    assert "🔴 live 48-50 · not picked" in payload["content"]
-    assert len(payload["components"]) == 5
-    assert "Buttons shown for 5 of 7 open games" in payload["content"]
