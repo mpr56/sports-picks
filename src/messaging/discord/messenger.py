@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 from core.models import Game, League, SentMessage, utc_now
 from core.stats import Summary
 from core.slate import by_league
-from messaging.discord import render
+from messaging.discord import cards, render
 from messaging.discord.client import DiscordClient
 
 
@@ -36,7 +36,7 @@ class DiscordMessenger:
         sent = []
         now = self.clock()
         for league, league_games in by_league(games, self.leagues):
-            for payload, part in render.slate_messages(league, league_games, self.tz, now):
+            for payload, part in cards.slate_messages(league, league_games, self.tz, now):
                 msg = self.client.send_message(self.channel, payload)
                 sent.append(SentMessage(message_id=msg["id"], games=part))
         return sent
@@ -50,8 +50,12 @@ class DiscordMessenger:
             self.client.send_message(self.channel, payload)
 
     def update_slate_message(self, message_id: str, games: list[Game], timeout: float | None = None) -> None:
-        payload = {"components": render.components(sorted(games, key=lambda g: g.sk), self.clock())}
-        self.client.edit_message(self.channel, message_id, payload, timeout=timeout)
+        """Re-render a slate message after a pick made elsewhere. Clearing
+        `content` also converts a v2 (button) slate into a card."""
+        if not games:
+            return
+        payload = cards.slate_card(games[0].league, games, self.tz, self.clock())
+        self.client.edit_message(self.channel, message_id, {**payload, "content": ""}, timeout=timeout)
 
     def send_alert(self, text: str) -> None:
         for part in render.split_content(text):

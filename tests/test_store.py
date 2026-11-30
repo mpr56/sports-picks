@@ -4,7 +4,7 @@ import boto3
 import pytest
 from moto import mock_aws
 
-from core.models import Result, SentMessage, Status
+from core.models import Confidence, PickEntry, Result, SentMessage, Status
 from core.store import DynamoStore, GameNotFound, InvalidTeam, MemoryStore, PickLocked
 from tests.conftest import NOW, final, make_game
 
@@ -193,3 +193,23 @@ def test_save_results_persists_accuracy_without_touching_reported(store):
     assert got.actual_home_margin == 8 and got.actual_total == 216
     assert got.margin_error == -1.5 and got.total_error == 4
     assert got.reported is True
+
+
+def test_update_pick_only_touches_given_fields(store):
+    g = make_game()
+    store.upsert_games([g])
+    store.save_pick(g.league, g.event_id, PickEntry(Confidence.CONFIDENT, "BOS", 5, "4–6", 220, "220", "note"), NOW)
+    saved = store.update_pick(g.league, g.event_id, {"pick": "LAL", "pick_margin": 2, "pick_margin_text": "1–3"}, NOW)
+    assert (saved.pick, saved.pick_margin, saved.pick_total, saved.pick_note) == ("LAL", 2, 220, "note")
+    assert store.get_game(g.league, g.event_id).pick_note == "note"
+
+
+def test_update_pick_rules(store):
+    g, started = make_game(), make_game(start=NOW - timedelta(minutes=1))
+    store.upsert_games([g, started])
+    with pytest.raises(InvalidTeam):
+        store.update_pick(g.league, g.event_id, {"pick": "MIA"}, NOW)
+    with pytest.raises(PickLocked):
+        store.update_pick(started.league, started.event_id, {"pick_note": "x"}, NOW)
+    with pytest.raises(ValueError):
+        store.update_pick(g.league, g.event_id, {"result": "win"}, NOW)

@@ -1,8 +1,12 @@
 """Lambda entry for Discord interactions (Function URL).
 
-Flow for a pick:
-  team / 🤷 button (type 3) -> reply with a modal (type 9)
-  modal submit (type 5)     -> re-check lock, parse, save, reply UPDATE_MESSAGE (type 7)
+Flow for a pick (v3 cards):
+  dropdown (type 3, select)  -> re-check lock, save team + range, reply UPDATE_MESSAGE (type 7)
+  Note button (type 3)       -> reply with the details modal (type 9)
+  details submit (type 5)    -> re-check lock, parse, save, reply UPDATE_MESSAGE (type 7)
+
+v2 messages (team / 🤷 buttons -> modal) still work, so slates sent before an
+upgrade keep taking picks.
 """
 
 from __future__ import annotations
@@ -17,10 +21,11 @@ from typing import Any, Callable
 from core import stats
 from core.config import Config, cached_secrets
 from core.models import Confidence, Game, League, PickEntry, utc_now
-from core.parse import TOTAL_RANGE, parse_margin, parse_total
+from core.parse import TOTAL_RANGE, parse_margin, parse_total, range_by_index, range_for
 from core.slate import today_window
 from core.store import BaseStore, DynamoStore, GameNotFound, InvalidTeam, PickLocked, gid_of
 from core.teams import match_lean
+from messaging.discord import cards
 from messaging.discord import interactions as ix
 from messaging.discord import render
 
@@ -35,7 +40,7 @@ NOT_FOUND = "Couldn't find that game."
 HISTORY_DEFAULT, HISTORY_MAX = 10, 25
 
 UpdateSlate = Callable[[str, list[Game]], None]
-EditComponents = Callable[[str, str, list[dict[str, Any]]], None]
+EditMessage = Callable[[str, str, dict[str, Any]], None]  # channel, message id, payload
 
 
 # --- buttons: open a modal ---------------------------------------------------
@@ -58,6 +63,13 @@ def handle_button(interaction: dict[str, Any], store: BaseStore, now: datetime) 
 # --- modal submit: parse + save ----------------------------------------------
 
 
+def total_note(problem: str, game: Game) -> str:
+    if problem == "out_of_range":
+        lo, hi = TOTAL_RANGE[game.league]
+        return f"couldnt use that total ({str(game.league).lower()} totals are {lo}-{hi}), saved the rest"
+    return "couldnt read that total, saved the rest"
+
+
 def build_entry(kind: str, game: Game, team: str | None, values: dict[str, str]) -> tuple[PickEntry, list[str]]:
     """Turn modal text into a PickEntry plus any notes to show the user."""
     notes: list[str] = []
@@ -77,11 +89,8 @@ def build_entry(kind: str, game: Game, team: str | None, values: dict[str, str])
         if margin.problem:
             notes.append("couldnt read that margin, saved the rest")
 
-    if total.problem == "out_of_range":
-        lo, hi = TOTAL_RANGE[game.league]
-        notes.append(f"couldnt use that total ({str(game.league).lower()} totals are {lo}-{hi}), saved the rest")
-    elif total.problem:
-        notes.append("couldnt read that total, saved the rest")
+    if total.problem:
+        notes.append(total_note(total.problem, game))
 
     entry = PickEntry(
         confidence=confidence,
@@ -125,7 +134,7 @@ def handle_modal(
     store: BaseStore,
     now: datetime,
     update_slate: UpdateSlate | None = None,
-    edit_components: EditComponents | None = None,
+    edit_message: EditMessage | None = None,
 ) -> dict[str, Any]:
     data = interaction.get("data", {})
     action = ix.parse_action(data.get("custom_id", ""))
@@ -156,9 +165,153 @@ def handle_modal(
     # edit the message over REST (best effort) and reply with the note.
     msg = interaction.get("message") or {}
     channel_id = interaction.get("channel_id") or msg.get("channel_id")
-    if edit_components and channel_id and msg.get("id"):
+    if edit_message and channel_id and msg.get("id"):
         try:
-            edit_components(channel_id, msg["id"], rows)
+            edit_message(channel_id, msg["id"], {"components": rows})
+        except Exception:  # noqa: BLE001
+            log.exception("could not edit message %s", msg.get("id"))
+    return ix.ephemeral("\n".join(notes))
+
+
+# --- v3 cards: dropdown + Note ---------------------------------------------------
+
+
+def select_fields(value: str | None, game: Game, now: datetime) -> dict[str, Any] | None:
+    """What a dropdown choice writes. Team, confidence and margin only: the
+    note and total survive a change of mind."""
+    parts = (value or "").split(":")
+    if len(parts) == 3 and parts[0] == "t" and parts[2].isdigit():
+        team, r = parts[1], range_by_index(game.league, int(parts[2]))
+        if team not in game.teams() or r is None:
+            return None
+        confidence, margin, margin_text = Confidence.CONFIDENT, r.mid, r.label
+    elif len(parts) == 2 and parts[0] == "u":
+        team = None if parts[1] == "-" else parts[1]
+        if team is not None and team not in game.teams():
+            return None
+        confidence, margin, margin_text = Confidence.UNSURE, None, None
+    else:
+        return None
+    return {
+        "pick": team,
+        "confidence": confidence,
+        "pick_margin": margin,
+        "pick_margin_text": margin_text,
+        "lean_text": None,
+        "picked_at": now,
+    }
+
+
+def note_fields(game: Game, values: dict[str, str]) -> tuple[dict[str, Any], list[str]]:
+    """What the details modal writes, plus notes to show. Leaves the team and
+    confidence alone."""
+    notes: list[str] = []
+    note = (values.get("note_text") or "").strip()
+    fields: dict[str, Any] = {"pick_note": note or None}
+
+    total_text = (values.get("total_text") or "").strip()
+    total = parse_total(total_text, game.league)
+    if total.problem:
+        notes.append(total_note(total.problem, game))
+    else:
+        fields["pick_total"], fields["pick_total_text"] = total.value, total_text or None
+
+    margin_text = (values.get("margin_text") or "").strip()
+    if not margin_text:
+        if cards.is_exact(game):  # cleared the exact margin: back to its range
+            r = range_for(game.pick_margin, game.league)
+            fields["pick_margin"], fields["pick_margin_text"] = (r.mid, r.label) if r else (None, None)
+    elif not game.pick:
+        notes.append("pick a team first to set a margin, saved the rest")
+    else:
+        margin = parse_margin(margin_text, game.league)
+        if margin.problem:
+            notes.append("couldnt read that margin, saved the rest")
+        else:
+            fields["pick_margin"], fields["pick_margin_text"] = margin.value, margin_text
+    return fields, notes
+
+
+def card_payload(interaction: dict[str, Any], store: BaseStore, saved: Game, tz: Any, now: datetime) -> dict[str, Any]:
+    """The card message the interaction came from, rebuilt with fresh state.
+    The index is eventually consistent, so splice in the game we just wrote."""
+    layout = cards.parse_layout((interaction.get("message") or {}).get("components", []))
+    by_gid = {g.gid: g for g in store.get_games(i.gid for i in cards.game_items(layout))}
+    by_gid[saved.gid] = saved
+    return cards.build(layout, by_gid.values(), tz, now)
+
+
+def _card_game(interaction: dict[str, Any], kind: str, store: BaseStore, now: datetime) -> Game | dict[str, Any]:
+    """The game a card interaction is for, or the error response to send."""
+    action = ix.parse_action(interaction.get("data", {}).get("custom_id", ""))
+    if action is None or action.kind != kind:
+        return ix.ephemeral("Unknown action.")
+    game = store.get_game(action.league, action.event_id)
+    if game is None:
+        return ix.ephemeral(NOT_FOUND)
+    if game.is_locked(now):
+        return ix.ephemeral(LOCKED)
+    return game
+
+
+def _save(store: BaseStore, game: Game, fields: dict[str, Any], now: datetime) -> Game | dict[str, Any]:
+    try:
+        return store.update_pick(game.league, game.event_id, fields, now)
+    except PickLocked:
+        return ix.ephemeral(LOCKED)
+    except (GameNotFound, InvalidTeam):
+        return ix.ephemeral(NOT_FOUND)
+
+
+def handle_select(
+    interaction: dict[str, Any], store: BaseStore, cfg: Config, now: datetime, update_slate: UpdateSlate | None = None
+) -> dict[str, Any]:
+    game = _card_game(interaction, "pickselect", store, now)
+    if not isinstance(game, Game):
+        return game
+    fields = select_fields(ix.select_value(interaction.get("data", {})), game, now)
+    if fields is None:
+        return ix.ephemeral("Unknown option.")
+    saved = _save(store, game, fields, now)
+    if not isinstance(saved, Game):
+        return saved
+    payload = card_payload(interaction, store, saved, cfg.tz, now)
+    sync_slate(interaction, store, saved, update_slate)
+    return ix.update_message(payload)
+
+
+def handle_note_button(interaction: dict[str, Any], store: BaseStore, now: datetime) -> dict[str, Any]:
+    game = _card_game(interaction, "note", store, now)
+    return ix.modal(cards.note_modal(game)) if isinstance(game, Game) else game
+
+
+def handle_note_modal(
+    interaction: dict[str, Any],
+    store: BaseStore,
+    cfg: Config,
+    now: datetime,
+    update_slate: UpdateSlate | None = None,
+    edit_message: EditMessage | None = None,
+) -> dict[str, Any]:
+    # The modal may have been opened before tip-off and submitted after.
+    game = _card_game(interaction, "notemodal", store, now)
+    if not isinstance(game, Game):
+        return game
+    fields, notes = note_fields(game, ix.modal_values(interaction.get("data", {})))
+    saved = _save(store, game, fields, now)
+    if not isinstance(saved, Game):
+        return saved
+    payload = card_payload(interaction, store, saved, cfg.tz, now)
+    sync_slate(interaction, store, saved, update_slate)
+    if not notes:
+        return ix.update_message(payload)
+
+    # One response can't both edit the message and show a private note.
+    msg = interaction.get("message") or {}
+    channel_id = interaction.get("channel_id") or msg.get("channel_id")
+    if edit_message and channel_id and msg.get("id"):
+        try:
+            edit_message(channel_id, msg["id"], payload)
         except Exception:  # noqa: BLE001
             log.exception("could not edit message %s", msg.get("id"))
     return ix.ephemeral("\n".join(notes))
@@ -196,17 +349,25 @@ def route(
     cfg: Config,
     now: datetime,
     update_slate: UpdateSlate | None = None,
-    edit_components: EditComponents | None = None,
+    edit_message: EditMessage | None = None,
 ) -> dict[str, Any]:
     kind = interaction.get("type")
     if kind == ix.PING:
         return ix.pong()
     if ix.user_id_of(interaction) != owner_id:
         return ix.ephemeral("This bot only takes picks from its owner.")
+    custom_id = str(interaction.get("data", {}).get("custom_id", ""))
+    prefix = custom_id.split(":", 1)[0]
     if kind == ix.MESSAGE_COMPONENT:
+        if prefix == "pickselect":
+            return handle_select(interaction, store, cfg, now, update_slate)
+        if prefix == "note":
+            return handle_note_button(interaction, store, now)
         return handle_button(interaction, store, now)
     if kind == ix.MODAL_SUBMIT:
-        return handle_modal(interaction, store, now, update_slate, edit_components)
+        if prefix == "notemodal":
+            return handle_note_modal(interaction, store, cfg, now, update_slate, edit_message)
+        return handle_modal(interaction, store, now, update_slate, edit_message)
     if kind == ix.APPLICATION_COMMAND:
         return handle_command(interaction, store, cfg, now)
     return ix.ephemeral("Unsupported interaction.")
@@ -266,8 +427,8 @@ def handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]:
     def update_slate(message_id: str, games: list[Game]) -> None:
         messenger.update_slate_message(message_id, games, timeout=DISCORD_EDIT_TIMEOUT)
 
-    def edit_components(channel: str, message_id: str, rows: list[dict[str, Any]]) -> None:
-        messenger.client.edit_message(channel, message_id, {"components": rows}, timeout=DISCORD_EDIT_TIMEOUT)
+    def edit_message(channel: str, message_id: str, payload: dict[str, Any]) -> None:
+        messenger.client.edit_message(channel, message_id, payload, timeout=DISCORD_EDIT_TIMEOUT)
 
     resp = route(
         interaction,
@@ -276,7 +437,7 @@ def handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]:
         cfg=cfg,
         now=utc_now(),
         update_slate=update_slate,
-        edit_components=edit_components,
+        edit_message=edit_message,
     )
     return _respond(200, resp)
 

@@ -16,6 +16,7 @@ from typing import Any, Iterable
 from core.models import (
     FIXTURE_FIELDS,
     GRADE_FIELDS,
+    PICK_FIELDS,
     Confidence,
     Game,
     League,
@@ -237,16 +238,25 @@ class BaseStore:
         is a confident pick with no details (the v1 button behaviour)."""
         if isinstance(entry, str):
             entry = PickEntry(confidence=Confidence.CONFIDENT, team=entry)
+        if entry.confidence == Confidence.CONFIDENT and entry.team is None:
+            raise InvalidTeam(f"confident pick on {gid_of(league, event_id)} needs a team")
+        return self.update_pick(league, event_id, pick_fields(entry, now), now)
+
+    def update_pick(self, league: League | str, event_id: str, fields: dict[str, Any], now: datetime) -> Game:
+        """Write some pick fields and leave the rest alone (v3: the dropdown
+        keeps the note and total; Note keeps the team). Same lock rules as save_pick."""
+        unknown = set(fields) - set(PICK_FIELDS)
+        if unknown:
+            raise ValueError(f"not pick fields: {sorted(unknown)}")
         game = self.get_game(league, event_id)
         if game is None:
             raise GameNotFound(gid_of(league, event_id))
-        if entry.team is not None and entry.team not in game.teams():
-            raise InvalidTeam(f"{entry.team} not in {game.gid}")
-        if entry.confidence == Confidence.CONFIDENT and entry.team is None:
-            raise InvalidTeam(f"confident pick on {game.gid} needs a team")
+        team = fields.get("pick")
+        if team is not None and team not in game.teams():
+            raise InvalidTeam(f"{team} not in {game.gid}")
         if game.is_locked(now):
             raise PickLocked(game)
-        return self._set_if_open(game, pick_fields(entry, now), now)
+        return self._set_if_open(game, fields, now)
 
     def all_graded(self) -> list[Game]:
         return [g for g in self._all() if g.result != Result.PENDING]

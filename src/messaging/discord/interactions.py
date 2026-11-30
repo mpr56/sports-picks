@@ -32,13 +32,15 @@ def user_id_of(interaction: dict[str, Any]) -> str | None:
 class GameAction:
     """A button click or modal submit aimed at one game."""
 
-    kind: str  # "pick" | "unsure" (buttons), "pickmodal" | "unsuremodal" (modals)
+    # v2: "pick" | "unsure" (buttons), "pickmodal" | "unsuremodal" (modals)
+    # v3: "pickselect" (dropdown), "note" (button), "notemodal" (modal)
+    kind: str
     league: str
     event_id: str
     team: str | None = None
 
 
-_SHAPES = {"pick": 4, "unsure": 3, "pickmodal": 4, "unsuremodal": 3}
+_SHAPES = {"pick": 4, "unsure": 3, "pickmodal": 4, "unsuremodal": 3, "pickselect": 3, "note": 3, "notemodal": 3}
 
 
 def parse_action(custom_id: str) -> GameAction | None:
@@ -74,6 +76,11 @@ def modal_values(data: dict[str, Any]) -> dict[str, str]:
     return out
 
 
+def select_value(data: dict[str, Any]) -> str | None:
+    values = data.get("values") or []
+    return values[0] if values else None
+
+
 def command_options(data: dict[str, Any]) -> dict[str, Any]:
     return {o["name"]: o.get("value") for o in data.get("options", []) or []}
 
@@ -96,3 +103,8 @@ def modal(payload: dict[str, Any]) -> dict[str, Any]:
 
 def update_components(rows: list[dict[str, Any]]) -> dict[str, Any]:
     return {"type": UPDATE_MESSAGE, "data": {"components": rows}}
+
+
+def update_message(payload: dict[str, Any]) -> dict[str, Any]:
+    """Replace the whole message the interaction came from (cards)."""
+    return {"type": UPDATE_MESSAGE, "data": payload}

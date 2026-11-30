@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 from core.models import Game, League, SentMessage, utc_now
 from core.stats import Summary
 from core.slate import by_league
-from messaging.discord import render
+from messaging.discord import cards, render
 
 log = logging.getLogger(__name__)
 
@@ -34,6 +34,10 @@ class ConsoleMessenger:
         self._ids = count(1)
 
     def _emit(self, kind: str, payload: dict) -> None:
+        if payload.get("flags", 0) & cards.IS_COMPONENTS_V2:
+            self.out(f"--- {kind} ---\n{cards.to_text(payload)}")
+            log.debug("payload %s", json.dumps(payload))
+            return
         self.out(f"--- {kind} ---\n{payload.get('content', '')}")
         for row in payload.get("components", []):
             labels = "  ".join(
@@ -45,7 +49,7 @@ class ConsoleMessenger:
     def send_slate(self, games: list[Game]) -> list[SentMessage]:
         sent = []
         for league, league_games in by_league(games, self.leagues):
-            for payload, part in render.slate_messages(league, league_games, self.tz, self.clock()):
+            for payload, part in cards.slate_messages(league, league_games, self.tz, self.clock()):
                 self._emit("slate", payload)
                 sent.append(SentMessage(message_id=f"dry-{next(self._ids)}", games=part))
         return sent
@@ -59,7 +63,8 @@ class ConsoleMessenger:
             self._emit("results", payload)
 
     def update_slate_message(self, message_id: str, games: list[Game], timeout: float | None = None) -> None:
-        self._emit(f"edit {message_id}", {"components": render.components(games, self.clock())})
+        if games:
+            self._emit(f"edit {message_id}", cards.slate_card(games[0].league, games, self.tz, self.clock()))
 
     def send_alert(self, text: str) -> None:
         self._emit("alert", {"content": text})

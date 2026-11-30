@@ -22,7 +22,16 @@ from core.parse import RANGES, range_by_label, range_for
 from core.slate import chunk
 from core.store import gid_of
 from messaging.discord import badges
-from messaging.discord.render import LEAGUE_EMOJI, fmt_date, fmt_dates, fmt_num, fmt_time
+from messaging.discord.render import (
+    LEAGUE_EMOJI,
+    TEXT_PARAGRAPH,
+    TEXT_SHORT,
+    fmt_date,
+    fmt_dates,
+    fmt_num,
+    fmt_time,
+    text_input,
+)
 
 Payload = dict[str, Any]
 
@@ -159,6 +168,22 @@ def game_components(g: Game, tz: ZoneInfo, now: datetime) -> list[Payload]:
         "disabled": locked,
     }
     return [section, {"type": ACTION_ROW, "components": [select]}]
+
+
+def note_modal(g: Game) -> Payload:
+    """Details behind the Note button. Prefilled from whatever is saved; the
+    exact margin only when it was typed (a range shows as blank)."""
+    exact = g.pick_margin_text if is_exact(g) else None
+    margin_hint = f'e.g. "by 6", overrides the range' if g.pick else "pick a team first"
+    return {
+        "custom_id": f"notemodal:{g.league}:{g.event_id}",
+        "title": f"{g.away} @ {g.home} · details"[:45],
+        "components": [
+            text_input("margin_text", "Exact margin", TEXT_SHORT, False, margin_hint, exact, 100),
+            text_input("total_text", "Total points", TEXT_SHORT, False, "e.g. 224", g.pick_total_text, 50),
+            text_input("note_text", "Why?", TEXT_PARAGRAPH, False, "why u like it", g.pick_note, 1000),
+        ],
+    }
 
 
 # --- layout ------------------------------------------------------------------

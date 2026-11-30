@@ -140,7 +140,7 @@ def test_unreadable_margin_saves_team_and_says_so(store):
     resp = do(
         modal_submit(g, values={"margin_text": "comfortably"}),
         store,
-        edit_components=lambda ch, mid, rows: edits.append((ch, mid, rows)),
+        edit_message=lambda ch, mid, payload: edits.append((ch, mid, payload["components"])),
     )
     assert resp["type"] == 4 and resp["data"]["flags"] == 64
     assert resp["data"]["content"] == "saved BOS but couldnt read a margin, tap BOS again to add one"
@@ -241,7 +241,7 @@ def test_discord_failures_never_lose_the_pick(store):
     def boom(*_):
         raise RuntimeError("discord down")
 
-    resp = do(modal_submit(a, values={"margin_text": "??"}, message_id="other"), store, update_slate=boom, edit_components=boom)
+    resp = do(modal_submit(a, values={"margin_text": "??"}, message_id="other"), store, update_slate=boom, edit_message=boom)
     assert resp["type"] == 4
     assert store.get_game(a.league, a.event_id).pick == "BOS"
 
