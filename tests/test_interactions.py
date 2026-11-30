@@ -264,8 +264,8 @@ def test_stats_command(store):
     g.result = Result.WIN
     store.save_results([g])
     resp = do({"type": 2, "user": {"id": OWNER}, "data": {"name": "stats"}}, store)
-    assert resp["type"] == 4
-    assert "Overall: 1-0 (100.0%)" in resp["data"]["content"]
+    assert resp["type"] == 4 and "flags" not in resp["data"]  # plain DM, not ephemeral
+    assert "winners: 1-0 (100.0%)" in resp["data"]["content"]
 
 
 def test_today_command(store):
@@ -325,3 +325,55 @@ def test_handler_modal_end_to_end(lambda_env, monkeypatch):
     assert json.loads(resp["body"])["type"] == 7
     got = lambda_env.get_game(League.NFL, g.event_id)
     assert got.pick == "KC" and got.pick_margin == 7
+
+
+def graded_pick(store, days_ago, hs, as_, **kw):
+    from core import grading
+
+    g = final(make_game(NOW - timedelta(days=days_ago), **kw), hs, as_)
+    store.upsert_games([g])
+    grading.apply(g)
+    store.save_results([g])
+    return g
+
+
+def command(name, **options):
+    return {
+        "type": 2,
+        "user": {"id": OWNER},
+        "data": {"name": name, "options": [{"name": k, "value": v} for k, v in options.items()]},
+    }
+
+
+def test_stats_command_with_options(store):
+    graded_pick(store, 2, 110, 100, pick="BOS", confidence=Confidence.CONFIDENT, pick_margin=6)
+    graded_pick(store, 40, 100, 110, pick="BOS", confidence=Confidence.CONFIDENT)
+    graded_pick(store, 2, 27, 20, league=League.NFL, home="KC", away="BUF", pick="KC", confidence=Confidence.CONFIDENT)
+
+    week = do(command("stats", period="7d"), store)["data"]["content"]
+    assert week.startswith("📈 stats · last 7 days · nba + nfl\nwinners: 2-0")
+    nba_all = do(command("stats", league="NBA", period="all"), store)["data"]["content"]
+    assert nba_all.startswith("📈 stats · all time · nba\nwinners: 1-1")
+    default = do(command("stats"), store)["data"]["content"]
+    assert default.startswith("📈 stats · season · nba + nfl")
+
+
+def test_history_command(store):
+    graded_pick(store, 1, 112, 104, pick="BOS", confidence=Confidence.CONFIDENT, pick_margin=6, pick_note="tatum back")
+    graded_pick(store, 2, 100, 102, pick="BOS", confidence=Confidence.CONFIDENT, pick_margin=4, pick_note="gut")
+    graded_pick(store, 3, 100, 110, confidence=Confidence.UNSURE)
+    graded_pick(store, 4, 100, 90)  # no pick: never in history
+
+    text = do(command("history"), store)["data"]["content"]
+    assert text.split("\n") == [
+        "🗒 last 3",
+        "✅ BOS by 6 · won by 8 (off by 2)",
+        '   "tatum back"',
+        "❌ BOS by 4 · lost by 2 (off by 6)",
+        '   "gut"',
+        "🤷 LAL @ BOS · skipped",
+    ]
+    misses = do(command("history", filter="misses"), store)["data"]["content"]
+    assert misses.split("\n")[:2] == ["🗒 last 1 · misses", "❌ BOS by 4 · lost by 2 (off by 6)"]
+    assert do(command("history", n=1), store)["data"]["content"].startswith("🗒 last 1\n✅ BOS by 6")
+    assert do(command("history", n=500), store)["type"] == 4  # clamped, no crash

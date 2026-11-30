@@ -3,23 +3,12 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from core.models import League, Record, Result, Stats, Status
+from core.models import League, Result, Status
 from messaging.discord import render
 from tests.conftest import NOW, final, make_game
 
 SYD = ZoneInfo("Australia/Sydney")
 TUE_1130 = datetime(2026, 12, 1, 0, 30, tzinfo=timezone.utc)  # Tue 1 Dec 11:30am AEDT
-
-
-def stats(**kw):
-    base = dict(
-        overall=Record(41, 29),
-        by_league={League.NBA: Record(35, 22), League.NFL: Record(6, 7)},
-        last_7_days=Record(12, 6),
-        streak="W3",
-    )
-    base.update(kw)
-    return Stats(**base)
 
 
 def test_fmt_time():
@@ -95,14 +84,6 @@ def test_split_content():
     parts = render.split_content(text)
     assert all(len(p) <= 2000 for p in parts)
     assert "\n".join(parts) == text
-
-
-def test_stats_text():
-    text = render.stats_text(stats(pushes=1, no_picks=4))
-    assert "Overall: 41-29 (58.6%)" in text
-    assert "NBA 35-22 (61.4%) · NFL 6-7 (46.2%)" in text
-    assert "Streak: W3" in text
-    assert "No picks 4" in text
 
 
 def test_today_message_buttons_only_for_open_games():

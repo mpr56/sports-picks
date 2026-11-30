@@ -16,7 +16,7 @@ from typing import Any, Callable
 
 from core import stats
 from core.config import Config, cached_secrets
-from core.models import Confidence, Game, PickEntry, utc_now
+from core.models import Confidence, Game, League, PickEntry, utc_now
 from core.parse import TOTAL_RANGE, parse_margin, parse_total
 from core.slate import today_window
 from core.store import BaseStore, DynamoStore, GameNotFound, InvalidTeam, PickLocked, gid_of
@@ -32,6 +32,7 @@ DISCORD_EDIT_TIMEOUT = 1.5  # seconds; Discord wants our reply within 3s overall
 
 LOCKED = "🔒 locked, game already started"
 NOT_FOUND = "Couldn't find that game."
+HISTORY_DEFAULT, HISTORY_MAX = 10, 25
 
 UpdateSlate = Callable[[str, list[Game]], None]
 EditComponents = Callable[[str, str, list[dict[str, Any]]], None]
@@ -167,10 +168,19 @@ def handle_modal(
 
 
 def handle_command(interaction: dict[str, Any], store: BaseStore, cfg: Config, now: datetime) -> dict[str, Any]:
-    name = interaction.get("data", {}).get("name")
+    data = interaction.get("data", {})
+    name, opts = data.get("name"), ix.command_options(data)
     if name == "stats":
-        s = stats.compute(store.all_graded(), now, list(cfg.leagues))
-        return ix.message({"content": render.stats_text(s)})
+        league_opt = str(opts.get("league") or "all").upper()
+        league = League(league_opt) if league_opt in League.__members__ else None
+        period = opts.get("period") if opts.get("period") in stats.PERIODS else "season"
+        s = stats.summarize(store.all_graded(), now, league=league, period=period, leagues=list(cfg.leagues))
+        return ix.message({"content": render.summary_text(s, list(cfg.leagues))})
+    if name == "history":
+        n = max(1, min(int(opts.get("n") or HISTORY_DEFAULT), HISTORY_MAX))
+        flt = opts.get("filter") if opts.get("filter") in stats.HISTORY_FILTERS else "all"
+        games = stats.history(store.all_graded(), n, flt)
+        return ix.message({"content": render.history_text(games, flt)})
     if name == "today":
         start, end = today_window(now, cfg.evening_time, cfg.tz, cfg.slate_hours)
         games = store.games_between(start, end)

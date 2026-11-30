@@ -197,14 +197,3 @@ class Record:
     @property
     def hit_rate(self) -> float | None:
         return self.wins / self.decided if self.decided else None
-
-
-@dataclass
-class Stats:
-    overall: Record
-    by_league: dict[League, Record]
-    last_7_days: Record
-    streak: str | None  # e.g. "W3", "L1", or None
-    pushes: int = 0
-    voids: int = 0
-    no_picks: int = 0

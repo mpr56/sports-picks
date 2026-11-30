@@ -11,8 +11,8 @@ from typing import Any
 from zoneinfo import ZoneInfo
 
 from core import grading
-from core.models import Confidence, Game, League, Record, Result, Stats, Status
-from core.stats import Summary
+from core.models import Confidence, Game, League, Record, Result, Status
+from core.stats import CLOSE_MARGIN, Summary
 from core.slate import chunk
 
 MAX_ROWS = 5
@@ -304,17 +304,6 @@ def results_messages(graded: list[Game], summary: Summary, tz: ZoneInfo) -> list
     return [{"content": part} for part in split_content(text)]
 
 
-def stats_text(stats: Stats) -> str:
-    leagues = " · ".join(f"{lg} {fmt_record(r)}" for lg, r in stats.by_league.items())
-    lines = ["📈 **Record**", f"Overall: {fmt_record(stats.overall)}"]
-    if leagues:
-        lines.append(leagues)
-    lines.append(f"Last 7 days: {fmt_record(stats.last_7_days)}")
-    lines.append(f"Streak: {stats.streak or '—'}")
-    lines.append(f"Pushes {stats.pushes} · Voids {stats.voids} · No picks {stats.no_picks}")
-    return "\n".join(lines)
-
-
 def today_line(g: Game, tz: ZoneInfo, now: datetime) -> str:
     base = f"{LEAGUE_EMOJI.get(g.league, '')} {game_line(g, tz)}".strip()
     if g.status == Status.VOID:
@@ -341,3 +330,98 @@ def today_message(games: list[Game], tz: ZoneInfo, now: datetime, title_date: da
         lines.append(f"_Buttons shown for {MAX_ROWS} of {len(open_games)} open games._")
     content = split_content("\n".join(lines))[0]
     return {"content": content, "components": components(with_buttons, now)}
+
+
+# --- /stats and /history -------------------------------------------------------
+
+PERIOD_LABELS = {"7d": "last 7 days", "30d": "last 30 days", "season": "season", "all": "all time"}
+
+
+def pct(x: float | None) -> str:
+    return "—" if x is None else f"{x * 100:.0f}%"
+
+
+def signed(x: float) -> str:
+    return f"{x:+.1f}"
+
+
+def _bias_phrase(bias: float, low: str, high: str) -> str:
+    if abs(bias) < 0.5:
+        return "no real lean"
+    return high.format(n=round(abs(bias))) if bias > 0 else low.format(n=round(abs(bias)))
+
+
+def summary_text(s: Summary, leagues: list[League]) -> str:
+    scope = [s.league] if s.league else leagues
+    lines = [f"📈 stats · {PERIOD_LABELS.get(s.period, s.period)} · {' + '.join(str(lg).lower() for lg in scope)}"]
+    if not s.winners.decided and not s.unsure_leans.decided and not s.unsure_skipped:
+        return lines[0] + "\nno graded picks yet"
+
+    lines.append(f"winners: {fmt_record(s.winners)}")
+    if s.unsure_leans.decided or s.unsure_skipped:
+        lean = fmt_record(s.unsure_leans) if s.unsure_leans.decided else "none yet"
+        lines.append(f"unsure leans: {lean} · {s.unsure_skipped} skipped")
+    if s.unsure_rate is not None:
+        lines.append(f"unsure rate: {pct(s.unsure_rate)} of games")
+
+    if s.margins:
+        lines += ["", "margins"]
+        for lg, m in s.margins.items():
+            within = " · ".join(f"within {x}: {pct(share)}" for x, share in m.within.items())
+            lines.append(f"{str(lg).lower()}: avg off by {m.mae:.1f} · {within}")
+        if len(s.margins) == 1:
+            bias = next(iter(s.margins.values())).bias
+            phrase = _bias_phrase(bias, "u underrate ur pick by ~{n} pts", "u overrate ur pick by ~{n} pts")
+            lines.append(f"bias: {signed(bias)} ({phrase})")
+        else:
+            per = " · ".join(f"{str(lg).lower()} {signed(m.bias)}" for lg, m in s.margins.items())
+            lines.append(f"bias: {per} (+ = u overrate ur pick)")
+
+    extra = []
+    if s.close.decided or s.blowout.decided:
+        close_at = " / ".join(f"{CLOSE_MARGIN[lg]}" + (f" {str(lg).lower()}" if len(scope) > 1 else "") for lg in scope)
+        extra.append(f"close games (pred <= {close_at}): {pct(s.close.hit_rate)} · blowouts: {pct(s.blowout.hit_rate)}")
+    for lg, t in s.totals.items():
+        label = "totals" if len(s.totals) == 1 else f"totals {str(lg).lower()}"
+        phrase = _bias_phrase(t.bias, "u guess low", "u guess high")
+        extra.append(f"{label}: avg off by {t.mae:.1f} ({t.n} games) · bias {signed(t.bias)} ({phrase})")
+    if s.with_note.decided or s.without_note.decided:
+        extra.append(f"with a reason: {pct(s.with_note.hit_rate)} · without: {pct(s.without_note.hit_rate)}")
+    if extra:
+        lines += ["", *extra]
+    return "\n".join(lines)
+
+
+def history_lines(g: Game) -> list[str]:
+    if g.result == Result.VOID:
+        return [f"🚫 {matchup(g)} · void" + (f" (had {g.pick})" if g.pick else "")]
+    if g.result == Result.UNSURE_SKIP:
+        lines = [f"🤷 {matchup(g)} · skipped"]
+    elif g.effective_confidence == Confidence.UNSURE:
+        lines = [f"🤷{RESULT_EMOJI.get(g.result, '•')} leaned {had(g)} · {outcome(g)}"]
+    else:
+        line = f"{RESULT_EMOJI.get(g.result, '•')} {had(g)} · {outcome(g)}"
+        if g.abs_margin_error is not None:
+            line += f" (off by {fmt_num(g.abs_margin_error)})"
+        lines = [line]
+    if g.pick_note:
+        lines.append(f"   {quote(g.pick_note)}")
+    return lines
+
+
+def history_text(games: list[Game], filter: str = "all") -> str:
+    suffix = "" if filter == "all" else f" · {filter}"
+    if not games:
+        return {"misses": "🗒 no misses yet", "unsure": "🗒 no unsure picks yet"}.get(filter, "🗒 no graded picks yet")
+    header = f"🗒 last {len(games)}{suffix}"
+    out = header
+    shown = 0
+    for g in games:
+        block = "\n".join(history_lines(g))
+        if len(out) + 1 + len(block) > MAX_CONTENT - 40:
+            break
+        out += "\n" + block
+        shown += 1
+    if shown < len(games):
+        out = out.replace(header, f"🗒 last {shown}{suffix}", 1) + f"\n_(trimmed to fit, {len(games) - shown} more)_"
+    return out

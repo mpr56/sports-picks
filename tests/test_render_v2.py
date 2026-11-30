@@ -205,3 +205,83 @@ def test_outcome_text():
     assert render.outcome(played("BOS", "LAL", 112, 104, pick="LAL")) == "lost by 8"
     assert render.outcome(played("BOS", "LAL", 112, 104, pick="BOS")) == "won by 8"
     assert render.outcome(played("BOS", "LAL", 100, 100, pick="BOS")) == "tied"
+
+
+# --- /stats and /history text ---------------------------------------------------
+
+from core.stats import TotalStats, history  # noqa: E402
+
+
+def test_summary_text_matches_brief_shape():
+    s = season(
+        margins={
+            League.NBA: MarginStats(50, 8.4, 2.3, {3: 0.2, 5: 0.38, 10: 0.66}),
+            League.NFL: MarginStats(10, 7.1, -0.4, {3: 0.29, 7: 0.52, 14: 0.8}),
+        },
+        totals={League.NBA: TotalStats(32, 11.2, -3.1)},
+        close=Record(51, 49),
+        blowout=Record(64, 36),
+        with_note=Record(61, 39),
+        without_note=Record(54, 46),
+        winners=Record(58, 41),
+    )
+    assert render.summary_text(s, [League.NBA, League.NFL]).split("\n") == [
+        "📈 stats · season · nba + nfl",
+        "winners: 58-41 (58.6%)",
+        "unsure leans: 7-9 (43.8%) · 12 skipped",
+        "unsure rate: 18% of games",
+        "",
+        "margins",
+        "nba: avg off by 8.4 · within 3: 20% · within 5: 38% · within 10: 66%",
+        "nfl: avg off by 7.1 · within 3: 29% · within 7: 52% · within 14: 80%",
+        "bias: nba +2.3 · nfl -0.4 (+ = u overrate ur pick)",
+        "",
+        "close games (pred <= 5 nba / 3 nfl): 51% · blowouts: 64%",
+        "totals: avg off by 11.2 (32 games) · bias -3.1 (u guess low)",
+        "with a reason: 61% · without: 54%",
+    ]
+
+
+def test_summary_text_single_league_bias_sentence():
+    s = season(league=League.NBA, margins={League.NBA: MarginStats(5, 8.4, 2.3, {3: 0.2, 5: 0.4, 10: 0.6})},
+               close=Record(1, 1), blowout=Record())
+    text = render.summary_text(s, [League.NBA, League.NFL])
+    assert text.startswith("📈 stats · season · nba\n")
+    assert "bias: +2.3 (u overrate ur pick by ~2 pts)" in text
+    assert "close games (pred <= 5): 50% · blowouts: —" in text
+
+
+def test_summary_text_empty():
+    s = season(winners=Record(), unsure_leans=Record(), unsure_skipped=0, unsure_rate=None, margins={})
+    assert render.summary_text(s, [League.NBA]) == "📈 stats · season · nba\nno graded picks yet"
+
+
+def test_history_selection_and_filters():
+    win = played("BOS", "LAL", 112, 104, pick="BOS", margin=6)
+    loss = played("BOS", "LAL", 100, 110, pick="BOS")
+    lean_loss = played("BOS", "LAL", 100, 110, pick="BOS", confidence=U)
+    skip = played("BOS", "LAL", 100, 110, confidence=U)
+    none = played("BOS", "LAL", 100, 110)
+    for i, g in enumerate([win, loss, lean_loss, skip, none]):
+        g.start_time = MON - timedelta(days=i)
+    games = [win, loss, lean_loss, skip, none]
+    assert history(games) == [win, loss, lean_loss, skip]
+    assert history(games, filter="misses") == [loss, lean_loss]
+    assert history(games, filter="unsure") == [lean_loss, skip]
+    assert history(games, n=2) == [win, loss]
+
+
+def test_history_lines():
+    lean = played("MIA", "BOS", 105, 100, pick="MIA", margin=2, confidence=U, note="coin flip, heat at home")
+    assert render.history_lines(lean) == ['🤷✅ leaned MIA by 2 · won by 5', '   "coin flip, heat at home"']
+    skip = played("GS", "LAL", 100, 110, confidence=U)
+    assert render.history_lines(skip) == ["🤷 LAL @ GS · skipped"]
+
+
+def test_history_text_fits_discord_limit():
+    games = [played("BOS", "LAL", 112, 104, pick="BOS", margin=6, note="n" * 190) for _ in range(25)]
+    text = render.history_text(games)
+    assert len(text) <= 2000
+    assert "trimmed to fit" in text
+    assert render.history_text([]) == "🗒 no graded picks yet"
+    assert render.history_text([], "misses") == "🗒 no misses yet"

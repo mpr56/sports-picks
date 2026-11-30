@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 
-from core.models import Confidence, Game, League, Record, Result, Stats
+from core.models import Confidence, Game, League, Record, Result
 
 
 def record(games: list[Game]) -> Record:
@@ -32,22 +32,7 @@ def streak(games: list[Game]) -> str | None:
     return f"{'W' if last == Result.WIN else 'L'}{n}"
 
 
-def compute(games: list[Game], now: datetime, leagues: list[League] | None = None) -> Stats:
-    graded = [g for g in games if g.result != Result.PENDING]
-    leagues = leagues or sorted({g.league for g in graded})
-    week_ago = now - timedelta(days=7)
-    return Stats(
-        overall=record(graded),
-        by_league={lg: record([g for g in graded if g.league == lg]) for lg in leagues},
-        last_7_days=record([g for g in graded if g.start_time >= week_ago]),
-        streak=streak(graded),
-        pushes=sum(g.result == Result.PUSH for g in graded),
-        voids=sum(g.result == Result.VOID and g.pick is not None for g in graded),
-        no_picks=sum(g.result == Result.NO_PICK for g in graded),
-    )
-
-
-# --- v2: accuracy metrics ----------------------------------------------------
+# --- accuracy metrics --------------------------------------------------------
 #
 # Every metric takes league / period / confidence filters. The headline winner
 # record defaults to confident picks only; unsure leans always get their own
@@ -189,3 +174,19 @@ def summarize(
         without_note=record([g for g in chosen if not g.pick_note]),
         streak=streak(chosen),
     )
+
+
+HISTORY_FILTERS = ("all", "misses", "unsure")
+
+
+def history(games: list[Game], n: int = 10, filter: str = "all") -> list[Game]:
+    """Most recent graded entries, newest first. 'misses' = losses (confident or
+    leaned), 'unsure' = anything marked unsure."""
+    if filter not in HISTORY_FILTERS:
+        raise ValueError(f"unknown filter {filter!r}")
+    picked = [g for g in games if g.result != Result.PENDING and g.has_entry]
+    if filter == "misses":
+        picked = [g for g in picked if g.result == Result.LOSS]
+    elif filter == "unsure":
+        picked = [g for g in picked if g.effective_confidence == Confidence.UNSURE]
+    return sorted(picked, key=lambda g: g.start_time, reverse=True)[:n]
