@@ -100,6 +100,10 @@ WSH @ CHA · 11:00am       [📝 Note]
 
 Slates sent before the upgrade (the v2 three-button rows) keep working.
 
+### NBA injuries
+
+NBA cards have a **🩹 Injuries** button in the header, and there's an `/injuries` command for the current slate. Either one fetches ESPN's injury list at that moment and replies with both teams' injuries for every NBA game that day: who's out, game-time calls, day-to-day, and the body part. Nothing is fetched unless you ask. NFL is left out because its lists are too long for a DM.
+
 ### Team badges
 
 `scripts/make_badges.py` draws a coloured circle per team (colours in `src/core/teams.py`) and uploads them as application emoji on the bot. The ids are committed in `src/messaging/discord/badges.json`. Teams without a badge show as plain text. Re-run with `--replace` after changing colours, then redeploy. `--preview DIR` writes the PNGs without uploading.
@@ -107,7 +111,8 @@ Slates sent before the upgrade (the v2 three-button rows) keep working.
 ### Upgrading a v2 deployment
 
 ```sh
-sam build && sam deploy        # code only; no infra changes, no new commands, no backfill
+sam build && sam deploy        # code only; no infra changes, no backfill
+AWS_REGION=ap-southeast-2 .venv/bin/python scripts/register_commands.py   # adds /injuries
 ```
 
 ### Upgrading a v1 deployment
