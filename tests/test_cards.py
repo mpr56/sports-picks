@@ -125,9 +125,11 @@ def test_slate_card_shape():
     assert payload["flags"] == cards.IS_COMPONENTS_V2
     (box,) = payload["components"]
     assert box["type"] == cards.CONTAINER and box["accent_color"] == 0xE8713C
-    assert box["components"][0]["content"].startswith("### 🏀 NBA · ")
-    assert box["components"][0]["content"].endswith("\n-# 1 of 6 picked")
-    assert cards.count_components(payload["components"]) <= cards.MAX_COMPONENTS
+    head = box["components"][0]
+    assert head["type"] == cards.SECTION and head["accessory"]["label"] == "Injuries"
+    assert head["components"][0]["content"].startswith("### 🏀 NBA · ")
+    assert head["components"][0]["content"].endswith("\n-# 1 of 6 picked")
+    assert cards.count_components(payload["components"]) == cards.MAX_COMPONENTS  # 6 games + Injuries: exactly 40
     assert [s["custom_id"] for s in selects(payload)] == [cards.select_id(g) for g in games]
     assert box["components"][-1]["type"] == cards.ACTION_ROW  # no trailing separator
 
@@ -166,9 +168,10 @@ def test_today_mixes_dropdowns_and_text():
     assert len(payload["components"]) == 2  # NBA + NFL cards
     n = len(selects(payload))
     assert 0 < n < 10
-    nba_texts = [c for c in payload["components"][0]["components"] if c["type"] == cards.TEXT]
-    assert "NY @ MIA" in nba_texts[-1]["content"]  # the started game is listed as text
-    assert "picked" not in nba_texts[0]["content"]
+    nba = payload["components"][0]["components"]
+    assert "NY @ MIA" in nba[-1]["content"]  # the started game is listed as text
+    assert nba[0]["accessory"]["custom_id"].startswith("injuries:NBA:")
+    assert "picked" not in nba[0]["components"][0]["content"]  # /today has no count line
 
 
 def test_today_prefers_unpicked_games():

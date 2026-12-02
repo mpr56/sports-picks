@@ -1,0 +1,4541 @@
+{
+ "timestamp": "2026-12-02T21:51:26Z",
+ "injuries": [
+  {
+   "id": "1",
+   "displayName": "Atlanta Hawks",
+   "injuries": [
+    {
+     "id": "542075",
+     "shortComment": "Landale (toe) is listed as questionable for Wednesday's game against Indiana.",
+     "status": "Out",
+     "date": "2026-12-02T18:10Z",
+     "athlete": {
+      "displayName": "Jock Landale",
+      "shortName": "J. Landale",
+      "position": {
+       "abbreviation": "C"
+      },
+      "team": {
+       "id": "1",
+       "abbreviation": "ATL",
+       "displayName": "Atlanta Hawks"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "GTD",
+       "abbreviation": "GTD"
+      },
+      "type": "Toe",
+      "location": "Leg",
+      "detail": "Sprain",
+      "side": "Right",
+      "returnDate": "2026-12-02"
+     }
+    },
+    {
+     "id": "539622",
+     "shortComment": "Newell underwent surgery Tuesday for a plantar plate tear in his left great toe, and he will be re-evaluated in approximately four months, Brad Rowland of the Locked On Podcast Network reports.",
+     "status": "Out",
+     "date": "2026-11-17T21:16Z",
+     "athlete": {
+      "displayName": "Asa Newell",
+      "shortName": "A. Newell",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "1",
+       "abbreviation": "ATL",
+       "displayName": "Atlanta Hawks"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Toe",
+      "location": "Leg",
+      "side": "Left",
+      "returnDate": "2027-03-17"
+     }
+    },
+    {
+     "id": "539621",
+     "shortComment": "McCollum (calf) will miss at least four weeks, per Brad Rowland of the Locked On Podcast Network.",
+     "status": "Out",
+     "date": "2026-11-17T21:08Z",
+     "athlete": {
+      "displayName": "CJ McCollum",
+      "shortName": "C. McCollum",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "1",
+       "abbreviation": "ATL",
+       "displayName": "Atlanta Hawks"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Calf",
+      "location": "Leg",
+      "detail": "Strain",
+      "side": "Left",
+      "returnDate": "2026-12-19"
+     }
+    },
+    {
+     "id": "538842",
+     "shortComment": "Gueye (foot) is ready to begin on-court activities and will be re-evaluated in four weeks, Brad Rowland of the Locked On Podcast Network reports.",
+     "status": "Out",
+     "date": "2026-11-13T00:06Z",
+     "athlete": {
+      "displayName": "Mouhamed Gueye",
+      "shortName": "M. Gueye",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "1",
+       "abbreviation": "ATL",
+       "displayName": "Atlanta Hawks"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Foot",
+      "location": "Leg",
+      "detail": "Fracture",
+      "side": "Left",
+      "returnDate": "2026-12-12"
+     }
+    },
+    {
+     "id": "-57577",
+     "shortComment": "Veesaar was diagnosed with a torn right ACL and is expected to miss the 2026-27 season, the Hawks announced Monday.",
+     "status": "Out",
+     "date": "2026-09-21T19:50Z",
+     "athlete": {
+      "displayName": "Henri Veesaar",
+      "shortName": "H. Veesaar",
+      "position": {
+       "abbreviation": "C"
+      },
+      "team": {
+       "id": "1",
+       "abbreviation": "ATL",
+       "displayName": "Atlanta Hawks"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OFS",
+       "abbreviation": "OFS"
+      },
+      "type": "Knee",
+      "location": "Leg",
+      "side": "Right",
+      "returnDate": "2027-07-01"
+     }
+    }
+   ]
+  },
+  {
+   "id": "17",
+   "displayName": "Brooklyn Nets",
+   "injuries": [
+    {
+     "id": "541768",
+     "shortComment": "Wagner (knee) has been ruled out for Wednesday's game against the Thunder, Erik Slater of ClutchPoints.com reports.",
+     "status": "Out",
+     "date": "2026-11-30T23:18Z",
+     "athlete": {
+      "displayName": "Moritz Wagner",
+      "shortName": "M. Wagner",
+      "position": {
+       "abbreviation": "C"
+      },
+      "team": {
+       "id": "17",
+       "abbreviation": "BKN",
+       "displayName": "Brooklyn Nets"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Knee",
+      "location": "Leg",
+      "detail": "Soreness",
+      "side": "Left",
+      "returnDate": "2026-12-07"
+     }
+    },
+    {
+     "id": "540582",
+     "shortComment": "Traore will be re-evaluated in approximately 8-10 weeks due to a right hamstring strain, Michael Scotto of HoopsHype.com reports.",
+     "status": "Out",
+     "date": "2026-11-23T15:22Z",
+     "athlete": {
+      "displayName": "Nolan Traore",
+      "shortName": "N. Traore",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "17",
+       "abbreviation": "BKN",
+       "displayName": "Brooklyn Nets"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Hamstring",
+      "location": "Leg",
+      "detail": "Strain",
+      "side": "Right",
+      "returnDate": "2027-01-27"
+     }
+    }
+   ]
+  },
+  {
+   "id": "30",
+   "displayName": "Charlotte Hornets",
+   "injuries": [
+    {
+     "id": "540867",
+     "shortComment": "Schroder (hamstring) is out for Wednesday's game the Bulls.",
+     "status": "Out",
+     "date": "2026-11-24T22:32Z",
+     "athlete": {
+      "displayName": "Dennis Schroder",
+      "shortName": "D. Schroder",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "30",
+       "abbreviation": "CHA",
+       "displayName": "Charlotte Hornets"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Hamstring",
+      "location": "Leg",
+      "detail": "Strain",
+      "side": "Left",
+      "returnDate": "2026-12-12"
+     }
+    },
+    {
+     "id": "538194",
+     "shortComment": "Knueppel (hamstring) was diagnosed with a left hamstring strain Sunday and will be re-evaluated in four weeks.",
+     "status": "Out",
+     "date": "2026-11-08T22:31Z",
+     "athlete": {
+      "displayName": "Kon Knueppel",
+      "shortName": "K. Knueppel",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "30",
+       "abbreviation": "CHA",
+       "displayName": "Charlotte Hornets"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Hamstring",
+      "location": "Leg",
+      "detail": "Strain",
+      "side": "Left",
+      "returnDate": "2026-12-12"
+     }
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "displayName": "Chicago Bulls",
+   "injuries": [
+    {
+     "id": "542100",
+     "shortComment": "Miller (hamstring) is questionable for Thursday's game against the Cavaliers.",
+     "status": "Day-To-Day",
+     "date": "2026-12-02T20:21Z",
+     "athlete": {
+      "displayName": "Leonard Miller",
+      "shortName": "L. Miller",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "4",
+       "abbreviation": "CHI",
+       "displayName": "Chicago Bulls"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "6",
+      "name": "INJURY_STATUS_DAYTODAY",
+      "description": "day-to-day",
+      "abbreviation": "DD"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "GTD",
+       "abbreviation": "GTD"
+      },
+      "type": "Hamstring",
+      "location": "Leg",
+      "detail": "Soreness",
+      "side": "Right",
+      "returnDate": "2026-12-03"
+     }
+    },
+    {
+     "id": "542099",
+     "shortComment": "Powell (hamstring) has been ruled out for Thursday's game against the Cavaliers.",
+     "status": "Out",
+     "date": "2026-12-02T20:19Z",
+     "athlete": {
+      "displayName": "Norman Powell",
+      "shortName": "N. Powell",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "4",
+       "abbreviation": "CHI",
+       "displayName": "Chicago Bulls"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Hamstring",
+      "location": "Leg",
+      "detail": "Strain",
+      "side": "Right",
+      "returnDate": "2026-12-10"
+     }
+    },
+    {
+     "id": "538817",
+     "shortComment": "Wilson (hand) is expected to miss four to six weeks, Shams Charania of ESPN reports.",
+     "status": "Out",
+     "date": "2026-11-12T21:35Z",
+     "athlete": {
+      "displayName": "Caleb Wilson",
+      "shortName": "C. Wilson",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "4",
+       "abbreviation": "CHI",
+       "displayName": "Chicago Bulls"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Hand",
+      "location": "Arm",
+      "side": "Right",
+      "returnDate": "2026-12-13"
+     }
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "displayName": "Cleveland Cavaliers",
+   "injuries": [
+    {
+     "id": "-61755",
+     "shortComment": "Harden (illness) is out for Tuesday's game against Indiana, Scott Agness of FieldhouseFiles.com reports.",
+     "status": "Day-To-Day",
+     "date": "2026-12-02T14:55Z",
+     "athlete": {
+      "displayName": "James Harden",
+      "shortName": "J. Harden",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "5",
+       "abbreviation": "CLE",
+       "displayName": "Cleveland Cavaliers"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "6",
+      "name": "INJURY_STATUS_DAYTODAY",
+      "description": "day-to-day",
+      "abbreviation": "DD"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "GTD",
+       "abbreviation": "GTD"
+      },
+      "type": "Illness",
+      "location": "Other",
+      "returnDate": "2026-12-03"
+     }
+    },
+    {
+     "id": "-61716",
+     "shortComment": "Omier has agreed to a two-way contract with the Timberwolves, Michael Scotto of HoopsHype.com reports.",
+     "status": "Out",
+     "date": "2026-12-01T19:07Z",
+     "athlete": {
+      "displayName": "Norchad Omier",
+      "shortName": "N. Omier",
+      "position": {
+       "abbreviation": "C"
+      },
+      "team": {
+       "id": "5",
+       "abbreviation": "CLE",
+       "displayName": "Cleveland Cavaliers"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Foot",
+      "location": "Leg",
+      "detail": "Surgery",
+      "returnDate": "2027-01-13"
+     }
+    },
+    {
+     "id": "541678",
+     "shortComment": "Tomlin was recently re-evaluated, with imaging revealing no significant improvement in the back injury.",
+     "status": "Out",
+     "date": "2026-11-30T18:16Z",
+     "athlete": {
+      "displayName": "Nae'Qwan Tomlin",
+      "shortName": "N. Tomlin",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "5",
+       "abbreviation": "CLE",
+       "displayName": "Cleveland Cavaliers"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Back",
+      "location": "Torso",
+      "returnDate": "2026-12-15"
+     }
+    },
+    {
+     "id": "541676",
+     "shortComment": "Mobley (toe) has been cleared for full basketball activities and is expected to progress toward a return to play over the next 1-2 weeks.",
+     "status": "Out",
+     "date": "2026-11-30T18:11Z",
+     "athlete": {
+      "displayName": "Evan Mobley",
+      "shortName": "E. Mobley",
+      "position": {
+       "abbreviation": "C"
+      },
+      "team": {
+       "id": "5",
+       "abbreviation": "CLE",
+       "displayName": "Cleveland Cavaliers"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Toe",
+      "location": "Leg",
+      "detail": "Sprain",
+      "side": "Left",
+      "returnDate": "2026-12-10"
+     }
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "displayName": "Dallas Mavericks",
+   "injuries": [
+    {
+     "id": "541946",
+     "shortComment": "Lawal (groin) won't play Wednesday versus the Magic.",
+     "status": "Out",
+     "date": "2026-12-01T23:31Z",
+     "athlete": {
+      "displayName": "Tobi Lawal",
+      "shortName": "T. Lawal",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "6",
+       "abbreviation": "DAL",
+       "displayName": "Dallas Mavericks"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Groin",
+      "location": "Groin",
+      "detail": "Strain",
+      "side": "Right",
+      "returnDate": "2026-12-14"
+     }
+    },
+    {
+     "id": "541945",
+     "shortComment": "Sasser is out for Wednesday's game against the Magic due to left tibialis posterior tendinopathy.",
+     "status": "Out",
+     "date": "2026-12-01T23:29Z",
+     "athlete": {
+      "displayName": "Marcus Sasser",
+      "shortName": "M. Sasser",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "6",
+       "abbreviation": "DAL",
+       "displayName": "Dallas Mavericks"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Leg",
+      "location": "Leg",
+      "side": "Left",
+      "returnDate": "2026-12-04"
+     }
+    },
+    {
+     "id": "541942",
+     "shortComment": "Biberovic (heel) will remain on the inactive list for Wednesday's game against the Magic.",
+     "status": "Out",
+     "date": "2026-12-01T23:22Z",
+     "athlete": {
+      "displayName": "Tarik Biberovic",
+      "shortName": "T. Biberovic",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "6",
+       "abbreviation": "DAL",
+       "displayName": "Dallas Mavericks"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Heel",
+      "location": "Leg",
+      "detail": "Inflammation",
+      "side": "Right",
+      "returnDate": "2026-12-19"
+     }
+    },
+    {
+     "id": "541941",
+     "shortComment": "Martin (ankle) is doubtful for Wednesday's game against the Magic.",
+     "status": "Day-To-Day",
+     "date": "2026-12-01T23:20Z",
+     "athlete": {
+      "displayName": "Caleb Martin",
+      "shortName": "C. Martin",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "6",
+       "abbreviation": "DAL",
+       "displayName": "Dallas Mavericks"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "6",
+      "name": "INJURY_STATUS_DAYTODAY",
+      "description": "day-to-day",
+      "abbreviation": "DD"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "GTD",
+       "abbreviation": "GTD"
+      },
+      "type": "Ankle",
+      "location": "Leg",
+      "detail": "Sprain",
+      "side": "Left",
+      "returnDate": "2026-12-02"
+     }
+    },
+    {
+     "id": "541553",
+     "shortComment": "Lively (foot) has been ruled out for Monday's game against Boston.",
+     "status": "Out",
+     "date": "2026-11-29T22:57Z",
+     "athlete": {
+      "displayName": "Dereck Lively II",
+      "shortName": "D. Lively II",
+      "position": {
+       "abbreviation": "C"
+      },
+      "team": {
+       "id": "6",
+       "abbreviation": "DAL",
+       "displayName": "Dallas Mavericks"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Foot",
+      "location": "Leg",
+      "detail": "Surgery",
+      "side": "Right",
+      "returnDate": "2026-12-14"
+     }
+    },
+    {
+     "id": "541127",
+     "shortComment": "De Larrea (knee) is out for Friday's game against the Suns.",
+     "status": "Out",
+     "date": "2026-11-26T23:59Z",
+     "athlete": {
+      "displayName": "Sergio de Larrea",
+      "shortName": "S. de Larrea",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "6",
+       "abbreviation": "DAL",
+       "displayName": "Dallas Mavericks"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Knee",
+      "location": "Leg",
+      "detail": "Strain",
+      "side": "Right",
+      "returnDate": "2026-12-14"
+     }
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "displayName": "Denver Nuggets",
+   "injuries": [
+    {
+     "id": "541919",
+     "shortComment": "Braun (illness) is listed as questionable for Wednesday's game versus Philadelphia.",
+     "status": "Day-To-Day",
+     "date": "2026-12-01T22:13Z",
+     "athlete": {
+      "displayName": "Christian Braun",
+      "shortName": "C. Braun",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "7",
+       "abbreviation": "DEN",
+       "displayName": "Denver Nuggets"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "6",
+      "name": "INJURY_STATUS_DAYTODAY",
+      "description": "day-to-day",
+      "abbreviation": "DD"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "GTD",
+       "abbreviation": "GTD"
+      },
+      "type": "Illness",
+      "location": "Other",
+      "returnDate": "2026-12-02"
+     }
+    },
+    {
+     "id": "541916",
+     "shortComment": "Jones (thumb) has been ruled out for Wednesday's game against the 76ers.",
+     "status": "Out",
+     "date": "2026-12-01T22:08Z",
+     "athlete": {
+      "displayName": "Spencer Jones",
+      "shortName": "S. Jones",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "7",
+       "abbreviation": "DEN",
+       "displayName": "Denver Nuggets"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Thumb",
+      "location": "Arm",
+      "detail": "Sprain",
+      "side": "Left",
+      "returnDate": "2026-12-06"
+     }
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "displayName": "Detroit Pistons",
+   "injuries": [
+    {
+     "id": "542098",
+     "shortComment": "Duren is expected to remain sidelined for at least one more week after suffering a left ankle sprain during his rehab for a right hamstring strain, Brett Siegel of ClutchPoints.com reports.",
+     "status": "Out",
+     "date": "2026-12-02T20:03Z",
+     "athlete": {
+      "displayName": "Jalen Duren",
+      "shortName": "J. Duren",
+      "position": {
+       "abbreviation": "C"
+      },
+      "team": {
+       "id": "8",
+       "abbreviation": "DET",
+       "displayName": "Detroit Pistons"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Ankle",
+      "location": "Leg",
+      "detail": "Sprain",
+      "side": "Left",
+      "returnDate": "2026-12-13"
+     }
+    },
+    {
+     "id": "542072",
+     "shortComment": "Cunningham (knee) is listed as out for Wednesday's game versus Memphis.",
+     "status": "Out",
+     "date": "2026-12-02T18:05Z",
+     "athlete": {
+      "displayName": "Cade Cunningham",
+      "shortName": "C. Cunningham",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "8",
+       "abbreviation": "DET",
+       "displayName": "Detroit Pistons"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Knee",
+      "location": "Leg",
+      "side": "Right",
+      "returnDate": "2026-12-05"
+     }
+    },
+    {
+     "id": "541921",
+     "shortComment": "Reed (wrist) is questionable for Wednesday's game against the Grizzlies.",
+     "status": "Day-To-Day",
+     "date": "2026-12-01T22:22Z",
+     "athlete": {
+      "displayName": "Paul Reed",
+      "shortName": "P. Reed",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "8",
+       "abbreviation": "DET",
+       "displayName": "Detroit Pistons"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "6",
+      "name": "INJURY_STATUS_DAYTODAY",
+      "description": "day-to-day",
+      "abbreviation": "DD"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "GTD",
+       "abbreviation": "GTD"
+      },
+      "type": "Wrist",
+      "location": "Arm",
+      "detail": "Sprain",
+      "side": "Right",
+      "returnDate": "2026-12-02"
+     }
+    },
+    {
+     "id": "541920",
+     "shortComment": "Huerter (calf) is questionable for Wednesday's game against the Grizzlies.",
+     "status": "Day-To-Day",
+     "date": "2026-12-01T22:22Z",
+     "athlete": {
+      "displayName": "Kevin Huerter",
+      "shortName": "K. Huerter",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "8",
+       "abbreviation": "DET",
+       "displayName": "Detroit Pistons"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "6",
+      "name": "INJURY_STATUS_DAYTODAY",
+      "description": "day-to-day",
+      "abbreviation": "DD"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "GTD",
+       "abbreviation": "GTD"
+      },
+      "type": "Calf",
+      "location": "Leg",
+      "detail": "Bruise",
+      "side": "Left",
+      "returnDate": "2026-12-02"
+     }
+    },
+    {
+     "id": "540845",
+     "shortComment": "The Pistons announced Tuesday that Okorie (oblique) will miss at least two weeks, per Eric Vincent of ClutchPoints.com.",
+     "status": "Out",
+     "date": "2026-11-24T18:37Z",
+     "athlete": {
+      "displayName": "Ebuka Okorie",
+      "shortName": "E. Okorie",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "8",
+       "abbreviation": "DET",
+       "displayName": "Detroit Pistons"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Oblique",
+      "location": "Torso",
+      "detail": "Strain",
+      "side": "Left",
+      "returnDate": "2026-12-13"
+     }
+    },
+    {
+     "id": "540844",
+     "shortComment": "Prince underwent arthroscopic right knee surgery Nov. 18 and will be re-evaluated in four weeks, Eric Vincent of ClutchPoints.com reports.",
+     "status": "Out",
+     "date": "2026-11-24T18:33Z",
+     "athlete": {
+      "displayName": "Taurean Prince",
+      "shortName": "T. Prince",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "8",
+       "abbreviation": "DET",
+       "displayName": "Detroit Pistons"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Knee",
+      "location": "Leg",
+      "detail": "Surgery",
+      "side": "Right",
+      "returnDate": "2026-12-26"
+     }
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "displayName": "Golden State Warriors",
+   "injuries": [
+    {
+     "id": "541727",
+     "shortComment": "Curry is expected to join the Warriors in full practices at the end of the week and could return as soon as next Monday against the Pelicans, Nick Friedell of The Athletic reports.",
+     "status": "Out",
+     "date": "2026-11-30T20:31Z",
+     "athlete": {
+      "displayName": "Stephen Curry",
+      "shortName": "S. Curry",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "9",
+       "abbreviation": "GS",
+       "displayName": "Golden State Warriors"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "GTD",
+       "abbreviation": "GTD"
+      },
+      "type": "Abdomen",
+      "location": "Torso",
+      "side": "Right",
+      "returnDate": "2026-12-07"
+     }
+    },
+    {
+     "id": "537861",
+     "shortComment": "Porzingis announced on his social media that he's stepping away from basketball.",
+     "status": "Out",
+     "date": "2026-11-06T21:26Z",
+     "athlete": {
+      "displayName": "Kristaps Porzingis",
+      "shortName": "K. Porzingis",
+      "position": {
+       "abbreviation": "C"
+      },
+      "team": {
+       "id": "9",
+       "abbreviation": "GS",
+       "displayName": "Golden State Warriors"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Illness",
+      "location": "Other",
+      "returnDate": "2027-01-02"
+     }
+    },
+    {
+     "id": "534700",
+     "shortComment": "Moody (knee) is progressing toward a potential return between December and January after rupturing his left patellar tendon in March, Anthony Slater of ESPN reports.",
+     "status": "Out",
+     "date": "2026-10-16T16:14Z",
+     "athlete": {
+      "displayName": "Moses Moody",
+      "shortName": "M. Moody",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "9",
+       "abbreviation": "GS",
+       "displayName": "Golden State Warriors"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Knee",
+      "location": "Leg",
+      "detail": "Surgery",
+      "side": "Left",
+      "returnDate": "2026-12-07"
+     }
+    },
+    {
+     "id": "534699",
+     "shortComment": "Butler (knee) could return sometime between January and February as he continues recovering from a torn right ACL, Anthony Slater of ESPN reports.",
+     "status": "Out",
+     "date": "2026-10-16T16:11Z",
+     "athlete": {
+      "displayName": "Jimmy Butler III",
+      "shortName": "J. Butler III",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "9",
+       "abbreviation": "GS",
+       "displayName": "Golden State Warriors"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Knee",
+      "location": "Leg",
+      "detail": "Surgery",
+      "side": "Right",
+      "returnDate": "2027-01-02"
+     }
+    }
+   ]
+  },
+  {
+   "id": "10",
+   "displayName": "Houston Rockets",
+   "injuries": [
+    {
+     "id": "-61762",
+     "shortComment": "VanVleet (rest) is out for Tuesday's game against Toronto.",
+     "status": "Day-To-Day",
+     "date": "2026-12-02T14:57Z",
+     "athlete": {
+      "displayName": "Fred VanVleet",
+      "shortName": "F. VanVleet",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "10",
+       "abbreviation": "HOU",
+       "displayName": "Houston Rockets"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "6",
+      "name": "INJURY_STATUS_DAYTODAY",
+      "description": "day-to-day",
+      "abbreviation": "DD"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "GTD",
+       "abbreviation": "GTD"
+      },
+      "type": "Rest",
+      "location": "Other",
+      "returnDate": "2026-12-06"
+     }
+    },
+    {
+     "id": "-61758",
+     "shortComment": "Crawford (knee) has been ruled out for Tuesday's game against Toronto.",
+     "status": "Day-To-Day",
+     "date": "2026-12-02T14:57Z",
+     "athlete": {
+      "displayName": "Isaiah Crawford",
+      "shortName": "I. Crawford",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "10",
+       "abbreviation": "HOU",
+       "displayName": "Houston Rockets"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "6",
+      "name": "INJURY_STATUS_DAYTODAY",
+      "description": "day-to-day",
+      "abbreviation": "DD"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "GTD",
+       "abbreviation": "GTD"
+      },
+      "type": "Knee",
+      "location": "Leg",
+      "detail": "Not Specified",
+      "side": "Left",
+      "returnDate": "2026-12-06"
+     }
+    }
+   ]
+  },
+  {
+   "id": "11",
+   "displayName": "Indiana Pacers",
+   "injuries": [
+    {
+     "id": "542085",
+     "shortComment": "Haliburton (hamstring injury management) has been ruled out for Wednesday's game against the Hawks.",
+     "status": "Out",
+     "date": "2026-12-02T18:24Z",
+     "athlete": {
+      "displayName": "Tyrese Haliburton",
+      "shortName": "T. Haliburton",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "11",
+       "abbreviation": "IND",
+       "displayName": "Indiana Pacers"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Hamstring",
+      "location": "Leg",
+      "side": "Left",
+      "returnDate": "2026-12-07"
+     }
+    },
+    {
+     "id": "-61777",
+     "shortComment": "McConnell (hamstring) is out for Wednesday's game against Atlanta, Brad Rowland of the Locked On Podcast Network reports.",
+     "status": "Out",
+     "date": "2026-12-02T18:23Z",
+     "athlete": {
+      "displayName": "T.J. McConnell",
+      "shortName": "T.J. McConnell",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "11",
+       "abbreviation": "IND",
+       "displayName": "Indiana Pacers"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Hamstring",
+      "location": "Leg",
+      "returnDate": "2026-12-07"
+     }
+    },
+    {
+     "id": "541999",
+     "shortComment": "Indiana recalled Furphy (knee) from the G League's Noblesville Boom on Tuesday.",
+     "status": "Out",
+     "date": "2026-12-02T15:24Z",
+     "athlete": {
+      "displayName": "Johnny Furphy",
+      "shortName": "J. Furphy",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "11",
+       "abbreviation": "IND",
+       "displayName": "Indiana Pacers"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Knee",
+      "location": "Leg",
+      "detail": "Surgery",
+      "side": "Right",
+      "returnDate": "2026-12-13"
+     }
+    },
+    {
+     "id": "536529",
+     "shortComment": "Head coach Rick Carlise confirmed Sheppard will miss \"months\" after undergoing surgery to repair a torn meniscus in his left knee, Tony East of Forbes.com reports.",
+     "status": "Out",
+     "date": "2026-10-28T21:41Z",
+     "athlete": {
+      "displayName": "Ben Sheppard",
+      "shortName": "B. Sheppard",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "11",
+       "abbreviation": "IND",
+       "displayName": "Indiana Pacers"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Knee",
+      "location": "Leg",
+      "side": "Left",
+      "returnDate": "2027-01-02"
+     }
+    }
+   ]
+  },
+  {
+   "id": "12",
+   "displayName": "LA Clippers",
+   "injuries": [
+    {
+     "id": "542106",
+     "shortComment": "Niederhauser (toe) is out for Wednesday's game against Minnesota, Farbod Esnaashari of SI.com reports.",
+     "status": "Out",
+     "date": "2026-12-02T21:23Z",
+     "athlete": {
+      "displayName": "Yanic Konan Niederhauser",
+      "shortName": "Y. Niederhauser",
+      "position": {
+       "abbreviation": "C"
+      },
+      "team": {
+       "id": "12",
+       "abbreviation": "LAC",
+       "displayName": "LA Clippers"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Toe",
+      "location": "Leg",
+      "detail": "Soreness",
+      "side": "Right",
+      "returnDate": "2026-12-06"
+     }
+    },
+    {
+     "id": "542105",
+     "shortComment": "Hachimura (hamstring) is questionable for Wednesday's game against Minnesota, NBA writer Justin Russo reports.",
+     "status": "Day-To-Day",
+     "date": "2026-12-02T21:20Z",
+     "athlete": {
+      "displayName": "Rui Hachimura",
+      "shortName": "R. Hachimura",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "12",
+       "abbreviation": "LAC",
+       "displayName": "LA Clippers"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "6",
+      "name": "INJURY_STATUS_DAYTODAY",
+      "description": "day-to-day",
+      "abbreviation": "DD"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "GTD",
+       "abbreviation": "GTD"
+      },
+      "type": "Hamstring",
+      "location": "Leg",
+      "returnDate": "2026-12-02"
+     }
+    },
+    {
+     "id": "542104",
+     "shortComment": "Ingram (Achilles) is out for Wednesday's game against Minnesota, per NBA writer Justin Russo.",
+     "status": "Out",
+     "date": "2026-12-02T21:18Z",
+     "athlete": {
+      "displayName": "Brandon Ingram",
+      "shortName": "B. Ingram",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "12",
+       "abbreviation": "LAC",
+       "displayName": "LA Clippers"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Achilles",
+      "location": "Leg",
+      "returnDate": "2026-12-06"
+     }
+    },
+    {
+     "id": "534472",
+     "shortComment": "Beal (knee) will not be ready for the start of the regular season, NBA writer Justin Russo reports.",
+     "status": "Out",
+     "date": "2026-10-15T01:03Z",
+     "athlete": {
+      "displayName": "Bradley Beal",
+      "shortName": "B. Beal",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "12",
+       "abbreviation": "LAC",
+       "displayName": "LA Clippers"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Knee",
+      "location": "Leg",
+      "detail": "Inflammation",
+      "side": "Right",
+      "returnDate": "2026-12-06"
+     }
+    },
+    {
+     "id": "532401",
+     "shortComment": "Miller underwent surgery Wednesday to repair a torn left rotator cuff and will be re-evaluated in six months, per Law Murray of The Athletic.",
+     "status": "Out",
+     "date": "2026-08-26T20:04Z",
+     "athlete": {
+      "displayName": "Jordan Miller",
+      "shortName": "J. Miller",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "12",
+       "abbreviation": "LAC",
+       "displayName": "LA Clippers"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Shoulder",
+      "location": "Arm",
+      "detail": "Surgery",
+      "side": "Left",
+      "returnDate": "2027-03-02"
+     }
+    }
+   ]
+  },
+  {
+   "id": "29",
+   "displayName": "Memphis Grizzlies",
+   "injuries": [
+    {
+     "id": "540870",
+     "shortComment": "Pippen (back) is out for Wednesday's game against the Clippers.",
+     "status": "Out",
+     "date": "2026-11-24T23:04Z",
+     "athlete": {
+      "displayName": "Scotty Pippen Jr.",
+      "shortName": "S. Pippen Jr.",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "29",
+       "abbreviation": "MEM",
+       "displayName": "Memphis Grizzlies"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Back",
+      "location": "Torso",
+      "detail": "Soreness",
+      "returnDate": "2026-12-12"
+     }
+    },
+    {
+     "id": "540698",
+     "shortComment": "Boozer (ankle) will be re-evaluated in four weeks, Brett Siegel of ClutchPoints.com reports.",
+     "status": "Out",
+     "date": "2026-11-23T23:07Z",
+     "athlete": {
+      "displayName": "Cameron Boozer",
+      "shortName": "C. Boozer",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "29",
+       "abbreviation": "MEM",
+       "displayName": "Memphis Grizzlies"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Ankle",
+      "location": "Leg",
+      "detail": "Sprain",
+      "side": "Right",
+      "returnDate": "2026-12-21"
+     }
+    },
+    {
+     "id": "-61336",
+     "shortComment": "Grant was diagnosed with a grade 1 left calf strain and will be re-evaluated in two weeks.",
+     "status": "Out",
+     "date": "2026-11-23T04:04Z",
+     "athlete": {
+      "displayName": "Jerami Grant",
+      "shortName": "J. Grant",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "29",
+       "abbreviation": "MEM",
+       "displayName": "Memphis Grizzlies"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Calf",
+      "location": "Leg",
+      "detail": "Not Specified",
+      "side": "Left",
+      "returnDate": "2026-12-12"
+     }
+    },
+    {
+     "id": "539654",
+     "shortComment": "Jackson underwent a procedure Wednesday to repair a broken fifth metatarsal in his left foot. He is expected to recover fully and will be re-evaluated in approximately three months.",
+     "status": "Out",
+     "date": "2026-11-17T23:18Z",
+     "athlete": {
+      "displayName": "GG Jackson",
+      "shortName": "G. Jackson",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "29",
+       "abbreviation": "MEM",
+       "displayName": "Memphis Grizzlies"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Foot",
+      "location": "Leg",
+      "detail": "Surgery",
+      "side": "Left",
+      "returnDate": "2027-01-18"
+     }
+    },
+    {
+     "id": "537982",
+     "shortComment": "Saunders signed a two-way contract with the Grizzlies on Saturday, Shams Charania of ESPN reports.",
+     "status": "Out",
+     "date": "2026-11-07T17:24Z",
+     "athlete": {
+      "displayName": "Richie Saunders",
+      "shortName": "R. Saunders",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "29",
+       "abbreviation": "MEM",
+       "displayName": "Memphis Grizzlies"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Knee",
+      "location": "Leg",
+      "detail": "Surgery",
+      "side": "Right",
+      "returnDate": "2027-01-18"
+     }
+    }
+   ]
+  },
+  {
+   "id": "15",
+   "displayName": "Milwaukee Bucks",
+   "injuries": [
+    {
+     "id": "-61782",
+     "shortComment": "Jakucionis (ankle) is starting the Wisconsin Herd's game against the Cleveland Charge on Wednesday.",
+     "status": "Out",
+     "date": "2026-12-02T19:03Z",
+     "athlete": {
+      "displayName": "Kasparas Jakucionis",
+      "shortName": "K. Jakucionis",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "15",
+       "abbreviation": "MIL",
+       "displayName": "Milwaukee Bucks"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Coach's Decision",
+      "location": "Other",
+      "returnDate": "2026-12-06"
+     }
+    },
+    {
+     "id": "-61768",
+     "shortComment": "Ryan contributed 14 points (4-9 FG, 3-7 3Pt, 3-5 FT), six rebounds and one steal in 26 minutes during Wednesday's 125-104 preseason defeat against the Bulls.",
+     "status": "Day-To-Day",
+     "date": "2026-12-02T16:01Z",
+     "athlete": {
+      "displayName": "Cormac Ryan",
+      "shortName": "C. Ryan",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "15",
+       "abbreviation": "MIL",
+       "displayName": "Milwaukee Bucks"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "6",
+      "name": "INJURY_STATUS_DAYTODAY",
+      "description": "day-to-day",
+      "abbreviation": "DD"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "GTD",
+       "abbreviation": "GTD"
+      },
+      "type": "Ankle",
+      "location": "Leg",
+      "detail": "Soreness",
+      "side": "Left",
+      "returnDate": "2026-12-02"
+     }
+    },
+    {
+     "id": "541939",
+     "shortComment": "Jaquez (ankle) is questionable for Wednesday's game against the Knicks.",
+     "status": "Day-To-Day",
+     "date": "2026-12-01T23:17Z",
+     "athlete": {
+      "displayName": "Jaime Jaquez Jr.",
+      "shortName": "J. Jaquez Jr.",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "15",
+       "abbreviation": "MIL",
+       "displayName": "Milwaukee Bucks"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "6",
+      "name": "INJURY_STATUS_DAYTODAY",
+      "description": "day-to-day",
+      "abbreviation": "DD"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "GTD",
+       "abbreviation": "GTD"
+      },
+      "type": "Ankle",
+      "location": "Leg",
+      "side": "Right",
+      "returnDate": "2026-12-02"
+     }
+    },
+    {
+     "id": "541707",
+     "shortComment": "The Bucks announced Monday that Turner sustained a sprained right MCL sprain according to Marc J. Spears of ESPN.com during Saturday's 119-111 win over Oklahoma City. An MRI confirmed the injury, and Turner will undergo treatment before being re-evaluated in six weeks.",
+     "status": "Out",
+     "date": "2026-11-30T19:18Z",
+     "athlete": {
+      "displayName": "Myles Turner",
+      "shortName": "M. Turner",
+      "position": {
+       "abbreviation": "C"
+      },
+      "team": {
+       "id": "15",
+       "abbreviation": "MIL",
+       "displayName": "Milwaukee Bucks"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Knee",
+      "location": "Leg",
+      "detail": "Sprain",
+      "side": "Right",
+      "returnDate": "2027-01-12"
+     }
+    }
+   ]
+  },
+  {
+   "id": "16",
+   "displayName": "Minnesota Timberwolves",
+   "injuries": [
+    {
+     "id": "542103",
+     "shortComment": "Gobert (foot) is listed as questionable for Wednesday's game against the Clippers, Dane Moore of 'The Dane Moore NBA Podcast' reports.",
+     "status": "Day-To-Day",
+     "date": "2026-12-02T21:04Z",
+     "athlete": {
+      "displayName": "Rudy Gobert",
+      "shortName": "R. Gobert",
+      "position": {
+       "abbreviation": "C"
+      },
+      "team": {
+       "id": "16",
+       "abbreviation": "MIN",
+       "displayName": "Minnesota Timberwolves"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "6",
+      "name": "INJURY_STATUS_DAYTODAY",
+      "description": "day-to-day",
+      "abbreviation": "DD"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "GTD",
+       "abbreviation": "GTD"
+      },
+      "type": "Foot",
+      "location": "Leg",
+      "returnDate": "2026-12-02"
+     }
+    },
+    {
+     "id": "542012",
+     "shortComment": "Head coach Chris Finch said Ball (ankle) won't play in Wednesday's game against the Clippers, Charlie Walton of ZoneCoverage.com reports.",
+     "status": "Out",
+     "date": "2026-12-02T15:51Z",
+     "athlete": {
+      "displayName": "LaMelo Ball",
+      "shortName": "L. Ball",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "16",
+       "abbreviation": "MIN",
+       "displayName": "Minnesota Timberwolves"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Ankle",
+      "location": "Leg",
+      "detail": "Sprain",
+      "side": "Left",
+      "returnDate": "2026-12-06"
+     }
+    },
+    {
+     "id": "541497",
+     "shortComment": "Clark (hamstring) has begun individual on-court workouts and will be re-evaluated in 10 days.",
+     "status": "Out",
+     "date": "2026-11-29T19:07Z",
+     "athlete": {
+      "displayName": "Jaylen Clark",
+      "shortName": "J. Clark",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "16",
+       "abbreviation": "MIN",
+       "displayName": "Minnesota Timberwolves"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Hamstring",
+      "location": "Leg",
+      "detail": "Strain",
+      "side": "Right",
+      "returnDate": "2026-12-10"
+     }
+    },
+    {
+     "id": "540827",
+     "shortComment": "DiVincenzo (Achilles) has been cleared for team basketball activities and is targeting a return to game action in January, Jon Krawczynski of The Athletic reports.",
+     "status": "Out",
+     "date": "2026-11-24T17:10Z",
+     "athlete": {
+      "displayName": "Donte DiVincenzo",
+      "shortName": "D. DiVincenzo",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "16",
+       "abbreviation": "MIN",
+       "displayName": "Minnesota Timberwolves"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Achilles",
+      "location": "Leg",
+      "detail": "Surgery",
+      "side": "Right",
+      "returnDate": "2027-01-03"
+     }
+    },
+    {
+     "id": "536718",
+     "shortComment": "Edwards underwent a successful arthroscopic procedure on his right knee Thursday, the Timberwolves announced.",
+     "status": "Out",
+     "date": "2026-10-29T18:33Z",
+     "athlete": {
+      "displayName": "Anthony Edwards",
+      "shortName": "A. Edwards",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "16",
+       "abbreviation": "MIN",
+       "displayName": "Minnesota Timberwolves"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Knee",
+      "location": "Leg",
+      "detail": "Surgery",
+      "side": "Right",
+      "returnDate": "2026-12-21"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "displayName": "New Orleans Pelicans",
+   "injuries": [
+    {
+     "id": "542093",
+     "shortComment": "Missi (knee) has been upgraded to probable for Wednesday's game against the Lakers.",
+     "status": "Day-To-Day",
+     "date": "2026-12-02T18:58Z",
+     "athlete": {
+      "displayName": "Yves Missi",
+      "shortName": "Y. Missi",
+      "position": {
+       "abbreviation": "C"
+      },
+      "team": {
+       "id": "3",
+       "abbreviation": "NO",
+       "displayName": "New Orleans Pelicans"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "6",
+      "name": "INJURY_STATUS_DAYTODAY",
+      "description": "day-to-day",
+      "abbreviation": "DD"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "GTD",
+       "abbreviation": "GTD"
+      },
+      "type": "Knee",
+      "location": "Leg",
+      "detail": "Soreness",
+      "side": "Left",
+      "returnDate": "2026-12-02"
+     }
+    },
+    {
+     "id": "542091",
+     "shortComment": "Mathurin (foot) is out for Wednesday's game against the Lakers.",
+     "status": "Out",
+     "date": "2026-12-02T18:55Z",
+     "athlete": {
+      "displayName": "Bennedict Mathurin",
+      "shortName": "B. Mathurin",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "3",
+       "abbreviation": "NO",
+       "displayName": "New Orleans Pelicans"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Foot",
+      "location": "Leg",
+      "returnDate": "2026-12-07"
+     }
+    },
+    {
+     "id": "542089",
+     "shortComment": "Jones (knee) is out for Wednesday's game against the Lakers.",
+     "status": "Out",
+     "date": "2026-12-02T18:53Z",
+     "athlete": {
+      "displayName": "Herbert Jones",
+      "shortName": "H. Jones",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "3",
+       "abbreviation": "NO",
+       "displayName": "New Orleans Pelicans"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Knee",
+      "location": "Leg",
+      "detail": "Tendinitis",
+      "side": "Right",
+      "returnDate": "2026-12-07"
+     }
+    },
+    {
+     "id": "-61767",
+     "shortComment": "Dia was transferred Monday from the G League's Laketown Squadron to New Orleans.",
+     "status": "Day-To-Day",
+     "date": "2026-12-02T15:47Z",
+     "athlete": {
+      "displayName": "Malik Dia",
+      "shortName": "M. Dia",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "3",
+       "abbreviation": "NO",
+       "displayName": "New Orleans Pelicans"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "6",
+      "name": "INJURY_STATUS_DAYTODAY",
+      "description": "day-to-day",
+      "abbreviation": "DD"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "GTD",
+       "abbreviation": "GTD"
+      },
+      "type": "Hip",
+      "location": "Torso",
+      "side": "Left",
+      "returnDate": "2026-12-02"
+     }
+    },
+    {
+     "id": "541925",
+     "shortComment": "Murphy (knees) is probable for Wednesday's game against the Lakers.",
+     "status": "Day-To-Day",
+     "date": "2026-12-01T22:35Z",
+     "athlete": {
+      "displayName": "Trey Murphy III",
+      "shortName": "T. Murphy III",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "3",
+       "abbreviation": "NO",
+       "displayName": "New Orleans Pelicans"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "6",
+      "name": "INJURY_STATUS_DAYTODAY",
+      "description": "day-to-day",
+      "abbreviation": "DD"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "GTD",
+       "abbreviation": "GTD"
+      },
+      "type": "Knee",
+      "location": "Leg",
+      "returnDate": "2026-12-02"
+     }
+    },
+    {
+     "id": "-61417",
+     "shortComment": "The Pelicans transferred Reese from the G League's Laketown Squadron, and he will be available for New Orleans' game against the Warriors on Monday.",
+     "status": "Day-To-Day",
+     "date": "2026-11-25T16:11Z",
+     "athlete": {
+      "displayName": "Julian Reese",
+      "shortName": "J. Reese",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "3",
+       "abbreviation": "NO",
+       "displayName": "New Orleans Pelicans"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "6",
+      "name": "INJURY_STATUS_DAYTODAY",
+      "description": "day-to-day",
+      "abbreviation": "DD"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "GTD",
+       "abbreviation": "GTD"
+      },
+      "type": "Knee",
+      "location": "Leg",
+      "side": "Right",
+      "returnDate": "2026-12-02"
+     }
+    },
+    {
+     "id": "538929",
+     "shortComment": "Murray (ankle) is out for Friday's game against Memphis.",
+     "status": "Out",
+     "date": "2026-11-13T20:19Z",
+     "athlete": {
+      "displayName": "Dejounte Murray",
+      "shortName": "D. Murray",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "3",
+       "abbreviation": "NO",
+       "displayName": "New Orleans Pelicans"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Ankle",
+      "location": "Leg",
+      "returnDate": "2026-12-07"
+     }
+    }
+   ]
+  },
+  {
+   "id": "18",
+   "displayName": "New York Knicks",
+   "injuries": [
+    {
+     "id": "542094",
+     "shortComment": "Clarkson (foot) has been ruled out for Wednesday's game against Milwaukee.",
+     "status": "Out",
+     "date": "2026-12-02T18:59Z",
+     "athlete": {
+      "displayName": "Jordan Clarkson",
+      "shortName": "J. Clarkson",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "18",
+       "abbreviation": "NY",
+       "displayName": "New York Knicks"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Foot",
+      "location": "Leg",
+      "side": "Right",
+      "returnDate": "2026-12-06"
+     }
+    },
+    {
+     "id": "542092",
+     "shortComment": "Drummond (concussion) has been ruled out for Wednesday's game against Milwaukee.",
+     "status": "Out",
+     "date": "2026-12-02T18:56Z",
+     "athlete": {
+      "displayName": "Andre Drummond",
+      "shortName": "A. Drummond",
+      "position": {
+       "abbreviation": "C"
+      },
+      "team": {
+       "id": "18",
+       "abbreviation": "NY",
+       "displayName": "New York Knicks"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Concussion",
+      "location": "Head",
+      "detail": "Not Specified",
+      "returnDate": "2026-12-06"
+     }
+    },
+    {
+     "id": "542090",
+     "shortComment": "Hart (calf) is listed as questionable for Wednesday's game against the Bucks.",
+     "status": "Day-To-Day",
+     "date": "2026-12-02T18:55Z",
+     "athlete": {
+      "displayName": "Josh Hart",
+      "shortName": "J. Hart",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "18",
+       "abbreviation": "NY",
+       "displayName": "New York Knicks"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "6",
+      "name": "INJURY_STATUS_DAYTODAY",
+      "description": "day-to-day",
+      "abbreviation": "DD"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "GTD",
+       "abbreviation": "GTD"
+      },
+      "type": "Calf",
+      "location": "Leg",
+      "side": "Left",
+      "returnDate": "2026-12-02"
+     }
+    }
+   ]
+  },
+  {
+   "id": "25",
+   "displayName": "Oklahoma City Thunder",
+   "injuries": [
+    {
+     "id": "541947",
+     "shortComment": "Williams (back) is listed as out for Wednesday's game against Brooklyn.",
+     "status": "Out",
+     "date": "2026-12-01T23:35Z",
+     "athlete": {
+      "displayName": "Jaylin Williams",
+      "shortName": "J. Williams",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "25",
+       "abbreviation": "OKC",
+       "displayName": "Oklahoma City Thunder"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Back",
+      "location": "Torso",
+      "detail": "Spasms",
+      "returnDate": "2026-12-09"
+     }
+    },
+    {
+     "id": "540671",
+     "shortComment": "Williams (ankle) has been ruled out for Monday's game against the Pacers, according to the NBA's official injury report.",
+     "status": "Out",
+     "date": "2026-11-23T18:43Z",
+     "athlete": {
+      "displayName": "Jalen Williams",
+      "shortName": "J. Williams",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "25",
+       "abbreviation": "OKC",
+       "displayName": "Oklahoma City Thunder"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Leg",
+      "location": "Leg",
+      "detail": "Fracture",
+      "side": "Left",
+      "returnDate": "2027-03-02"
+     }
+    },
+    {
+     "id": "539656",
+     "shortComment": "Sorber underwent an arthroscopic knee procedure Tuesday to address inflammation at the patellofemoral joint in his right knee, and he's expected to return to on-court activities in 6-8 weeks, Steve McGehee of News 9 Oklahoma City reports.",
+     "status": "Out",
+     "date": "2026-11-18T00:01Z",
+     "athlete": {
+      "displayName": "Thomas Sorber",
+      "shortName": "T. Sorber",
+      "position": {
+       "abbreviation": "C"
+      },
+      "team": {
+       "id": "25",
+       "abbreviation": "OKC",
+       "displayName": "Oklahoma City Thunder"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Knee",
+      "location": "Leg",
+      "returnDate": "2027-01-31"
+     }
+    },
+    {
+     "id": "536873",
+     "shortComment": "Wallace underwent surgery Friday to repair a torn labrum in his left shoulder and will be re-evaluated before the end of the regular season, Clemente Almanza of USA Today reports.",
+     "status": "Out",
+     "date": "2026-10-31T01:16Z",
+     "athlete": {
+      "displayName": "Cason Wallace",
+      "shortName": "C. Wallace",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "25",
+       "abbreviation": "OKC",
+       "displayName": "Oklahoma City Thunder"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Shoulder",
+      "location": "Arm",
+      "detail": "Surgery",
+      "side": "Left",
+      "returnDate": "2027-03-02"
+     }
+    },
+    {
+     "id": "536870",
+     "shortComment": "Holmgren underwent a biological treatment Friday to address a small patellar tendon tear and will miss at least 8-10 weeks, Nick Crain of Slam reports.",
+     "status": "Out",
+     "date": "2026-10-31T01:02Z",
+     "athlete": {
+      "displayName": "Chet Holmgren",
+      "shortName": "C. Holmgren",
+      "position": {
+       "abbreviation": "C"
+      },
+      "team": {
+       "id": "25",
+       "abbreviation": "OKC",
+       "displayName": "Oklahoma City Thunder"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Knee",
+      "location": "Leg",
+      "side": "Right",
+      "returnDate": "2027-01-02"
+     }
+    }
+   ]
+  },
+  {
+   "id": "19",
+   "displayName": "Orlando Magic",
+   "injuries": [
+    {
+     "id": "541493",
+     "shortComment": "Banchero (ankle) has been participating in on-court work and remains \"right on schedule,\" Jason Beede of the Orlando Sentinel reports.",
+     "status": "Out",
+     "date": "2026-11-29T18:55Z",
+     "athlete": {
+      "displayName": "Paolo Banchero",
+      "shortName": "P. Banchero",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "19",
+       "abbreviation": "ORL",
+       "displayName": "Orlando Magic"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Ankle",
+      "location": "Leg",
+      "detail": "Sprain",
+      "side": "Right",
+      "returnDate": "2026-12-06"
+     }
+    },
+    {
+     "id": "541485",
+     "shortComment": "Nelson (ankle) remains on the inactive list for Sunday's game against the Pistons.",
+     "status": "Out",
+     "date": "2026-11-29T18:13Z",
+     "athlete": {
+      "displayName": "Izaiyah Nelson",
+      "shortName": "I. Nelson",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "19",
+       "abbreviation": "ORL",
+       "displayName": "Orlando Magic"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Ankle",
+      "location": "Leg",
+      "detail": "Surgery",
+      "side": "Left",
+      "returnDate": "2026-12-06"
+     }
+    },
+    {
+     "id": "541480",
+     "shortComment": "Isaac (knee) has been ruled out for Sunday's game against the Pistons.",
+     "status": "Out",
+     "date": "2026-11-29T18:01Z",
+     "athlete": {
+      "displayName": "Jonathan Isaac",
+      "shortName": "J. Isaac",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "19",
+       "abbreviation": "ORL",
+       "displayName": "Orlando Magic"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Knee",
+      "location": "Leg",
+      "detail": "Not Specified",
+      "side": "Left",
+      "returnDate": "2026-12-06"
+     }
+    },
+    {
+     "id": "541479",
+     "shortComment": "Penda (hamstring) has been ruled out for Sunday's game against the Pistons.",
+     "status": "Out",
+     "date": "2026-11-29T18:00Z",
+     "athlete": {
+      "displayName": "Noah Penda",
+      "shortName": "N. Penda",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "19",
+       "abbreviation": "ORL",
+       "displayName": "Orlando Magic"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Hamstring",
+      "location": "Leg",
+      "detail": "Strain",
+      "side": "Right",
+      "returnDate": "2026-12-06"
+     }
+    }
+   ]
+  },
+  {
+   "id": "20",
+   "displayName": "Philadelphia 76ers",
+   "injuries": [
+    {
+     "id": "542077",
+     "shortComment": "Barlow (back) is out for Wednesday's game against the Nuggets, Austin Krell of Vertical 76 reports.",
+     "status": "Out",
+     "date": "2026-12-02T18:13Z",
+     "athlete": {
+      "displayName": "Dominick Barlow",
+      "shortName": "D. Barlow",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "20",
+       "abbreviation": "PHI",
+       "displayName": "Philadelphia 76ers"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Back",
+      "location": "Torso",
+      "returnDate": "2026-12-04"
+     }
+    },
+    {
+     "id": "542076",
+     "shortComment": "Wade (hamstring) has been ruled out for Wednesday's game against Denver.",
+     "status": "Out",
+     "date": "2026-12-02T18:11Z",
+     "athlete": {
+      "displayName": "Dean Wade",
+      "shortName": "D. Wade",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "20",
+       "abbreviation": "PHI",
+       "displayName": "Philadelphia 76ers"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Hamstring",
+      "location": "Leg",
+      "side": "Left",
+      "returnDate": "2026-12-04"
+     }
+    },
+    {
+     "id": "542074",
+     "shortComment": "Brown (hamstring) has been ruled out for Wednesday's game against Denver,",
+     "status": "Out",
+     "date": "2026-12-02T18:09Z",
+     "athlete": {
+      "displayName": "Jaylen Brown",
+      "shortName": "J. Brown",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "20",
+       "abbreviation": "PHI",
+       "displayName": "Philadelphia 76ers"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Hamstring",
+      "location": "Leg",
+      "side": "Left",
+      "returnDate": "2026-12-04"
+     }
+    },
+    {
+     "id": "542073",
+     "shortComment": "Embiid (foot) is listed as out for Wednesday's game versus Denver.",
+     "status": "Out",
+     "date": "2026-12-02T18:07Z",
+     "athlete": {
+      "displayName": "Joel Embiid",
+      "shortName": "J. Embiid",
+      "position": {
+       "abbreviation": "C"
+      },
+      "team": {
+       "id": "20",
+       "abbreviation": "PHI",
+       "displayName": "Philadelphia 76ers"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Foot",
+      "location": "Leg",
+      "returnDate": "2026-12-04"
+     }
+    },
+    {
+     "id": "542071",
+     "shortComment": "James (back) is doubtful for Wednesday's game against Denver.",
+     "status": "Day-To-Day",
+     "date": "2026-12-02T18:05Z",
+     "athlete": {
+      "displayName": "LeBron James",
+      "shortName": "L. James",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "20",
+       "abbreviation": "PHI",
+       "displayName": "Philadelphia 76ers"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "6",
+      "name": "INJURY_STATUS_DAYTODAY",
+      "description": "day-to-day",
+      "abbreviation": "DD"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "GTD",
+       "abbreviation": "GTD"
+      },
+      "type": "Back",
+      "location": "Torso",
+      "returnDate": "2026-12-02"
+     }
+    },
+    {
+     "id": "533362",
+     "shortComment": "Hukporti has sustained a season-ending ruptured right Achilles tendon, per Shams Charania of ESPN.",
+     "status": "Out",
+     "date": "2026-10-06T19:17Z",
+     "athlete": {
+      "displayName": "Ariel Hukporti",
+      "shortName": "A. Hukporti",
+      "position": {
+       "abbreviation": "C"
+      },
+      "team": {
+       "id": "20",
+       "abbreviation": "PHI",
+       "displayName": "Philadelphia 76ers"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OFS",
+       "abbreviation": "OFS"
+      },
+      "type": "Achilles",
+      "location": "Leg",
+      "detail": "Surgery",
+      "side": "Right",
+      "returnDate": "2027-10-01"
+     }
+    }
+   ]
+  },
+  {
+   "id": "21",
+   "displayName": "Phoenix Suns",
+   "injuries": [
+    {
+     "id": "542101",
+     "shortComment": "Green (illness) is listed as questionable for Wednesday's game against Sacramento.",
+     "status": "Day-To-Day",
+     "date": "2026-12-02T20:23Z",
+     "athlete": {
+      "displayName": "Jalen Green",
+      "shortName": "J. Green",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "21",
+       "abbreviation": "PHX",
+       "displayName": "Phoenix Suns"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "6",
+      "name": "INJURY_STATUS_DAYTODAY",
+      "description": "day-to-day",
+      "abbreviation": "DD"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "GTD",
+       "abbreviation": "GTD"
+      },
+      "type": "Illness",
+      "location": "Other",
+      "returnDate": "2026-12-02"
+     }
+    },
+    {
+     "id": "532554",
+     "shortComment": "Williams underwent surgery Thursday to repair a torn labrum in his left shoulder and will miss an extended period of time, Shams Charania of ESPN reports.",
+     "status": "Out",
+     "date": "2026-09-11T16:03Z",
+     "athlete": {
+      "displayName": "Mark Williams",
+      "shortName": "M. Williams",
+      "position": {
+       "abbreviation": "C"
+      },
+      "team": {
+       "id": "21",
+       "abbreviation": "PHX",
+       "displayName": "Phoenix Suns"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Shoulder",
+      "location": "Arm",
+      "detail": "Surgery",
+      "side": "Left",
+      "returnDate": "2027-02-03"
+     }
+    }
+   ]
+  },
+  {
+   "id": "22",
+   "displayName": "Portland Trail Blazers",
+   "injuries": [
+    {
+     "id": "-61764",
+     "shortComment": "Williams (illness) is out for Tuesday's game against the Timberwolves.",
+     "status": "Day-To-Day",
+     "date": "2026-12-02T14:58Z",
+     "athlete": {
+      "displayName": "Robert Williams III",
+      "shortName": "R. Williams III",
+      "position": {
+       "abbreviation": "C"
+      },
+      "team": {
+       "id": "22",
+       "abbreviation": "POR",
+       "displayName": "Portland Trail Blazers"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "6",
+      "name": "INJURY_STATUS_DAYTODAY",
+      "description": "day-to-day",
+      "abbreviation": "DD"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "GTD",
+       "abbreviation": "GTD"
+      },
+      "type": "Illness",
+      "location": "Other",
+      "returnDate": "2026-12-03"
+     }
+    },
+    {
+     "id": "-61763",
+     "shortComment": "Hansen (ankle) is out for Tuesday's game versus the Timberwolves.",
+     "status": "Day-To-Day",
+     "date": "2026-12-02T14:58Z",
+     "athlete": {
+      "displayName": "Yang Hansen",
+      "shortName": "Y. Hansen",
+      "position": {
+       "abbreviation": "C"
+      },
+      "team": {
+       "id": "22",
+       "abbreviation": "POR",
+       "displayName": "Portland Trail Blazers"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "6",
+      "name": "INJURY_STATUS_DAYTODAY",
+      "description": "day-to-day",
+      "abbreviation": "DD"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "GTD",
+       "abbreviation": "GTD"
+      },
+      "type": "Ankle",
+      "location": "Leg",
+      "detail": "Sprain",
+      "side": "Left",
+      "returnDate": "2026-12-03"
+     }
+    },
+    {
+     "id": "541969",
+     "shortComment": "Youngblood (heel) is out for Tuesday's tilt with the Timberwolves.",
+     "status": "Out",
+     "date": "2026-12-02T02:18Z",
+     "athlete": {
+      "displayName": "Chris Youngblood",
+      "shortName": "C. Youngblood",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "22",
+       "abbreviation": "POR",
+       "displayName": "Portland Trail Blazers"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "GTD",
+       "abbreviation": "GTD"
+      },
+      "type": "Heel",
+      "location": "Leg",
+      "detail": "Bruise",
+      "side": "Right",
+      "returnDate": "2026-12-03"
+     }
+    },
+    {
+     "id": "541787",
+     "shortComment": "Lillard (calf) won't play in Tuesday's game against the Timberwolves.",
+     "status": "Out",
+     "date": "2026-12-01T00:21Z",
+     "athlete": {
+      "displayName": "Damian Lillard",
+      "shortName": "D. Lillard",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "22",
+       "abbreviation": "POR",
+       "displayName": "Portland Trail Blazers"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "GTD",
+       "abbreviation": "GTD"
+      },
+      "type": "Calf",
+      "location": "Leg",
+      "detail": "Soreness",
+      "side": "Right",
+      "returnDate": "2026-12-03"
+     }
+    },
+    {
+     "id": "538628",
+     "shortComment": "Krejci underwent surgery on his fractured left ankle Wednesday and will be re-evaluated in eight weeks, Brett Siegel of ClutchPoints.com reports.",
+     "status": "Out",
+     "date": "2026-11-11T19:56Z",
+     "athlete": {
+      "displayName": "Vit Krejci",
+      "shortName": "V. Krejci",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "22",
+       "abbreviation": "POR",
+       "displayName": "Portland Trail Blazers"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Ankle",
+      "location": "Leg",
+      "side": "Left",
+      "returnDate": "2027-01-12"
+     }
+    },
+    {
+     "id": "532395",
+     "shortComment": "Sharpe suffered a torn meniscus in his knee and is expected to miss six months, per Shams Charania of ESPN.",
+     "status": "Out",
+     "date": "2026-08-24T20:23Z",
+     "athlete": {
+      "displayName": "Shaedon Sharpe",
+      "shortName": "S. Sharpe",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "22",
+       "abbreviation": "POR",
+       "displayName": "Portland Trail Blazers"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Knee",
+      "location": "Leg",
+      "detail": "Surgery",
+      "side": "Right",
+      "returnDate": "2027-03-02"
+     }
+    }
+   ]
+  },
+  {
+   "id": "23",
+   "displayName": "Sacramento Kings",
+   "injuries": [
+    {
+     "id": "541963",
+     "shortComment": "LaVine (knee) is listed as out for Wednesday's game versus Phoenix.",
+     "status": "Out",
+     "date": "2026-12-02T00:36Z",
+     "athlete": {
+      "displayName": "Zach LaVine",
+      "shortName": "Z. LaVine",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "23",
+       "abbreviation": "SAC",
+       "displayName": "Sacramento Kings"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Knee",
+      "location": "Leg",
+      "detail": "Soreness",
+      "side": "Right",
+      "returnDate": "2026-12-06"
+     }
+    },
+    {
+     "id": "535308",
+     "shortComment": "Simmons underwent successful surgery Tuesday to repair a torn right Achilles tendon, James Ham of ESPN 1320 Sacramento reports.",
+     "status": "Out",
+     "date": "2026-10-21T04:22Z",
+     "athlete": {
+      "displayName": "Ben Simmons",
+      "shortName": "B. Simmons",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "23",
+       "abbreviation": "SAC",
+       "displayName": "Sacramento Kings"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OFS",
+       "abbreviation": "OFS"
+      },
+      "type": "Achilles",
+      "location": "Leg",
+      "detail": "Surgery",
+      "side": "Right",
+      "returnDate": "2027-10-01"
+     }
+    }
+   ]
+  },
+  {
+   "id": "24",
+   "displayName": "San Antonio Spurs",
+   "injuries": [
+    {
+     "id": "541938",
+     "shortComment": "Castle (hip) is listed as out for Wednesday's game against the Raptors.",
+     "status": "Out",
+     "date": "2026-12-01T23:16Z",
+     "athlete": {
+      "displayName": "Stephon Castle",
+      "shortName": "S. Castle",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "24",
+       "abbreviation": "SA",
+       "displayName": "San Antonio Spurs"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Hip",
+      "location": "Torso",
+      "side": "Right",
+      "returnDate": "2026-12-04"
+     }
+    },
+    {
+     "id": "541937",
+     "shortComment": "Champagnie is questionable for Wednesday's game against the Raptors due to left hamstring tightness.",
+     "status": "Day-To-Day",
+     "date": "2026-12-01T23:15Z",
+     "athlete": {
+      "displayName": "Julian Champagnie",
+      "shortName": "J. Champagnie",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "24",
+       "abbreviation": "SA",
+       "displayName": "San Antonio Spurs"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "6",
+      "name": "INJURY_STATUS_DAYTODAY",
+      "description": "day-to-day",
+      "abbreviation": "DD"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "GTD",
+       "abbreviation": "GTD"
+      },
+      "type": "Hamstring",
+      "location": "Leg",
+      "side": "Left",
+      "returnDate": "2026-12-02"
+     }
+    },
+    {
+     "id": "541502",
+     "shortComment": "Head coach Mitch Johnson said Sunday that Harris (calf) has been ramping up with live reps, and the coach expects him to return to game action \"soon,\" NBA reporter Matthew Tynan reports.",
+     "status": "Out",
+     "date": "2026-11-29T19:26Z",
+     "athlete": {
+      "displayName": "Tobias Harris",
+      "shortName": "T. Harris",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "24",
+       "abbreviation": "SA",
+       "displayName": "San Antonio Spurs"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Calf",
+      "location": "Leg",
+      "detail": "Strain",
+      "side": "Left",
+      "returnDate": "2026-12-04"
+     }
+    },
+    {
+     "id": "533226",
+     "shortComment": "Quaintance has been around the team but has not yet been cleared for basketball activities, Matt Guzman of SI.com reports.",
+     "status": "Out",
+     "date": "2026-10-05T21:43Z",
+     "athlete": {
+      "displayName": "Jayden Quaintance",
+      "shortName": "J. Quaintance",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "24",
+       "abbreviation": "SA",
+       "displayName": "San Antonio Spurs"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Knee",
+      "location": "Leg",
+      "detail": "Surgery",
+      "side": "Right",
+      "returnDate": "2026-12-04"
+     }
+    }
+   ]
+  },
+  {
+   "id": "28",
+   "displayName": "Toronto Raptors",
+   "injuries": [
+    {
+     "id": "542082",
+     "shortComment": "Murray-Boyles (shin) is out for Wednesday against the Spurs, Josh Lewenberg of TSN.ca reports.",
+     "status": "Out",
+     "date": "2026-12-02T18:19Z",
+     "athlete": {
+      "displayName": "Collin Murray-Boyles",
+      "shortName": "C. Murray-Boyles",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "28",
+       "abbreviation": "TOR",
+       "displayName": "Toronto Raptors"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Lower Leg",
+      "location": "Leg",
+      "returnDate": "2026-12-07"
+     }
+    },
+    {
+     "id": "542081",
+     "shortComment": "Quickley (foot) has been ruled out for Wednesday's game against San Antonio due to right plantar fasciitis injury management, Esfandiar Baraheni of The Athletic",
+     "status": "Out",
+     "date": "2026-12-02T18:15Z",
+     "athlete": {
+      "displayName": "Immanuel Quickley",
+      "shortName": "I. Quickley",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "28",
+       "abbreviation": "TOR",
+       "displayName": "Toronto Raptors"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Foot",
+      "location": "Leg",
+      "side": "Right",
+      "returnDate": "2026-12-07"
+     }
+    },
+    {
+     "id": "542080",
+     "shortComment": "Barnes (knee) is questionable for Wednesday's game against the Spurs, Esfandiar Baraheni of The Athletic reports.",
+     "status": "Day-To-Day",
+     "date": "2026-12-02T18:15Z",
+     "athlete": {
+      "displayName": "Scottie Barnes",
+      "shortName": "S. Barnes",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "28",
+       "abbreviation": "TOR",
+       "displayName": "Toronto Raptors"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "6",
+      "name": "INJURY_STATUS_DAYTODAY",
+      "description": "day-to-day",
+      "abbreviation": "DD"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "GTD",
+       "abbreviation": "GTD"
+      },
+      "type": "Knee",
+      "location": "Leg",
+      "detail": "Soreness",
+      "side": "Right",
+      "returnDate": "2026-12-02"
+     }
+    },
+    {
+     "id": "541960",
+     "shortComment": "Leonard (knee) is anticipated to be cleared for live contact this week, Blake Murphy of Sportsnet.ca reports.",
+     "status": "Out",
+     "date": "2026-12-02T00:22Z",
+     "athlete": {
+      "displayName": "Kawhi Leonard",
+      "shortName": "K. Leonard",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "28",
+       "abbreviation": "TOR",
+       "displayName": "Toronto Raptors"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Knee",
+      "location": "Leg",
+      "detail": "Inflammation",
+      "side": "Left",
+      "returnDate": "2026-12-07"
+     }
+    },
+    {
+     "id": "541959",
+     "shortComment": "Barrett (hamstring) is expected to get cleared for practice this week, Michael Grange of Sportsnet.ca reports.",
+     "status": "Out",
+     "date": "2026-12-02T00:20Z",
+     "athlete": {
+      "displayName": "RJ Barrett",
+      "shortName": "R. Barrett",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "28",
+       "abbreviation": "TOR",
+       "displayName": "Toronto Raptors"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Hamstring",
+      "location": "Leg",
+      "detail": "Strain",
+      "side": "Right",
+      "returnDate": "2026-12-13"
+     }
+    }
+   ]
+  },
+  {
+   "id": "26",
+   "displayName": "Utah Jazz",
+   "injuries": [
+    {
+     "id": "-61765",
+     "shortComment": "Mykhailiuk (calf) has been ruled out for Tuesday's game against Golden State.",
+     "status": "Day-To-Day",
+     "date": "2026-12-02T14:59Z",
+     "athlete": {
+      "displayName": "Svi Mykhailiuk",
+      "shortName": "S. Mykhailiuk",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "26",
+       "abbreviation": "UTAH",
+       "displayName": "Utah Jazz"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "6",
+      "name": "INJURY_STATUS_DAYTODAY",
+      "description": "day-to-day",
+      "abbreviation": "DD"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "GTD",
+       "abbreviation": "GTD"
+      },
+      "type": "Calf",
+      "location": "Leg",
+      "detail": "Strain",
+      "side": "Left",
+      "returnDate": "2026-12-03"
+     }
+    },
+    {
+     "id": "-61759",
+     "shortComment": "Green (ankle) won't return to Tuesday's game versus Golden State. He finished with two points (1-1 FG) and one assist over three minutes.",
+     "status": "Day-To-Day",
+     "date": "2026-12-02T14:57Z",
+     "athlete": {
+      "displayName": "Josh Green",
+      "shortName": "J. Green",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "26",
+       "abbreviation": "UTAH",
+       "displayName": "Utah Jazz"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "6",
+      "name": "INJURY_STATUS_DAYTODAY",
+      "description": "day-to-day",
+      "abbreviation": "DD"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "GTD",
+       "abbreviation": "GTD"
+      },
+      "type": "Ankle",
+      "location": "Leg",
+      "detail": "Sprain",
+      "side": "Right",
+      "returnDate": "2026-12-03"
+     }
+    },
+    {
+     "id": "538611",
+     "shortComment": "Markkanen has been diagnosed with a non-displaced fracture in his right hand and will be sidelined for at least one month, Shams Charania of ESPN reports.",
+     "status": "Out",
+     "date": "2026-11-11T18:22Z",
+     "athlete": {
+      "displayName": "Lauri Markkanen",
+      "shortName": "L. Markkanen",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "26",
+       "abbreviation": "UTAH",
+       "displayName": "Utah Jazz"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Hand",
+      "location": "Arm",
+      "detail": "Fracture",
+      "side": "Right",
+      "returnDate": "2027-01-04"
+     }
+    },
+    {
+     "id": "536354",
+     "shortComment": "Jackson has been diagnosed with a torn MCL in his right knee and will be sidelined for 6-to-8 weeks, per Shams Charania of ESPN.",
+     "status": "Out",
+     "date": "2026-10-27T19:25Z",
+     "athlete": {
+      "displayName": "Jaren Jackson Jr.",
+      "shortName": "J. Jackson Jr.",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "26",
+       "abbreviation": "UTAH",
+       "displayName": "Utah Jazz"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Knee",
+      "location": "Leg",
+      "detail": "Not Specified",
+      "side": "Right",
+      "returnDate": "2026-12-14"
+     }
+    }
+   ]
+  },
+  {
+   "id": "27",
+   "displayName": "Washington Wizards",
+   "injuries": [
+    {
+     "id": "542102",
+     "shortComment": "Vukcevic (hip) has been ruled out for Thursday's game at Miami.",
+     "status": "Out",
+     "date": "2026-12-02T20:48Z",
+     "athlete": {
+      "displayName": "Tristan Vukcevic",
+      "shortName": "T. Vukcevic",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "27",
+       "abbreviation": "WSH",
+       "displayName": "Washington Wizards"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Hip",
+      "location": "Torso",
+      "detail": "Pinched Nerve",
+      "side": "Left",
+      "returnDate": "2026-12-14"
+     }
+    },
+    {
+     "id": "-61606",
+     "shortComment": "Okpara (illness) is available for Friday's game against Toronto.",
+     "status": "Suspension",
+     "date": "2026-11-29T22:24Z",
+     "athlete": {
+      "displayName": "Felix Okpara",
+      "shortName": "F. Okpara",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "27",
+       "abbreviation": "WSH",
+       "displayName": "Washington Wizards"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "17",
+      "name": "INJURY_STATUS_SUSPENSION",
+      "description": "Suspension",
+      "abbreviation": "SUSP"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Suspension",
+      "location": "Other",
+      "returnDate": "2026-12-12"
+     }
+    },
+    {
+     "id": "536492",
+     "shortComment": "Champagnie (foot) is expected to miss several months, per Josh Robbins of The Athletic.",
+     "status": "Out",
+     "date": "2026-10-28T18:38Z",
+     "athlete": {
+      "displayName": "Justin Champagnie",
+      "shortName": "J. Champagnie",
+      "position": {
+       "abbreviation": "F"
+      },
+      "team": {
+       "id": "27",
+       "abbreviation": "WSH",
+       "displayName": "Washington Wizards"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Foot",
+      "location": "Leg",
+      "detail": "Not Specified",
+      "side": "Right",
+      "returnDate": "2027-02-25"
+     }
+    },
+    {
+     "id": "-57028",
+     "shortComment": "The Wizards announced Thursday that Watkins has undergone surgery for a torn ACL.",
+     "status": "Out",
+     "date": "2026-07-30T20:11Z",
+     "athlete": {
+      "displayName": "Jamir Watkins",
+      "shortName": "J. Watkins",
+      "position": {
+       "abbreviation": "G"
+      },
+      "team": {
+       "id": "27",
+       "abbreviation": "WSH",
+       "displayName": "Washington Wizards"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "OUT",
+       "abbreviation": "OUT"
+      },
+      "type": "Knee",
+      "location": "Leg",
+      "detail": "Surgery",
+      "side": "Left",
+      "returnDate": "2027-04-02"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -7,6 +7,9 @@ Flow for a pick (v3 cards):
 
 v2 messages (team / 🤷 buttons -> modal) still work, so slates sent before an
 upgrade keep taking picks.
+
+NBA cards also carry an 🩹 Injuries button (and there's /injuries): it fetches
+ESPN's injury list right then and replies with a report for that day's games.
 """
 
 from __future__ import annotations
@@ -15,11 +18,12 @@ import base64
 import json
 import logging
 import os
-from datetime import datetime
+from datetime import datetime, time, timedelta
 from typing import Any, Callable
 
 from core import stats
 from core.config import Config, cached_secrets
+from core.injuries import Fetcher, http_fetcher, parse_injuries
 from core.models import Confidence, Game, League, PickEntry, utc_now
 from core.parse import TOTAL_RANGE, parse_margin, parse_total, range_by_index, range_for
 from core.slate import today_window
@@ -317,10 +321,50 @@ def handle_note_modal(
     return ix.ephemeral("\n".join(notes))
 
 
+# --- injuries --------------------------------------------------------------------
+
+INJURY_TIMEOUT = 2.0  # seconds for the ESPN call; Discord wants the reply within 3s
+ESPN_DOWN = "couldnt get the injury list from ESPN, try again in a sec"
+
+
+def injuries_reply(games: list[Game], cfg: Config, now: datetime, fetch: Fetcher | None) -> dict[str, Any]:
+    nba = [g for g in games if g.league == League.NBA]
+    if fetch is None:
+        return ix.ephemeral(ESPN_DOWN)
+    try:
+        report = parse_injuries(fetch())
+    except Exception:  # noqa: BLE001 - timeouts, HTTP errors, odd JSON
+        log.exception("injuries fetch failed")
+        return ix.ephemeral(ESPN_DOWN)
+    return ix.message(cards.injuries_message(nba, report, cfg.tz, now))
+
+
+def nba_games_on(day_text: str, store: BaseStore, cfg: Config) -> list[Game] | None:
+    """NBA games starting on a local date ("20261201"), or None if it isn't one."""
+    try:
+        day = datetime.strptime(day_text, "%Y%m%d").date()
+    except ValueError:
+        return None
+    start = datetime.combine(day, time(0), tzinfo=cfg.tz)
+    return [g for g in store.games_between(start, start + timedelta(days=1)) if g.league == League.NBA]
+
+
+def handle_injuries_button(
+    interaction: dict[str, Any], store: BaseStore, cfg: Config, now: datetime, fetch: Fetcher | None
+) -> dict[str, Any]:
+    parts = str(interaction.get("data", {}).get("custom_id", "")).split(":")
+    games = nba_games_on(parts[2], store, cfg) if len(parts) == 3 and parts[1] == League.NBA else None
+    if games is None:
+        return ix.ephemeral("Unknown button.")
+    return injuries_reply(games, cfg, now, fetch)
+
+
 # --- slash commands ----------------------------------------------------------
 
 
-def handle_command(interaction: dict[str, Any], store: BaseStore, cfg: Config, now: datetime) -> dict[str, Any]:
+def handle_command(
+    interaction: dict[str, Any], store: BaseStore, cfg: Config, now: datetime, fetch_injuries: Fetcher | None = None
+) -> dict[str, Any]:
     data = interaction.get("data", {})
     name, opts = data.get("name"), ix.command_options(data)
     if name == "stats":
@@ -338,6 +382,9 @@ def handle_command(interaction: dict[str, Any], store: BaseStore, cfg: Config, n
         start, end = today_window(now, cfg.evening_time, cfg.tz, cfg.slate_hours)
         games = store.games_between(start, end)
         return ix.message(cards.today_message(games, cfg.tz, now, start.date()))
+    if name == "injuries":
+        start, end = today_window(now, cfg.evening_time, cfg.tz, cfg.slate_hours)
+        return injuries_reply(store.games_between(start, end), cfg, now, fetch_injuries)
     return ix.ephemeral(f"Unknown command: {name}")
 
 
@@ -350,6 +397,7 @@ def route(
     now: datetime,
     update_slate: UpdateSlate | None = None,
     edit_message: EditMessage | None = None,
+    fetch_injuries: Fetcher | None = None,
 ) -> dict[str, Any]:
     kind = interaction.get("type")
     if kind == ix.PING:
@@ -363,13 +411,15 @@ def route(
             return handle_select(interaction, store, cfg, now, update_slate)
         if prefix == "note":
             return handle_note_button(interaction, store, now)
+        if prefix == "injuries":
+            return handle_injuries_button(interaction, store, cfg, now, fetch_injuries)
         return handle_button(interaction, store, now)
     if kind == ix.MODAL_SUBMIT:
         if prefix == "notemodal":
             return handle_note_modal(interaction, store, cfg, now, update_slate, edit_message)
         return handle_modal(interaction, store, now, update_slate, edit_message)
     if kind == ix.APPLICATION_COMMAND:
-        return handle_command(interaction, store, cfg, now)
+        return handle_command(interaction, store, cfg, now, fetch_injuries)
     return ix.ephemeral("Unsupported interaction.")
 
 
@@ -377,10 +427,11 @@ def route(
 
 _store: DynamoStore | None = None
 _messenger: Any = None
+_fetch_injuries: Fetcher | None = None
 
 
 def _deps(cfg: Config):
-    global _store, _messenger
+    global _store, _messenger, _fetch_injuries
     secrets = cached_secrets()
     if _store is None:
         _store = DynamoStore(cfg.table_name)
@@ -389,6 +440,8 @@ def _deps(cfg: Config):
         from messaging.discord.messenger import DiscordMessenger
 
         _messenger = DiscordMessenger(DiscordClient(secrets.bot_token), secrets.user_id, cfg.tz, list(cfg.leagues))
+    if _fetch_injuries is None:
+        _fetch_injuries = http_fetcher(timeout=INJURY_TIMEOUT)
     return secrets, _store, _messenger
 
 
@@ -438,6 +491,7 @@ def handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]:
         now=utc_now(),
         update_slate=update_slate,
         edit_message=edit_message,
+        fetch_injuries=_fetch_injuries,
     )
     return _respond(200, resp)
 

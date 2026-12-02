@@ -1,4 +1,4 @@
-"""Register the /stats, /history and /today slash commands with Discord.
+"""Register the /stats, /history, /today and /injuries slash commands with Discord.
 
 Reads DISCORD_BOT_TOKEN and DISCORD_APP_ID from env vars, falling back to SSM
 (SSM_PREFIX, default /picks-bot). Safe to re-run: it overwrites the global
@@ -58,6 +58,13 @@ COMMANDS = [
         "name": "today",
         "type": 1,
         "description": "The current slate with your picks so far",
+        "integration_types": [GUILD_INSTALL],
+        "contexts": [CONTEXT_GUILD, CONTEXT_BOT_DM],
+    },
+    {
+        "name": "injuries",
+        "type": 1,
+        "description": "ESPN injury report for today's NBA games",
         "integration_types": [GUILD_INSTALL],
         "contexts": [CONTEXT_GUILD, CONTEXT_BOT_DM],
     },

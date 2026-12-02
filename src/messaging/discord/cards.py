@@ -212,6 +212,7 @@ class Card:
     league: League | None = None
     items: list[GameItem | TextItem] = field(default_factory=list)
     show_count: bool = True
+    injuries: str | None = None  # custom_id of the header's Injuries button (NBA only)
 
 
 def item_for(g: Game) -> GameItem:
@@ -230,9 +231,27 @@ def header_text(card: Card, games: list[Game]) -> str:
     return text
 
 
+def injuries_id(league: League, games: list[Game], tz: ZoneInfo) -> str | None:
+    """The Injuries button for an NBA card: the slate's local date, so the
+    report covers every NBA game that day, not just this message's chunk."""
+    if league != League.NBA or not games:
+        return None
+    day = min(g.start_time for g in games).astimezone(tz).date()
+    return f"injuries:{league}:{day:%Y%m%d}"
+
+
+def header(card: Card, games: list[Game]) -> Payload:
+    text = {"type": TEXT, "content": header_text(card, games)}
+    if not card.injuries:
+        return text
+    button = {"type": BUTTON, "style": STYLE_SECONDARY, "label": "Injuries", "emoji": {"name": "🩹"},
+              "custom_id": card.injuries}
+    return {"type": SECTION, "components": [text], "accessory": button}
+
+
 def container(card: Card, games_by_gid: dict[str, Game], tz: ZoneInfo, now: datetime) -> Payload:
     games = [games_by_gid[i.gid] for i in card.items if isinstance(i, GameItem) and i.gid in games_by_gid]
-    children: list[Payload] = [{"type": TEXT, "content": header_text(card, games)}]
+    children: list[Payload] = [header(card, games)]
     for item in card.items:
         if isinstance(item, GameItem):
             g = games_by_gid.get(item.gid)
@@ -298,16 +317,18 @@ def parse_layout(components: list[Payload]) -> list[Card]:
         if node.get("type") != CONTAINER:
             continue
         children = node.get("components", [])
-        header = next((c for c in children if c.get("type") == TEXT), None)
-        lines = (header or {}).get("content", "").split("\n")
+        # The header is always first: plain text, or a section with the Injuries button.
+        head = children[0] if children else {}
+        button_id = (head.get("accessory") or {}).get("custom_id", "") if head.get("type") == SECTION else ""
+        head_text = head.get("components", [{}])[0] if head.get("type") == SECTION else head
+        lines = (head_text or {}).get("content", "").split("\n")
         card = Card(
             title=lines[0].removeprefix("### ").strip(),
             league=_LEAGUE_BY_ACCENT.get(node.get("accent_color")),
             show_count=any(line.endswith(" picked") for line in lines[1:]),
+            injuries=button_id if button_id.startswith("injuries:") else None,
         )
-        for c in children:
-            if c is header:
-                continue
+        for c in children[1:]:
             if c.get("type") == SECTION:
                 item = _parse_game_id((c.get("accessory") or {}).get("custom_id"), "note")
                 if item:
@@ -337,7 +358,8 @@ def slate_card(league: League, games: list[Game], tz: ZoneInfo, now: datetime) -
     """One slate message. Also used to re-sync a slate after a pick elsewhere,
     so the title must only depend on the games in it."""
     games = sorted(games, key=lambda g: g.sk)
-    card = Card(slate_title(league, games, tz), league, [item_for(g) for g in games])
+    card = Card(slate_title(league, games, tz), league, [item_for(g) for g in games],
+                injuries=injuries_id(league, games, tz))
     return build([card], games, tz, now)
 
 
@@ -351,7 +373,7 @@ def reminder_messages(games: list[Game], tz: ZoneInfo, now: datetime) -> list[tu
         league_games = sorted((g for g in games if g.league == league), key=lambda g: g.sk)
         for part in chunk(league_games, GAMES_PER_CARD):
             title = f"⏰ {LEAGUE_EMOJI.get(league, '')} {league} · still unpicked"
-            card = Card(title, league, [item_for(g) for g in part])
+            card = Card(title, league, [item_for(g) for g in part], injuries=injuries_id(league, part, tz))
             out.append((build([card], part, tz, now), part))
     return out
 
@@ -369,7 +391,8 @@ def _today_cards(games: list[Game], with_select: set[str], tz: ZoneInfo, now: da
     cards = []
     for league in sorted({g.league for g in games}):
         lg = sorted((g for g in games if g.league == league), key=lambda g: g.sk)
-        card = Card(f"📅 {LEAGUE_EMOJI.get(league, '')} {league} · {fmt_dates(lg, tz)}", league, show_count=False)
+        card = Card(f"📅 {LEAGUE_EMOJI.get(league, '')} {league} · {fmt_dates(lg, tz)}", league, show_count=False,
+                    injuries=injuries_id(league, lg, tz))
         card.items = [item_for(g) for g in lg if g.gid in with_select]
         rest = [today_line(g, tz, now) for g in lg if g.gid not in with_select]
         if rest:
@@ -396,6 +419,55 @@ def today_message(games: list[Game], tz: ZoneInfo, now: datetime, title_date: da
 def rebuild(components: list[Payload], games: Iterable[Game], tz: ZoneInfo, now: datetime) -> Payload:
     """The same message with fresh game state (after a pick)."""
     return build(parse_layout(components), games, tz, now)
+
+
+# --- injury report ---------------------------------------------------------------
+
+INJURY_LABELS = {"out": "out", "gtd": "game-time call", "day-to-day": "day-to-day", "suspended": "suspended", "other": "other"}
+
+
+def _injury_name(i: Any) -> str:
+    return f"{i.name} ({i.part.lower()})" if i.part else i.name
+
+
+def team_injury_line(league: League, team: str, injuries: list[Any], cap: int | None = None) -> str:
+    """'<badge>**WSH** · out: B. Coulibaly (knee), A. Sarr (ankle) · day-to-day: …'"""
+    from core.injuries import BUCKETS
+
+    head = f"{badges.inline(league, team)}**{team}**"
+    if not injuries:
+        return f"{head} · none listed"
+    shown = injuries if cap is None else injuries[:cap]
+    parts = []
+    for bucket in BUCKETS:
+        names = [_injury_name(i) for i in shown if i.bucket == bucket]
+        if names:
+            parts.append(f"{INJURY_LABELS[bucket]}: {', '.join(names)}")
+    if len(shown) < len(injuries):
+        parts.append(f"+{len(injuries) - len(shown)} more")
+    return f"{head} · " + " · ".join(parts)
+
+
+def injuries_message(games: list[Game], report: dict[str, list[Any]], tz: ZoneInfo, now: datetime) -> Payload:
+    """Both teams' injuries for each NBA game, in start-time order."""
+    games = sorted((g for g in games if g.league == League.NBA), key=lambda g: g.sk)
+    title = f"### 🩹 NBA injuries · {fmt_dates(games, tz) if games else fmt_date(now.astimezone(tz).date())}"
+    title += f"\n-# from ESPN at {fmt_time(now, tz)}"
+    if not games:
+        children = [{"type": TEXT, "content": title + "\nNo NBA games on this slate."}]
+        return {"flags": IS_COMPONENTS_V2, "components": [{"type": CONTAINER, "accent_color": ACCENT[League.NBA], "components": children}]}
+
+    for cap in (None, 8, 5, 3, 1):  # trim long lists until it fits Discord's text limit
+        children: list[Payload] = [{"type": TEXT, "content": title}]
+        for g in games:
+            block = [f"{g.away} @ {g.home} · {fmt_time(g.start_time, tz)}"]
+            block += [f"{team_injury_line(g.league, t, report.get(t, []), cap)}" for t in g.teams()]
+            children += [separator(), {"type": TEXT, "content": "\n".join(block)}]
+        payload = {"flags": IS_COMPONENTS_V2,
+                   "components": [{"type": CONTAINER, "accent_color": ACCENT[League.NBA], "components": children}]}
+        if fits(payload):
+            return payload
+    return payload
 
 
 # --- plain text (console / dry runs) --------------------------------------------
