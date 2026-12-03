@@ -92,7 +92,7 @@ def select_options(g: Game) -> list[Payload]:
     opts: list[Payload] = []
     for team in g.teams():
         for r in RANGES[g.league]:
-            opt: Payload = {"label": f"{team} by {r.label}", "value": team_value(team, r.index)}
+            opt: Payload = {"label": f"{team} by {r.display}", "value": team_value(team, r.index)}
             if e := badges.emoji(g.league, team):
                 opt["emoji"] = e
             opts.append(opt)
@@ -176,7 +176,8 @@ def note_modal(g: Game) -> Payload:
     """Details behind the Note button. Prefilled from whatever is saved; the
     exact margin only when it was typed (a range shows as blank)."""
     exact = g.pick_margin_text if is_exact(g) else None
-    margin_hint = f'e.g. "by 6", overrides the range' if g.pick else "pick a team first"
+    example = '"by 6" or "1 score"' if g.league == League.NFL else '"by 6"'
+    margin_hint = f"e.g. {example}, overrides the range" if g.pick else "pick a team first"
     return {
         "custom_id": f"notemodal:{g.league}:{g.event_id}",
         "title": f"{g.away} @ {g.home} · details"[:45],

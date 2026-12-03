@@ -216,7 +216,7 @@ def test_summary_text_matches_brief_shape():
     s = season(
         margins={
             League.NBA: MarginStats(50, 8.4, 2.3, {3: 0.2, 5: 0.38, 10: 0.66}),
-            League.NFL: MarginStats(10, 7.1, -0.4, {3: 0.29, 7: 0.52, 14: 0.8}),
+            League.NFL: MarginStats(10, 7.1, -0.4, {3: 0.29, 8: 0.52, 16: 0.8}),
         },
         totals={League.NBA: TotalStats(32, 11.2, -3.1)},
         close=Record(51, 49),
@@ -233,10 +233,10 @@ def test_summary_text_matches_brief_shape():
         "",
         "margins",
         "nba: avg off by 8.4 · within 3: 20% · within 5: 38% · within 10: 66%",
-        "nfl: avg off by 7.1 · within 3: 29% · within 7: 52% · within 14: 80%",
+        "nfl: avg off by 7.1 · within a field goal: 29% · within 1 score: 52% · within 2 scores: 80%",
         "bias: nba +2.3 · nfl -0.4 (+ = u overrate ur pick)",
         "",
-        "close games (pred <= 5 nba / 3 nfl): 51% · blowouts: 64%",
+        "close games (pred <= 5 nba / 8 nfl): 51% · blowouts: 64%",
         "totals: avg off by 11.2 (32 games) · bias -3.1 (u guess low)",
         "with a reason: 61% · without: 54%",
     ]

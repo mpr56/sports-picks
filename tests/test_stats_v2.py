@@ -76,7 +76,7 @@ def test_margin_metrics_per_league():
     assert nba.bias == pytest.approx((-2 + 10 + 8) / 3)
     assert nba.within == {3: pytest.approx(1 / 3), 5: pytest.approx(1 / 3), 10: pytest.approx(1)}
     assert nfl.n == 1 and nfl.mae == 4 and nfl.bias == -4
-    assert set(nfl.within) == {3, 7, 14}
+    assert nfl.within == {3: 0, 8: 1, 16: 1}  # a field goal / 1 score / 2 scores
 
 
 def test_league_filter_isolates_scales():
@@ -91,8 +91,8 @@ def test_close_vs_blowout_by_predicted_margin():
         played(110, 105, margin=5),  # close (nba <= 5), win
         played(100, 104, margin=3),  # close, loss
         played(120, 100, margin=12),  # blowout, win
-        played(24, 21, margin=3, league=League.NFL),  # close (nfl <= 3), win
-        played(24, 14, margin=4, league=League.NFL),  # blowout, win
+        played(24, 21, margin=6, league=League.NFL),  # close (nfl: one score, <= 8), win
+        played(24, 14, margin=12.5, league=League.NFL),  # blowout (two scores), win
     ]
     s = summarize(games, NOW)
     assert (s.close.wins, s.close.losses) == (2, 1)
@@ -181,7 +181,8 @@ def test_range_hit_rate():
 def test_range_hit_nfl_labels():
     from core.stats import range_hit
 
-    assert range_hit(ranged(24, 17, "BOS", "4–7", 5.5, league=League.NFL)) is True
+    assert range_hit(ranged(24, 17, "BOS", "4–8", 6, league=League.NFL)) is True  # won by 7: one score
+    assert range_hit(ranged(24, 14, "BOS", "4–8", 6, league=League.NFL)) is False  # won by 10: two scores
     assert range_hit(ranged(24, 17, "BOS", "4–6", 5, league=League.NFL)) is None  # not an NFL range
 
 

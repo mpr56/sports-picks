@@ -75,9 +75,30 @@ def tidy(n: float | None) -> float | int | None:
     return int(n) if float(n).is_integer() else n
 
 
+# NFL margins typed as scores: "1 score", "two possessions", "a field goal".
+_SCORES_RE = re.compile(r"\b(a|an|one|two|three|four|\d+)\s*(?:-\s*)?(?:score|possession|poss)s?\b")
+_FIELD_GOAL_RE = re.compile(r"\b(?:field goal|fg)\b")
+_COUNT_WORDS = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4}
+
+
+def _nfl_scores(text: str) -> float | None:
+    """'2 scores' -> the middle of the 2-score range; 'a field goal' -> 3."""
+    low = text.lower()
+    if m := _SCORES_RE.search(low):
+        count = _COUNT_WORDS.get(m.group(1)) or int(m.group(1))
+        if count < 1:
+            return None
+        return range_by_index(League.NFL, min(count + 1, len(RANGES[League.NFL]))).mid
+    if _FIELD_GOAL_RE.search(low):
+        return 3
+    return None
+
+
 def parse_margin(text: str | None, league: League) -> Parsed:
     if not text or not text.strip():
         return Parsed(None)
+    if league == League.NFL and (scores := _nfl_scores(text)) is not None:
+        return Parsed(tidy(scores))
     n = _first_number(_clean(text, league))
     if n is None:
         return Parsed(None, "unreadable")
@@ -103,6 +124,9 @@ def parse_total(text: str | None, league: League) -> Parsed:
 # Each range is stored as a single number (`mid`) so the v2 margin stats keep
 # working, and its label ("4–6") goes in pick_margin_text. A saved margin text
 # that matches a label is how we tell a range pick from an exact one.
+#
+# NFL ranges count scores: a possession is worth up to 8 (touchdown + 2-point
+# conversion), so "1 score" is 4–8, with the field-goal game split out.
 
 
 @dataclass(frozen=True)
@@ -111,10 +135,17 @@ class MarginRange:
     lo: int
     hi: int | None  # None = open-ended ("11+")
     mid: float  # what gets stored as pick_margin
+    name: str | None = None  # "1 score": shown in the dropdown, not stored
 
     @property
     def label(self) -> str:
+        """The stored form ("4–8"). Saved picks match on this, so don't change it."""
         return f"{self.lo}–{self.hi}" if self.hi is not None else f"{self.lo}+"
+
+    @property
+    def display(self) -> str:
+        """Dropdown text: "1 score (4–8)", or just "4–6" when there's no name."""
+        return f"{self.name} ({self.label})" if self.name else self.label
 
     def contains(self, margin: float | None) -> bool:
         return margin is not None and margin >= self.lo and (self.hi is None or margin <= self.hi)
@@ -122,8 +153,12 @@ class MarginRange:
 
 RANGES: dict[League, tuple[MarginRange, ...]] = {
     League.NBA: (MarginRange(1, 1, 3, 2), MarginRange(2, 4, 6, 5), MarginRange(3, 7, 10, 8.5), MarginRange(4, 11, None, 13)),
-    # Around the common NFL winning margins: a field goal, a touchdown, two scores.
-    League.NFL: (MarginRange(1, 1, 3, 2), MarginRange(2, 4, 7, 5.5), MarginRange(3, 8, 14, 11), MarginRange(4, 15, None, 18)),
+    League.NFL: (
+        MarginRange(1, 1, 3, 2, "a field goal"),
+        MarginRange(2, 4, 8, 6, "1 score"),
+        MarginRange(3, 9, 16, 12.5, "2 scores"),
+        MarginRange(4, 17, None, 21, "3+ scores"),  # 21: a typical 3-score margin, not a midpoint
+    ),
 }
 
 

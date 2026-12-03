@@ -88,9 +88,9 @@ Each range is stored as its middle value so margin stats keep working. The range
 | League | Range 1 | Range 2 | Range 3 | Range 4 |
 |---|---|---|---|---|
 | NBA | 1–3 → 2 | 4–6 → 5 | 7–10 → 8.5 | 11+ → 13 |
-| NFL | 1–3 → 2 | 4–7 → 5.5 | 8–14 → 11 | 15+ → 18 |
+| NFL | a field goal, 1–3 → 2 | 1 score, 4–8 → 6 | 2 scores, 9–16 → 12.5 | 3+ scores, 17+ → 21 |
 
-NFL ranges sit around the common winning margins (3, 7, 14). The midpoints for the open-ended ranges (13 and 18) are a typical value, not a true middle. Both tables are config in `core/parse.py`.
+NFL ranges count scores (changed after launch): a score is up to 8 points, a touchdown plus a 2-point conversion, with the field-goal game split out. The dropdown shows the name and the points ("1 score (4–8)"); only the points label is stored. The open-ended values (13 and 21) are a typical margin, not a true middle. Both tables are config in `core/parse.py`.
 
 ### What a selection saves
 
@@ -220,4 +220,4 @@ No infra changes. The template stays as it is.
 
 - Container accent colours (NBA orange, NFL green above), or one colour for both.
 - Whether the results recap should also move into a card with badges (currently out of scope).
-- The 11+ / 15+ midpoints (13 / 18). Worth revisiting once there's a few weeks of data on actual margins.
+- The 11+ / 17+ values (13 / 21). Worth revisiting once there's a few weeks of data on actual margins.

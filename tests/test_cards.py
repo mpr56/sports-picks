@@ -51,7 +51,9 @@ def test_eleven_options_away_first():
 
 def test_nfl_ranges_in_labels():
     g = make_game(league=League.NFL, home="KC", away="BUF")
-    assert [o["label"] for o in cards.select_options(g)[:4]] == ["BUF by 1–3", "BUF by 4–7", "BUF by 8–14", "BUF by 15+"]
+    assert [o["label"] for o in cards.select_options(g)[:4]] == [
+        "BUF by a field goal (1–3)", "BUF by 1 score (4–8)", "BUF by 2 scores (9–16)", "BUF by 3+ scores (17+)",
+    ]
 
 
 @pytest.mark.parametrize(

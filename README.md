@@ -91,7 +91,8 @@ WSH @ CHA · 11:00am       [📝 Note]
 ```
 
 - **Dropdown**: pick the winner and a margin range in one go (`DEN by 1–3` … `DEN by 11+`, the same for the other team), or `Not sure, lean X`, or `No idea, skip`. Two taps a game, no typing.
-- **Ranges**: NBA `1–3 / 4–6 / 7–10 / 11+`, NFL `1–3 / 4–7 / 8–14 / 15+`. A range is stored as its middle value (`2 / 5 / 8.5 / 13` and `2 / 5.5 / 11 / 18`), so the margin stats work as before. Both tables are in `src/core/parse.py`.
+- **Ranges**: NBA in points, `1–3 / 4–6 / 7–10 / 11+`. NFL in scores, where a score is up to 8 points (touchdown + 2-point conversion): `a field goal (1–3) / 1 score (4–8) / 2 scores (9–16) / 3+ scores (17+)`. A range is stored as one number (NBA `2 / 5 / 8.5 / 13`, NFL `2 / 6 / 12.5 / 21`), so the margin stats work as before. Both tables are in `src/core/parse.py`.
+- **NFL stats** use the same idea: `/stats` shows how often you were within a field goal, 1 score and 2 scores, and "close" NFL picks are one-score picks (8 or less). In Note you can type an NFL margin as `1 score`, `two possessions` or `a field goal`.
 - **Note**: optional details: an exact margin (overrides the range, needs a team picked), total points, and why. Clear the exact margin to go back to its range.
 - **Changing your mind**: pick again from the dropdown any time before tip-off. Only the team and margin change; your note and total are kept.
 - **Locking**: the dropdown and Note are disabled once a game starts.

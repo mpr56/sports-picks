@@ -1,7 +1,7 @@
 import pytest
 
 from core.models import League
-from core.parse import parse_margin, parse_total
+from core.parse import Parsed, parse_margin, parse_total
 
 NBA, NFL = League.NBA, League.NFL
 
@@ -120,3 +120,19 @@ def test_total_range_edges():
     assert parse_total("300", NBA).value == 300
     assert parse_total("10", NFL).value == 10
     assert parse_total("100", NFL).value == 100
+
+
+@pytest.mark.parametrize(
+    ("text", "value"),
+    [
+        ("1 score", 6), ("one score game", 6), ("a score", 6), ("two scores", 12.5), ("2 possessions", 12.5),
+        ("3 scores", 21), ("4 scores", 21), ("a field goal", 3), ("fg", 3), ("by 10", 10),
+    ],
+)
+def test_nfl_margins_in_scores(text, value):
+    assert parse_margin(text, League.NFL) == Parsed(value)
+
+
+def test_scores_only_mean_something_in_the_nfl():
+    assert parse_margin("2 scores", League.NBA) == Parsed(2)
+    assert parse_margin("0 scores", League.NFL) == Parsed(None, "out_of_range")

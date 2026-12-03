@@ -43,8 +43,10 @@ def streak(games: list[Game]) -> str | None:
 
 PERIODS = ("7d", "30d", "season", "all")
 CONFIDENCES = ("confident", "unsure", "all")
-WITHIN = {League.NBA: (3, 5, 10), League.NFL: (3, 7, 14)}  # within-X thresholds
-CLOSE_MARGIN = {League.NBA: 5, League.NFL: 3}  # predicted margin <= this is "close"
+WITHIN = {League.NBA: (3, 5, 10), League.NFL: (3, 8, 16)}  # within-X thresholds
+# NFL thresholds are a field goal, one score and two scores (a score is up to 8).
+WITHIN_NAMES = {League.NFL: {3: "a field goal", 8: "1 score", 16: "2 scores"}}
+CLOSE_MARGIN = {League.NBA: 5, League.NFL: 8}  # predicted margin <= this is "close" (NFL: one score)
 SEASON_START_MONTH = 8  # NFL starts in Sep, NBA in Oct; 1 Aug starts the season year
 
 

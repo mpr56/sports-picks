@@ -104,7 +104,7 @@ def test_nfl_range(store):
     store.upsert_games([g])
     do(choose(g, "t:BUF:3"), store)
     saved = store.get_game(g.league, g.event_id)
-    assert (saved.pick, saved.pick_margin, saved.pick_margin_text) == ("BUF", 11, "8–14")
+    assert (saved.pick, saved.pick_margin, saved.pick_margin_text) == ("BUF", 12.5, "9–16")
 
 
 @pytest.mark.parametrize(("value", "pick"), [("u:LAL", "LAL"), ("u:-", None)])

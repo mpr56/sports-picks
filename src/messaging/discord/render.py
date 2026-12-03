@@ -13,7 +13,7 @@ from zoneinfo import ZoneInfo
 
 from core import grading
 from core.models import Confidence, Game, League, Record, Result
-from core.stats import CLOSE_MARGIN, Summary
+from core.stats import CLOSE_MARGIN, WITHIN_NAMES, Summary
 
 MAX_ROWS = 5
 MAX_CONTENT = 2000
@@ -312,7 +312,8 @@ def summary_text(s: Summary, leagues: list[League]) -> str:
     if s.margins:
         lines += ["", "margins"]
         for lg, m in s.margins.items():
-            within = " · ".join(f"within {x}: {pct(share)}" for x, share in m.within.items())
+            names = WITHIN_NAMES.get(lg, {})
+            within = " · ".join(f"within {names.get(x, x)}: {pct(share)}" for x, share in m.within.items())
             line = f"{str(lg).lower()}: avg off by {m.mae:.1f} · {within}"
             if m.range_n:
                 line += f" · range hit {pct(m.range_hit)} ({m.range_n})"

@@ -6,7 +6,9 @@ from core.parse import RANGES, range_by_index, range_by_label, range_for
 
 def test_labels_and_midpoints():
     assert [(r.label, r.mid) for r in RANGES[League.NBA]] == [("1–3", 2), ("4–6", 5), ("7–10", 8.5), ("11+", 13)]
-    assert [(r.label, r.mid) for r in RANGES[League.NFL]] == [("1–3", 2), ("4–7", 5.5), ("8–14", 11), ("15+", 18)]
+    assert [(r.label, r.mid) for r in RANGES[League.NFL]] == [("1–3", 2), ("4–8", 6), ("9–16", 12.5), ("17+", 21)]
+    assert [r.display for r in RANGES[League.NFL]] == ["a field goal (1–3)", "1 score (4–8)", "2 scores (9–16)", "3+ scores (17+)"]
+    assert [r.display for r in RANGES[League.NBA]] == ["1–3", "4–6", "7–10", "11+"]
 
 
 @pytest.mark.parametrize("league", [League.NBA, League.NFL])
@@ -21,7 +23,7 @@ def test_midpoints_sit_in_their_own_range(league):
     [
         (1, League.NBA, 1), (3, League.NBA, 1), (3.5, League.NBA, 1), (4, League.NBA, 2),
         (6.5, League.NBA, 2), (7, League.NBA, 3), (10, League.NBA, 3), (11, League.NBA, 4), (40, League.NBA, 4),
-        (3, League.NFL, 1), (7, League.NFL, 2), (7.5, League.NFL, 2), (14, League.NFL, 3), (15, League.NFL, 4),
+        (3, League.NFL, 1), (7, League.NFL, 2), (8.5, League.NFL, 2), (9, League.NFL, 3), (16, League.NFL, 3), (17, League.NFL, 4),
     ],
 )
 def test_range_for(margin, league, index):
@@ -44,13 +46,13 @@ def test_contains_is_inclusive_and_open_ended():
 def test_range_by_label():
     assert range_by_label("4–6", League.NBA).index == 2
     assert range_by_label(" 4-6 ", League.NBA).index == 2
-    assert range_by_label("15+", League.NFL).index == 4
-    assert range_by_label("4–6", League.NFL) is None  # NFL's second range is 4–7
+    assert range_by_label("17+", League.NFL).index == 4
+    assert range_by_label("4–6", League.NFL) is None  # NFL's second range is 4–8
     assert range_by_label("by 6", League.NBA) is None
     assert range_by_label(None, League.NBA) is None
 
 
 def test_range_by_index():
-    assert range_by_index(League.NFL, 3).label == "8–14"
+    assert range_by_index(League.NFL, 3).label == "9–16"
     assert range_by_index("NBA", 4).label == "11+"
     assert range_by_index(League.NBA, 5) is None
